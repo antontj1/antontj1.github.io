@@ -1,544 +1,242 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-    <head>
-        <!-- Required meta tags -->
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-        <link rel="icon" href="img/j0904.ico" type="image/png">
-        <title>CosmoLens | ATJ</title>
-        <!-- Bootstrap CSS -->
-        <link rel="stylesheet" href="css/bootstrap.css">
-        <link rel="stylesheet" href="vendors/linericon/style.css">
-        <link rel="stylesheet" href="css/font-awesome.min.css">
-        <link rel="stylesheet" href="vendors/owl-carousel/owl.carousel.min.css">
-        <link rel="stylesheet" href="vendors/lightbox/simpleLightbox.css">
-        <link rel="stylesheet" href="vendors/nice-select/css/nice-select.css">
-        <link rel="stylesheet" href="vendors/animate-css/animate.css">
-        <link rel="stylesheet" href="vendors/popup/magnific-popup.css">
-        <link rel="stylesheet" href="vendors/flaticon/flaticon.css">
-        <!-- main css -->
-        <link rel="stylesheet" href="css/style.css">
-        <link rel="stylesheet" href="css/responsive.css">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <style>
-            * {box-sizing: border-box;}
-            body {font-family: Verdana, sans-serif;}
-            .mySlides {display: none;}
-            img {vertical-align: middle;}
+<head>
+<meta charset="utf-8">
+<title>About</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
-            /* Slideshow container */
-            .slideshow-container {
-                max-width: 1000px;
-                position: relative;
-                margin: auto;
-                }
+<script>
 
-            /* Caption text */
-            .text {
-                color: #f2f2f2;
-                font-size: 15px;
-                padding: 8px 12px;
-                position: absolute;
-                bottom: 8px;
-                width: 100%;
-                text-align: center;
-                }
+const DATA = {
 
-            /* Number text (1/3 etc) */
-            .numbertext {
-                color: #f2f2f2;
-                font-size: 12px;
-                padding: 8px 12px;
-                position: absolute;
-                top: 0;
-                }
+  // ---------- TAMPILAN ----------
+  warnaUtama: "#000000",            // bilah atas dan kaki halaman
+  warnaAksen: "#766dff",            // tombol, tautan, dan tahun aktif
 
-            /* The dots/bullets/indicators */
-            .dot {
-                height: 15px;
-                width: 15px;
-                margin: 0 2px;
-                background-color: #bbb;
-                border-radius: 50%;
-                display: inline-block;
-                transition: background-color 0.6s ease;
-                }
+  // ---------- BILAH ATAS ----------
+  namaSitus: "CosmoLens",
+  logo: "",                          // alamat gambar logo, misalnya "img/logo.png". Kosong = teks namaSitus
+  tautanHome: "index.html",
+  // Menu dengan "sub" tampil sebagai menu tarik-turun. Isi alamat sub menu sesuai situs Anda.
+  menu: [
+    { nama: "Home", tautan: "index.html" },
+    { nama: "Stats", tautan: "dashboard2.html" },
+    { nama: "Research", sub: [ { nama: "Publications", tautan: "results.html" }, { nama: "Member", tautan: "member.html" } ] },
+    { nama: "Teaching", sub: [ { nama: "Courses", tautan: "lectures.html" }, { nama: "Students", tautan: "students.html" } ] },
+    { nama: "Outreach", sub: [ { nama: "Media", tautan: "videos.html" } ] },
+    { nama: "About", sub: [ { nama: "About me", tautan: "about.html" }, { nama: "My Blog", tautan: "blog.html" },{ nama: "Galleries", tautan: "gallery.html" } ] },
+    { nama: "Contact", tautan: "contact.html" }
+  ],
 
-            .active {
-                background-color: none;
-                }
 
-            /* Fading animation */
-            .fade {
-                -webkit-animation-name: fade;
-                -webkit-animation-duration: 1.5s;
-                animation-name: fade;
-                animation-duration: 10s;
-                }
+  // ---------- PROFIL ----------
+  foto: "img/anton.jpg",                          // alamat foto, misalnya "img/anton.jpg". Kosong = inisial nama
+  sapaan: "Hello everybody, I am",
+  nama: "Anton T. Jaelani",
+  peran: "Astrophysicist",
+  // Posisi saat ini. Teks sebelum dan sesudah nama tautan ditulis di "awal" dan "akhir".
+  posisi: [
+    { awal: "Lecturer at", teks: "Undergraduate Programme in Astronomy", url: "https://as.itb.ac.id/Faculty.html", akhir: ", FMNS, ITB." },
+    { awal: "Researcher at", teks: "Astronomy Research Group", url: "https://as.itb.ac.id/Faculty.html", akhir: ", FMNS, ITB." },
+    { awal: "Project Mentor at", teks: "Astro Bridge Program", url: "https://www.astrobridge.org/people", akhir: "." }
+  ],
+  // ikon: "telepon", "email", atau "alamat". tautan boleh kosong "".
+  kontak: [
+    { ikon: "telepon", teks: "+62-22-2511576 (office)", tautan: "tel:+62222511576" },
+    { ikon: "email", teks: "antontj@itb.ac.id", tautan: "mailto:antontj@itb.ac.id" },
+    { ikon: "alamat", teks: "Bandung, Indonesia", tautan: "" }
+  ],
+  // Profil di basis data dan media lain
+  profil: [
+    { nama: "Google Scholar", url: "https://scholar.google.co.id/citations?hl=id&user=0XYGYv4AAAAJ&view_op=list_works&sortby=pubdate" },
+    { nama: "Scopus", url: "https://www.scopus.com/authid/detail.uri?authorId=55991348300" },
+    { nama: "ORCID", url: "https://orcid.org/0000-0001-6282-5778" },
+    { nama: "ResearchGate", url: "https://www.researchgate.net/profile/Anton_Timur_Jaelani2" },
+    { nama: "SciX", url: "https://scixplorer.org/search?d=astrophysics&fq=%7B%21type%3Daqp+v%3D%24fq_selection%7D&fq_selection=(%2A%3A%2A+NOT+docs(ae34487264980dd618d4aebe2862d9f7))&p=1&q=author%3A%22Jaelani%2C+Anton+T.%22&sort=score+desc&sort=date+desc" },
+    { nama: "arXiv", url: "https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=Jaelani%2C+A+T&terms-0-field=author&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=all_dates&date-year=&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=hide&size=50&order=-announced_date_first" },
+    { nama: "Publons", url: "https://publons.com/researcher/2942061/anton-t-jaelani/?utm_campaign=researcher_id_badge" },
+    { nama: "ITB Scholar", url: "https://scholar.itb.ac.id/profile/anton-timur-jaelani_54186" },
+    { nama: "SINTA", url: "https://sinta.kemdiktisaintek.go.id/authors/profile/6719695" },
+    { nama: "LinkedIn", url: "https://www.linkedin.com/in/atj1029/" }
+  ],
+  // Afiliasi lain
+  afiliasi: [
+    { teks: "Bosscha Observatory", url: "https://bosscha.itb.ac.id/id/" },
+    { teks: "Cosmology Group, Kindai University", url: "https://www.cosmology.jp/english/" },
+    { teks: "AI Center", url: "https://aicenter.itb.ac.id" },
+    { teks: "U-CSSTI", url: "https://dpmk.itb.ac.id/pstia/" }
+  ],
 
-            @-webkit-keyframes fade {
-                from {opacity: .4} 
-                to {opacity: 1}
-                }
+  // ---------- TENTANG SAYA ----------
+  judulTentang: "About myself",
+  tentang: "I am an Astrophysicist who grew up from small city, Banjar, West Java. After finishing my PhD from Tohoku University, Japan, I back to my country at the Bosscha Observatory as a researcher for six months. I started my postdoc position with Prof. Kaiki Taro Inoue in Kindai University, Japan, where I spent most of the time participating Strong Lensing working groups in HSC-SSP Program, especially on strong lensing analysis.",
+  cv: { teks: "Curriculum Vitae", url: "https://drive.google.com/file/d/1bkOUA7Yyx_kQTrB6izZUE_q--6ox_XDH/view?usp=sharing" },
 
-            @keyframes fade {
-                from {opacity: .4} 
-                to {opacity: 1}
-                }
+  // ---------- PENGALAMAN DAN PENDIDIKAN ----------
+  // Urutan di sini = urutan tampil (terbaru di atas).
+  judulPengalaman: "My experiences",
+  pengalaman: [
+    { waktu: "05/2022 - present", tempat: "Institut Teknologi Bandung", jabatan: "Assistant Professor", unit: "Astronomy Research Group, FMNS, Bandung, Indonesia" },
+    { waktu: "02/2020 - present", tempat: "Institut Teknologi Bandung", jabatan: "Researcher / Lecturer", unit: "Astronomy Research Group, FMNS, Bandung, Indonesia" },
+    { waktu: "10/2018 - 04/2021", tempat: "Kindai University", jabatan: "Postdoctoral", unit: "Department of Physics, Osaka, Japan" },
+    { waktu: "03/2018 - 09/2018", tempat: "Institut Teknologi Bandung", jabatan: "Researcher", unit: "Bosscha Observatory, FMNS, Bandung, Indonesia" }
+  ],
+  judulPendidikan: "My education",
+  pendidikan: [
+    { waktu: "10/2014 - 03/2018", jenjang: "PhD", program: "Astronomical Institute", tempat: "Tohoku University, Japan" },
+    { waktu: "08/2012 - 07/2014", jenjang: "Master", program: "Graduate Programme in Astronomy", tempat: "Institut Teknologi Bandung, Indonesia" },
+    { waktu: "08/2008 - 07/2012", jenjang: "Bachelor", program: "Undergraduate Programme in Astronomy", tempat: "Institut Teknologi Bandung, Indonesia" },
+    { waktu: "08/2005 - 07/2008", jenjang: "Senior High School", program: "SMA Negeri 1 Banjar", tempat: "Banjar, West Java, Indonesia" },
+    { waktu: "08/2002 - 07/2005", jenjang: "Junior High School", program: "SMP Negeri 3 Banjar", tempat: "Banjar, West Java, Indonesia" },
+    { waktu: "08/1996 - 07/2002", jenjang: "Elementary School", program: "MI Banjar 2", tempat: "Banjar, West Java, Indonesia" }
+  ],
 
-            /* On smaller screens, decrease text size */
-            @media only screen and (max-width: 300px) {
-                .text {font-size: 11px}
-            }       
-        </style>
-    </head>
-    <body>
-        
-        <!--================Header Menu Area =================-->
-        <header class="header_area">
-            <div class="main_menu">
-                <nav class="navbar navbar-expand-lg navbar-light">
-                    <div class="container box_1620">
-                        <!-- Brand and toggle get grouped for better mobile display -->
-                        <a class="navbar-brand logo_h" href="index.html" style="width:13%"><img src="assets/images/publication/logoCL3small.png" alt="" width="100%"></a>
-                        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                            <span class="icon-bar"></span>
-                            <span class="icon-bar"></span>
-                            <span class="icon-bar"></span>
-                        </button>
-                        <!-- Collect the nav links, forms, and other content for toggling -->
-                        <div class="collapse navbar-collapse offset" id="navbarSupportedContent">
-                            <ul class="nav navbar-nav menu_nav ml-auto">
-                                <li class="nav-item active"><a class="nav-link" href="index.html">Home</a></li> 
-                                <li class="nav-item"><a class="nav-link" href="dashboard.html">Stats</a></li>
-                                <li class="nav-item submenu dropdown">
-                                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Research</a>
-                                    <ul class="dropdown-menu">
-                                        <li class="nav-item"><a class="nav-link" href="overview.html">Overview</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="member.html">Member</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="results.html">Results</a></li>
-                                    </ul>
-                                </li> 
-                                <li class="nav-item submenu dropdown">
-                                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Teaching</a>
-                                    <ul class="dropdown-menu">
-                                        <li class="nav-item"><a class="nav-link" href="lectures.html">Lectures</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="students.html">Students</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="thesis.html">Thesis</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="alumni.html">Alumni</a></li>
-                                    </ul>
-                                </li> 
-                                <li class="nav-item submenu dropdown">
-                                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Outreach</a>
-                                    <ul class="dropdown-menu">
-                                        <li class="nav-item"><a class="nav-link" href="oprojects.html">Projects</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="videos.html">Videos</a></li>
-                                    </ul>
-                                </li> 
-                                <li class="nav-item submenu dropdown">
-                                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">About</a>
-                                    <ul class="dropdown-menu">
-                                        <li class="nav-item"><a class="nav-link" href="about.html">Bio</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="gallery.html">Galleries</a></li>
-                                    </ul>
-                                </li> 
-                                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-                            </ul>
-                        </div> 
-                    </div>
-                </nav>
-            </div>
-        </header>
-        <!--================Header Menu Area =================-->
-        
-        <!--================Home Banner Area =================-->
-        <section class="home_banner_area">
-            <div class="container box_1620">
-                <div class="banner_inner d-flex align-items-center">
-                    <div class="banner_content">
-                        <div class="media">
-                            <div class="d-flex">
-                                <img src="img/anton.jpg" alt="" width="415">
-                                
-                            </div>
-                            <div class="media-body">
-                                <div class="personal_text">
-                                    <h6>Hello Everybody, i am</h6>
-                                    <h3>Anton T. Jaelani</h3>
-                                    <h4>Astrophysicist</h4>
-                                    <p>Lecturer at <a href="https://as.itb.ac.id/Faculty.html">Undergraduate Programme in Astronomy</a>, FMNS, ITB.
-                                    <br>Researcher at <a href="https://as.itb.ac.id/Faculty.html">Astronomy Research Group</a>, FMNS, ITB.
-                                    <br>Project Mentor at <a href="https://www.astrobridge.org/people">Astro Bridge Program</a>.</p>
-                                    <ul class="list basic_info">
-                                        <li><a href="#"><i class="lnr lnr-phone-handset"></i> +62-22-2511576 (office)</a></li>
-                                        <li><a href="#"><i class="lnr lnr-envelope"></i> antontj@itb.ac.id</a></li>
-                                        <li><a href="#"><i class="lnr lnr-home"></i> Bandung, Indonesia</a></li>
-                                    </ul>
-                                    <br>
-                                    Links:
-                                    <div class="personal_text">
-                                        <ul class="list personal_social">
-                                            <li><a href="https://scholar.itb.ac.id/profile/anton-timur-jaelani_54186" target="_blank"><i class="ai ai-academia-square"></i></a></li>
-                                            <li><a href="https://www.scopus.com/authid/detail.uri?authorId=55991348300" target="_blank"><i class="ai ai-scopus-square"></i></a></li>
-                                            <li><a href="https://scixplorer.org/search?d=astrophysics&fq=%7B%21type%3Daqp+v%3D%24fq_selection%7D&fq_selection=(%2A%3A%2A+NOT+docs(ae34487264980dd618d4aebe2862d9f7))&p=1&q=author%3A%22Jaelani%2C+Anton+T.%22&sort=score+desc&sort=date+desc" target="_blank"><i class="ai ai-ads-square"></i></a></li>
-                                            <li><a href="https://scholar.google.co.id/citations?hl=id&user=0XYGYv4AAAAJ&view_op=list_works&sortby=pubdate" target="_blank"><i class="ai ai-google-scholar-square"></i></a></li>
-                                            <li><a href="https://publons.com/researcher/2942061/anton-t-jaelani/?utm_campaign=researcher_id_badge" target="_blank"><i class="ai ai-publons-square"></i></a></li>
-                                            <li><a href="https://www.researchgate.net/profile/Anton_Timur_Jaelani2" target="_blank"><i class="ai ai-researchgate-square"></i></a></li>
-                                            <li><a href="https://orcid.org/0000-0001-6282-5778" target="_blank"><i class="ai ai-orcid-square"></i></a></li>
-                                            <li><a href="https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=Jaelani%2C+A+T&terms-0-field=author&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=all_dates&date-year=&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=hide&size=50&order=-announced_date_first" target="_blank"><i class="ai ai-arxiv-square"></i></a></li>
-                                            <li><a href="https://www.linkedin.com/in/atj1029/" target="_blank"><i class="fa fa-linkedin"></i></a></li>
-                                            <li><a href="https://sinta.kemdiktisaintek.go.id/authors/profile/6719695" target="_blank"><img src="assets/images/sinta_logo.png" style="width:15px"></a></li>
-                                        </ul>
-                                    </div>
-                                <br>
-                                </div>
-                                    <a href="https://bosscha.itb.ac.id/id/" target="_blank" >Bosscha Observatory</a>;
-                                    <a href="https://www.cosmology.jp/english/" target="_blank" >Cosmology Group, Kindai University</a>;
-                                    <a href="https://aicenter.itb.ac.id" target="_blank" >U-CoE AI-VLB</a>;
-                                    <a href="https://dpmk.itb.ac.id/pstia/" target="_blank" >U-CSSTI</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!--================End Home Banner Area =================-->
-        
-        <!--================Welcome Area =================-->
-        <section class="welcome_area p_120">
-            <div class="container">
-                <div class="row welcome_inner">
-                    <div class="col-lg-6">
-                        <div class="welcome_text">
-                            <h4>About Myself</h4>
-                            <p>I am an Astrophysicist who grew up from small city, Banjar, West Java. After finishing my PhD from Tohoku University, Japan, I back to my country at the Bosscha Observatory as a researcher for six months. I started my postdoc position with Prof. Kaiki Taro Inoue in Kindai University, Japan, where I spent most of the time participating Strong Lensing working groups in HSC-SSP Program, especially on strong lensing analysis.</p>
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <div class="wel_item">
-                                        <i class="lnr lnr-database"></i>
-                                        <p><a href="https://drive.google.com/file/d/1bkOUA7Yyx_kQTrB6izZUE_q--6ox_XDH/view?usp=sharing" target="_blank" >Curriculum Vitae</a></p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="tools_expert">
-                            <div class="slideshow-container">
-                                <div class="mySlides fade">
-                                    <div class="numbertext"></div>
-                                        <img src="assets/images/logoCL2.png" style="width:50%" class="center">
-                                    <div class="text"></div>
-                                </div>
+  // ---------- YANG SAYA KERJAKAN ----------
+  judulKegiatan: "What I am doing",
+  pengantarKegiatan: "As a lecturer in Indonesia, I implement the Three Pillars of Higher Education, comprising Education, Research and Community Service.",
+  // ikon: "pendidikan", "pengabdian", atau "riset"
+  kegiatan: [
+    { ikon: "pendidikan", judul: "Education", isi: "Since I joined ITB, I've been teaching some lectures, e. g., Astrophysics, Cosmology, Extragalactic, and Capita Selecta in Astrophysics." },
+    { ikon: "pengabdian", judul: "Community Service", isi: "I and Medhok Sains team initiated to make a YouTube channel to talk about science to the public." },
+    { ikon: "riset", judul: "Research", isi: "My research’s activities is concentrating on structure formation, mass distribution, high redshift object in order to study galaxy evolution using gravitational lensing as main tool to study those topics." }
+  ],
 
-                                <div class="mySlides fade">
-                                    <div class="numbertext"></div>
-                                        <img src="img/blog/main-blog/kindai.jpg" style="width:100%">
-                                    <div class="text">Cosmology Group, Kindai University</div>
-                                </div>
+  // ---------- KAKI HALAMAN ----------
+  judulAlamat: "Office address",
+  alamat: ["Jl. Ganesha No. 10", "CAS Building, 6th Floor", "Bandung, West Java", "Indonesia 40132"],
+  judulTautan: "Links",
+  tautanKaki: [
+    { teks: "Institut Teknologi Bandung", url: "https://www.itb.ac.id/" },
+    { teks: "Faculty of Mathematics and Natural Sciences", url: "https://fmipa.itb.ac.id/" },
+    { teks: "Astronomy Research Group", url: "https://www.as.itb.ac.id/" },
+    { teks: "AI Center", url: "https://aicenter.itb.ac.id" },
+    { teks: "U-CSSTI", url: "https://dpmk.itb.ac.id/pstia/" }
+  ],
+  hakCipta: "Anton T. Jaelani"
+};
+/* ================= AKHIR BAGIAN YANG PERLU DIUBAH ================= */
+</script>
 
-                                <div class="mySlides fade">
-                                    <div class="numbertext"></div>
-                                        <img src="img/blog/main-blog/sl.jpg" style="width:100%">
-                                    <div class="text">Strong Lensing People</div>
-                                </div>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--main:#000;--on:#fff;--acc:#766dff;--bg:light-dark(#fff,#0c0c11);--ink:light-dark(#222,#f4f4fb);--soft:light-dark(#686868,#b4b4c0);--line:light-dark(#e4e3ee,#34343f);--field:light-dark(#f9f9ff,#17171f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.015em;text-wrap:balance;margin:0}
+a{color:inherit;text-underline-offset:4px}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer}img{max-width:100%}
+.w{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
 
-                                <div class="mySlides fade">
-                                    <div class="numbertext"></div>
-                                        <img src="img/blog/main-blog/tohoku.jpg" style="width:100%">
-                                    <div class="text">Futamase sensei's Lab</div>
-                                </div>
+<style>
+.nav{position:sticky;top:0;z-index:10;background:var(--main);color:var(--on)}
+.nav .w{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{margin-right:auto;display:flex;align-items:center;text-decoration:none;font:700 23px "Familjen Grotesk",sans-serif}.brand img{height:42px;width:auto}
+.menu{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.menu>li{position:relative}.menu a,.menu button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;background:none;text-decoration:none;font-weight:600;font-size:15px;border-radius:8px}
+.menu a:hover,.menu button:hover,.menu button[aria-expanded=true]{background:color-mix(in srgb,var(--on) 14%,transparent)}
+.menu button::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.menu ul{position:absolute;top:calc(100% + 6px);left:0;min-width:200px;list-style:none;margin:0;padding:6px;background:var(--bg);color:var(--ink);border-radius:12px;box-shadow:0 12px 40px #0003}
+.menu>li>a[aria-current]{box-shadow:inset 0 -3px var(--acc);border-radius:8px 8px 0 0}.menu ul a{font-weight:500;border-radius:8px}.menu ul a:hover{background:var(--field)}
+#burger{display:none;width:44px;height:44px;border:0;background:none;padding:10px}#burger i{display:block;height:2px;background:currentColor;margin:5px 0}
+@media(max-width:900px){#burger{display:block}.menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--main);padding:8px max(5vw,16px) 16px}.menu.open{display:flex}.menu ul{position:static;box-shadow:none;background:none;color:inherit;padding:0 0 0 16px}.menu ul a:hover{background:color-mix(in srgb,var(--on) 14%,transparent)}}
+.pf{background:var(--main);color:var(--on);padding-block:clamp(40px,6vw,80px)}
+.pf .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ph{aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:color-mix(in srgb,var(--acc) 40%,var(--main));display:grid;place-items:center;font:700 clamp(60px,9vw,120px) "Familjen Grotesk",sans-serif;color:var(--on)}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.hi{font-size:17px;opacity:.75;margin:0}.pf h1{font-size:clamp(40px,6vw,72px);line-height:1;margin:8px 0 10px}.role{font:600 clamp(20px,2.2vw,26px) "Familjen Grotesk",sans-serif;color:color-mix(in srgb,var(--acc) 55%,#fff);margin:0 0 20px}
+.pos{margin:0 0 22px;padding:0;list-style:none;font-size:17px;line-height:1.55}.pos li{padding:2px 0}.pos a{color:color-mix(in srgb,var(--acc) 55%,#fff);font-weight:600}
+.kt{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 24px;padding:0;list-style:none;font-size:16px}.kt li{display:flex;align-items:center;gap:8px}.kt svg{width:20px;height:20px;color:color-mix(in srgb,var(--acc) 55%,#fff);flex:none}.kt a{text-decoration:none}.kt a:hover{text-decoration:underline}
+.pl{display:flex;flex-wrap:wrap;gap:8px}.pl a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid color-mix(in srgb,var(--on) 28%,transparent);text-decoration:none;font-weight:600;font-size:14px}.pl a:hover{background:var(--on);color:var(--main)}
+.lab{font-size:14px;opacity:.7;margin:22px 0 8px}.af{font-size:15px;opacity:.85;margin:0}.af a{color:inherit}
+@media(max-width:760px){.pf .w{grid-template-columns:minmax(0,1fr)}.ph{max-width:300px;aspect-ratio:1}}
+.ab{padding-block:clamp(48px,7vw,96px)}.ab .w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,4vw,56px);align-items:start}.ab h2,.tl h2,.wd h2{font-size:clamp(30px,4vw,44px);margin-bottom:18px}.ab p{margin:0;font-size:18px;line-height:1.7;max-width:68ch}
+.cv{display:flex;flex-direction:column;gap:10px;background:var(--field);border-radius:16px;padding:26px}.cv b{font:700 22px "Familjen Grotesk",sans-serif}.cv span{color:var(--soft);font-size:15px}.cv .btn{align-self:flex-start;margin-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none}.btn:hover{filter:brightness(1.1)}
+@media(max-width:760px){.ab .w{grid-template-columns:minmax(0,1fr)}}
+.tl{background:var(--main);color:var(--on);padding-block:clamp(48px,7vw,96px)}.tl .w{max-width:900px}
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:color-mix(in srgb,var(--on) 12%,transparent);margin-bottom:36px}.tabs button{min-height:44px;padding:0 20px;border:0;border-radius:99px;background:none;font-weight:700;font-size:15px}.tabs [aria-selected=true]{background:var(--on);color:var(--main)}
+.line{list-style:none;margin:0;padding:0;position:relative}.line::before{content:"";position:absolute;left:calc(32% + 7px);top:8px;bottom:8px;width:2px;background:color-mix(in srgb,var(--on) 22%,transparent)}
+.line li{display:grid;grid-template-columns:32% 16px minmax(0,1fr);gap:0 22px;padding:14px 0}.line time{text-align:right;font-size:15px;opacity:.7;padding-top:4px;font-variant-numeric:tabular-nums}
+.line li::after{content:"";grid-column:2;grid-row:1;width:16px;height:16px;margin-top:6px;border-radius:50%;background:var(--main);border:3px solid var(--acc);position:relative;z-index:1}
+.line div{grid-column:3;grid-row:1}.line h3{font-size:22px}.line p{margin:4px 0 0;opacity:.75;font-size:16px;line-height:1.5}.line li:first-child::after{background:var(--acc)}
+@media(max-width:600px){.line::before{left:7px}.line li{grid-template-columns:16px minmax(0,1fr)}.line li::after{grid-column:1}.line time{grid-column:2;grid-row:1;text-align:left;padding:0}.line div{grid-column:2;grid-row:2}}
+.wd{background:var(--field);padding-block:clamp(48px,7vw,96px)}.wd .top{max-width:720px;margin-bottom:28px}.wd .top p{margin:0;color:var(--soft);font-size:18px}
+.wc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}.wc article{background:var(--bg);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.wc .ic{width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--acc) 16%,var(--bg));color:var(--acc);display:grid;place-items:center}.wc svg{width:26px;height:26px}.wc h3{font-size:22px}.wc p{margin:0;color:var(--soft);font-size:16px}
+.ft{background:var(--main);color:var(--on);padding-block:56px 32px;font-size:15px}.ft .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px}.ft h3{font-size:20px;margin-bottom:14px}.ft p{margin:0;opacity:.8;line-height:1.7}.ft ul{list-style:none;margin:0;padding:0}.ft li a{display:inline-block;padding:4px 0;color:color-mix(in srgb,var(--acc) 65%,#fff)}.ft .cp{grid-column:1/-1;border-top:1px solid color-mix(in srgb,var(--on) 18%,transparent);padding-top:20px;opacity:.7}
+.err{background:#fff1ee;color:#7a1405;padding:16px max(5vw,16px)}[hidden]{display:none!important}
+</style>
+<header class="nav"><div class="w"><a class="brand" id="brand" href="#"></a><button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button><ul class="menu" id="menu"></ul></div></header>
+<section class="pf"><div class="w"><div class="ph" id="foto"></div><div>
+  <p class="hi" id="sapaan"></p><h1 id="nama"></h1><p class="role" id="peran"></p>
+  <ul class="pos" id="posisi"></ul><ul class="kt" id="kontak"></ul>
+  <p class="lab">Profiles</p><div class="pl" id="profil"></div>
+  <p class="lab" id="lafi">Also affiliated with</p><p class="af" id="afiliasi"></p>
+</div></div></section>
+<section class="ab"><div class="w"><div><h2 id="jt2"></h2><p id="tentang"></p></div><aside class="cv" id="cvbox"><b id="cvt"></b><span>Full academic record: education, positions, publications, and grants.</span><a class="btn" id="cvl" href="#" rel="noopener">Open</a></aside></div></section>
+<section class="tl" aria-labelledby="tab-p"><div class="w"><div class="tabs" role="tablist"><button type="button" role="tab" id="tab-p" aria-controls="pan-p" aria-selected="true"></button><button type="button" role="tab" id="tab-e" aria-controls="pan-e" aria-selected="false" tabindex="-1"></button></div>
+  <ol class="line" id="pan-p" role="tabpanel" aria-labelledby="tab-p"></ol><ol class="line" id="pan-e" role="tabpanel" aria-labelledby="tab-e" hidden></ol></div></section>
+<section class="wd"><div class="w"><div class="top"><h2 id="jk2"></h2><p id="pk2"></p></div><div class="wc" id="kegiatan"></div></div></section>
+<footer class="ft"><div class="w"><div><h3 id="ja"></h3><p id="alamat"></p></div><div><h3 id="jt"></h3><ul id="tk"></ul></div><div class="cp" id="cp"></div></div></footer>
 
-                                <div class="mySlides fade">
-                                    <div class="numbertext"></div>
-                                        <img src="img/blog/main-blog/sendai_group_photo.jpg" style="width:100%">
-                                    <div class="text">HSC User Meeting 2017</div>
-                                </div>
+<!-- Kode tampilan: tidak perlu diubah -->
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),url=u=>/^(https?:|mailto:|#|[\w./-]+$)/i.test(String(u||''))?u:'#';
+if(typeof DATA==='undefined'){document.body.insertAdjacentHTML('afterbegin','<div class="err" role="alert"><b>Ada salah ketik di blok DATA.</b> Periksa tanda koma, kutip, dan kurung di bagian yang terakhir diubah.</div>')}else{
+const hex=(v,f)=>/^#[0-9a-f]{6}$/i.test(v)?v:f,lum=h=>{const [r,g,b]=[1,3,5].map(i=>{const v=parseInt(h.substr(i,2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+const st=document.documentElement.style,m=hex(DATA.warnaUtama,'#000000');st.setProperty('--main',m);st.setProperty('--on',lum(m)>.25?'#222':'#fff');st.setProperty('--acc',hex(DATA.warnaAksen,'#766dff'));
+const arr=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object'):[];
+document.title=DATA.namaSitus||'Home';
 
-                                <div class="mySlides fade">
-                                    <div class="numbertext"></div>
-                                        <img src="img/blog/main-blog/2913.jpg" style="width:100%">
-                                    <div class="text"></div>
-                                </div>
+// Bilah atas dan menu tarik-turun
+const br=$('#brand');br.href=url(DATA.tautanHome);br.innerHTML=DATA.logo?`<img src="${esc(DATA.logo)}" alt="${esc(DATA.namaSitus)}">`:esc(DATA.namaSitus);
+$('#menu').innerHTML=arr(DATA.menu).map((x,i)=>arr(x.sub).length?`<li><button type="button" aria-expanded="false" aria-controls="sub${i}">${esc(x.nama)}</button><ul id="sub${i}" hidden>${arr(x.sub).map(s=>`<li><a href="${esc(url(s.tautan))}">${esc(s.nama)}</a></li>`).join('')}</ul></li>`:`<li><a href="${esc(url(x.tautan))}">${esc(x.nama)}</a></li>`).join('');
+{const f=decodeURIComponent(location.pathname.split('/').pop())||'index.html';document.querySelectorAll('.menu a').forEach(x=>{if(x.getAttribute('href')===f)x.setAttribute('aria-current','page')})}
+const tutup=k=>document.querySelectorAll('.menu button[aria-expanded=true]').forEach(b=>{if(b!==k){b.setAttribute('aria-expanded','false');b.nextElementSibling.hidden=true}});
+document.addEventListener('click',e=>{const b=e.target.closest('.menu button');tutup(b);if(b){const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.nextElementSibling.hidden=!o}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){tutup();$('#menu').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}});
+$('#burger').onclick=()=>{const o=$('#menu').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
 
-                                <div class="mySlides fade">
-                                    <div class="numbertext"></div>
-                                        <img src="img/blog/main-blog/anu.jpg" style="width:100%">
-                                    <div class="text">With Dr. Anupreeta More</div>
-                                </div>
-                            </div>
-                            <br>
+// Profil
+document.title=(DATA.nama||'About')+' | '+(DATA.namaSitus||'');
+const T=(s,v)=>{const e=$(s);if(e)e.textContent=v??''};
+const ini=String(DATA.nama||'').split(/\s+/).filter(w=>/^[A-Z]/.test(w)).map(w=>w[0]).slice(0,2).join('');
+$('#foto').innerHTML=DATA.foto?`<img src="${esc(DATA.foto)}" alt="${esc(DATA.nama)}" onerror="this.replaceWith(document.createTextNode('${esc(ini)}'))">`:esc(ini);
+T('#sapaan',DATA.sapaan);T('#nama',DATA.nama);T('#peran',DATA.peran);
+$('#posisi').innerHTML=arr(DATA.posisi).map(p=>`<li>${esc(p.awal)} ${p.url?`<a href="${esc(url(p.url))}" rel="noopener">${esc(p.teks)}</a>`:esc(p.teks)}${esc(p.akhir)}</li>`).join('');
+const IK={telepon:'<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',email:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',alamat:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ pendidikan:'<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',pengabdian:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',riset:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IK[k]||IK.alamat}</svg>`;
+$('#kontak').innerHTML=arr(DATA.kontak).map(k=>`<li>${svg(k.ikon)}${k.tautan?`<a href="${esc(url(k.tautan))}">${esc(k.teks)}</a>`:esc(k.teks)}</li>`).join('');
+$('#profil').innerHTML=arr(DATA.profil).map(p=>`<a href="${esc(url(p.url))}" rel="noopener">${esc(p.nama)}</a>`).join('');
+const AF=arr(DATA.afiliasi);$('#afiliasi').innerHTML=AF.map(a=>a.url?`<a href="${esc(url(a.url))}" rel="noopener">${esc(a.teks)}</a>`:esc(a.teks)).join('; ');if(!AF.length){$('#afiliasi').hidden=$('#lafi').hidden=true}
 
-                            <div style="text-align:center">
-                                <span class="dot"></span> 
-                                <span class="dot"></span> 
-                                <span class="dot"></span> 
-                                <span class="dot"></span> 
-                                <span class="dot"></span> 
-                                <span class="dot"></span> 
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!--================End Welcome Area =================-->
-        
-        <!--================My Tabs Area =================-->
-        <section class="mytabs_area p_120">
-            <div class="container">
-                <div class="tabs_inner">
-                    <ul class="nav nav-tabs" id="myTab" role="tablist">
-                        <li class="nav-item">
-                            <a class="nav-link active" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home" aria-selected="true">My Experiences</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" id="profile-tab" data-toggle="tab" href="#profile" role="tab" aria-controls="profile" aria-selected="false">My Education</a>
-                        </li>
-                    </ul>
-                    <div class="tab-content" id="myTabContent">
-                        <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
-                            <ul class="list">
-                                <li>
-                                    <span></span>
-                                    <div class="media">
-                                        <div class="d-flex">
-                                            <p>05/2022 - present</p>
-                                        </div>
-                                        <div class="media-body">
-                                            <h4>Institut Teknologi Bandung</h4>
-                                            <p>Assistant Professor<br />Astronomy Research Group, FMNS, Bandung, Indonesia</p>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li>
-                                    <span></span>
-                                    <div class="media">
-                                        <div class="d-flex">
-                                            <p>02/2020 - present</p>
-                                        </div>
-                                        <div class="media-body">
-                                            <h4>Institut Teknologi Bandung</h4>
-                                            <p>Researcher / Lecturer<br />Astronomy Research Group, FMNS, Bandung, Indonesia</p>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li>
-                                    <span></span>
-                                    <div class="media">
-                                        <div class="d-flex">
-                                            <p>10/2018 - 04/2021</p>
-                                        </div>
-                                        <div class="media-body">
-                                            <h4>Kindai University</h4>
-                                            <p>Postdoctoral <br />Department of Physics, Osaka, Japan</p>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li>
-                                <span></span>
-                                    <div class="media">
-                                        <div class="d-flex">
-                                            <p>03/2018 - 09/2018</p>
-                                        </div>
-                                        <div class="media-body">
-                                            <h4>Institut Teknologi Bandung</h4>
-                                            <p>Researcher <br />Bosscha Observatory, FMNS, Bandung, Indonesia</p>
-                                        </div>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
-                            <ul class="list">
-                                <li>
-                                    <span></span>
-                                    <div class="media">
-                                        <div class="d-flex">
-                                            <p>10/2014 - 03/2018</p>
-                                        </div>
-                                        <div class="media-body">
-                                            <h4>PhD</h4>
-                                            <p>Astronomical Institute <br />Tohoku University, Japan</p>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li>
-                                    <span></span>
-                                    <div class="media">
-                                        <div class="d-flex">
-                                            <p>08/2012 - 07/2014</p>
-                                        </div>
-                                        <div class="media-body">
-                                            <h4>Master</h4>
-                                            <p>Graduate Programme in Astronomy <br />Institut Teknologi Bandung, Indonesia</p>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li>
-                                <span></span>
-                                    <div class="media">
-                                        <div class="d-flex">
-                                            <p>08/2008 - 07/2012</p>
-                                        </div>
-                                        <div class="media-body">
-                                            <h4>Bachelor</h4>
-                                            <p>Ungraduate Programme in Astronomy <br />Institut Teknologi Bandung, Indonesia</p>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li>
-                                <span></span>
-                                    <div class="media">
-                                        <div class="d-flex">
-                                            <p>08/2005 - 07/2008</p>
-                                        </div>
-                                        <div class="media-body">
-                                            <h4>Senior High School</h4>
-                                            <p>SMA Negeri 1 Banjar <br />Banjar, West Java, Indonesia</p>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li>
-                                <span></span>
-                                    <div class="media">
-                                        <div class="d-flex">
-                                            <p>08/2002 - 07/2005</p>
-                                        </div>
-                                        <div class="media-body">
-                                            <h4>Junior High School</h4>
-                                            <p>SMP Negeri 3 Banjar <br />Banjar, West Java, Indonesia</p>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li>
-                                <span></span>
-                                    <div class="media">
-                                        <div class="d-flex">
-                                            <p>08/1996 - 07/2002</p>
-                                        </div>
-                                        <div class="media-body">
-                                            <h4>Elementary School</h4>
-                                            <p>MI Banjar 2<br />Banjar, West Java, Indonesia</p>
-                                        </div>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!--================End My Tabs Area =================-->
-        
-        <!--================Feature Area =================-->
-        <section class="feature_area p_120">
-            <div class="container">
-                <div class="main_title">
-                    <h2>What I am doing</h2>
-                    <p>As a lecturer in Indonesia, I have to implemened the Three Pillars of Higher Education which is comprising Education, Research and Community Service.</p>
-                </div>
-                <div class="feature_inner row">
-                    <div class="col-lg-4 col-md-6">
-                        <div class="feature_item">
-                            <i class="flaticon-city"></i>
-                            <h4>Education</h4>
-                            <p>Since I joined ITB, I've been teaching some lectures, e. g., Astrophysics, Cosmology, Extragalactic, and Capita Selecta in Astrophysics.</p>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6">
-                        <div class="feature_item">
-                            <i class="flaticon-skyline"></i>
-                            <h4>Community Service</h4>
-                            <p>I and Medhok Sains team initiated to make a YouTube channel to talk about science to the public.</p>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6">
-                        <div class="feature_item">
-                            <i class="flaticon-sketch"></i>
-                            <h4>Research</h4>
-                            <p>My research’s activities is concentrating on structure formation, mass distribution, high redshift object in order to study galaxy evolution using gravitational lensing as main tool to study those topics.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!--================End Feature Area =================-->
-        
-        <!--================Footer Area =================-->
-        <footer class="footer_area p_120">
-            <div class="container">
-                <div class="row footer_inner">
-                    <div class="col-lg-6 col-sm-6">
-                        <aside class="f_widget ab_widget">
-                            <div class="f_title">
-                                <h3>Office address</h3>
-                            </div>
-                            <p>Jl. Ganesha No. 10
-                            <br>CAS Building, 6th Floor
-                            <br>Bandung, West Java
-                            <br>Indonesia 40132</p>
-                            <p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->Copyright &copy;<script>document.write(new Date().getFullYear());</script> Anton T. Jaelani | This template is made by <a href="https://colorlib.com" target="_blank">Colorlib</a><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p>
-                        </aside>
-                    </div>
-                    <div class="col-lg-6 col-sm-6">
-                        <aside class="f_widget news_widget">
-                            <div class="f_title">
-                                <h3>Links</h3>
-                            </div>
-                            <p><a href="https://www.itb.ac.id/" target="_blank" >Institut Teknologi Bandung</a>
-                            <br><a href="https://fmipa.itb.ac.id/" target="_blank" >Faculty of Mathematics and Natural Sciences</a>
-                            <br><a href="https://www.as.itb.ac.id/" target="_blank" >Astronomy Research Group</a>
-                            <br><a href="https://aicenter.itb.ac.id">U-CoE AI-VLB</a>
-                            <br><a href="https://dpmk.itb.ac.id/pstia/">U-CSSTI</a></p>
-                        </aside>
-                    </div>
-                </div>
-            </div>
-        </footer>
-        <!--================End Footer Area =================-->             
-        
-        <!-- Optional JavaScript -->
-        <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-        <script src="js/jquery-3.3.1.min.js"></script>
-        <script src="js/popper.js"></script>
-        <script src="js/bootstrap.min.js"></script>
-        <script src="js/stellar.js"></script>
-        <script src="vendors/lightbox/simpleLightbox.min.js"></script>
-        <script src="vendors/nice-select/js/jquery.nice-select.min.js"></script>
-        <script src="vendors/isotope/imagesloaded.pkgd.min.js"></script>
-        <script src="vendors/isotope/isotope.pkgd.min.js"></script>
-        <script src="vendors/owl-carousel/owl.carousel.min.js"></script>
-        <script src="vendors/popup/jquery.magnific-popup.min.js"></script>
-        <script src="js/jquery.ajaxchimp.min.js"></script>
-        <script src="vendors/counter-up/jquery.waypoints.min.js"></script>
-        <script src="vendors/counter-up/jquery.counterup.min.js"></script>
-        <script src="js/mail-script.js"></script>
-        <script src="js/theme.js"></script>
-        <script>
-            var slideIndex = 0;
-            showSlides();
+// Tentang saya
+T('#jt2',DATA.judulTentang);T('#tentang',DATA.tentang);
+if(DATA.cv?.url){T('#cvt',DATA.cv.teks||'Curriculum Vitae');$('#cvl').href=url(DATA.cv.url)}else $('#cvbox').hidden=true;
 
-            function showSlides() {
-                var i;
-                var slides = document.getElementsByClassName("mySlides");
-                var dots = document.getElementsByClassName("dot");
-                for (i = 0; i < slides.length; i++) {
-                    slides[i].style.display = "none";  
-                }
-                slideIndex++;
-                if (slideIndex > slides.length) {slideIndex = 1}    
-                for (i = 0; i < dots.length; i++) {
-                    dots[i].className = dots[i].className.replace(" active", "");
-                }
-                slides[slideIndex-1].style.display = "block";  
-                dots[slideIndex-1].className += " active";
-                setTimeout(showSlides, 10000); // Change image every 2 seconds
-                }
-        </script>
-        <link rel="stylesheet" href="academicons/css/academicons.min.css"/>
-    </body>
+// Pengalaman dan pendidikan dalam tab
+T('#tab-p',DATA.judulPengalaman);T('#tab-e',DATA.judulPendidikan);
+$('#pan-p').innerHTML=arr(DATA.pengalaman).map(x=>`<li><time>${esc(x.waktu)}</time><div><h3>${esc(x.tempat)}</h3><p>${esc(x.jabatan)}<br>${esc(x.unit)}</p></div></li>`).join('');
+$('#pan-e').innerHTML=arr(DATA.pendidikan).map(x=>`<li><time>${esc(x.waktu)}</time><div><h3>${esc(x.jenjang)}</h3><p>${esc(x.program)}<br>${esc(x.tempat)}</p></div></li>`).join('');
+const TB=[$('#tab-p'),$('#tab-e')],pilih=t=>TB.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#'+b.getAttribute('aria-controls')).hidden=!on});
+TB.forEach((b,i)=>{b.onclick=()=>pilih(b);b.onkeydown=e=>{if(/^Arrow(Left|Right)$/.test(e.key)){const n=TB[1-i];pilih(n);n.focus()}}});
+
+// Yang saya kerjakan
+T('#jk2',DATA.judulKegiatan);T('#pk2',DATA.pengantarKegiatan);
+$('#kegiatan').innerHTML=arr(DATA.kegiatan).map(k=>`<article><span class="ic">${svg(k.ikon)}</span><h3>${esc(k.judul)}</h3><p>${esc(k.isi)}</p></article>`).join('');
+
+// Kaki halaman
+$('#ja').textContent=DATA.judulAlamat||'';$('#alamat').innerHTML=(DATA.alamat||[]).map(esc).join('<br>');
+$('#jt').textContent=DATA.judulTautan||'';$('#tk').innerHTML=arr(DATA.tautanKaki).map(l=>`<li><a href="${esc(url(l.url))}" rel="noopener">${esc(l.teks)}</a></li>`).join('');
+$('#cp').textContent=`Copyright © ${new Date().getFullYear()} ${DATA.hakCipta||''}`;
+}
+}
+</script>
+</body>
 </html>
