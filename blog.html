@@ -1,260 +1,273 @@
-<!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <script nonce="undefined" src="https://cdn.zingchart.com/zingchart.min.js"></script>
-        <style>
-            .zc-body {
-            background: #ecf2f6;
-            }
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Template postingan</title>
+<meta name="Blog" content="Blog">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
-            .chart--container {
-            height: 100%;
-            width: 100%;
-            min-height: 830px;
-            }
+<script>
+/* ================================================================
+   1. UBAH INFORMASI TULISAN DI SINI
+      Ganti teks di antara tanda kutip "...". Simpan, lalu muat ulang.
+   2. ISI TULISAN ditulis di bawah, cari "ISI TULISAN MULAI DI SINI".
+   ================================================================ */
+const DATA = {
 
-            .zc-ref {
-            display: none;
-            }
-        </style>
+  // ---------- SITUS ----------
+  namaSitus: "CosmoLens",
+  tautanHome: "index.html",            // tujuan saat nama situs diklik
+  menu: [                              // tautan di bilah atas
+    { nama: "Home", tautan: "index.html" },
+    { nama: "My Thoughts", tautan: "#" },
+    { nama: "What I’m Working On", tautan: "dashboard2.html" }
+  ],
+  warnaUtama: "#000000",               // bilah atas dan kaki halaman
+  warnaAksen: "#007bff",               // tautan dan sorotan
 
-        <!-- Required meta tags -->
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-        <link rel="icon" href="img/j0904.ico" type="image/png">
-        <title>CosmoLens | ATJ</title>
-        <!-- Bootstrap CSS -->
-        <link rel="stylesheet" href="css/bootstrap.css">
-        <link rel="stylesheet" href="vendors/linericon/style.css">
-        <link rel="stylesheet" href="css/font-awesome.min.css">
-        <link rel="stylesheet" href="vendors/owl-carousel/owl.carousel.min.css">
-        <link rel="stylesheet" href="vendors/lightbox/simpleLightbox.css">
-        <link rel="stylesheet" href="vendors/nice-select/css/nice-select.css">
-        <link rel="stylesheet" href="vendors/animate-css/animate.css">
-        <link rel="stylesheet" href="vendors/popup/magnific-popup.css">
-        <!-- main css -->
-        <link rel="stylesheet" href="css/style.css">
-        <link rel="stylesheet" href="css/responsive.css">
-        <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
-    </head>
-    <body>
-        
-        <!--================Header Menu Area =================-->
-        <header class="header_area">
-            <div class="main_menu">
-                <nav class="navbar navbar-expand-lg navbar-light">
-                    <div class="container box_1620">
-                        <!-- Brand and toggle get grouped for better mobile display -->
-                        
-                        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                            <span class="icon-bar"></span>
-                            <span class="icon-bar"></span>
-                            <span class="icon-bar"></span>
-                        </button>
-                        <!-- Collect the nav links, forms, and other content for toggling -->
-                        <div class="collapse navbar-collapse offset" id="navbarSupportedContent">
-                            <ul class="nav navbar-nav menu_nav ml-auto">
-                                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li> 
-                                <li class="nav-item"><a class="nav-link" href="dashboard.html">Stats</a></li>
-                                <li class="nav-item submenu dropdown">
-                                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Research</a>
-                                    <ul class="dropdown-menu">
-                                        <li class="nav-item"><a class="nav-link" href="overview.html">Overview</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="member.html">Member</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="results.html">Results</a></li>
-                                    </ul>
-                                </li> 
-                                <li class="nav-item submenu dropdown">
-                                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Teaching</a>
-                                    <ul class="dropdown-menu">
-                                        <li class="nav-item"><a class="nav-link" href="lectures.html">Lectures</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="students.html">Students</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="thesis.html">Thesis</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="alumni.html">Alumni</a></li>
-                                    </ul>
-                                </li> 
-                                <li class="nav-item submenu dropdown">
-                                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Outreach</a>
-                                    <ul class="dropdown-menu">
-                                        <li class="nav-item"><a class="nav-link" href="oprojects.html">Projects</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="videos.html">Videos</a></li>
-                                    </ul>
-                                </li> 
-                                <li class="nav-item submenu dropdown">
-                                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">About</a>
-                                    <ul class="dropdown-menu">
-                                        <li class="nav-item"><a class="nav-link" href="about.html">Bio</a></li>
-                                        <li class="nav-item active"><a class="nav-link" href="blog.html">Blog</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="gallery.html">Galleries</a></li>
-                                    </ul>
-                                </li> 
-                                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-                            </ul>
-                        </div> 
-                    </div>
-                </nav>
-            </div>
-        </header>
-        <!--================Header Menu Area =================-->
-        
-        <!--================Home Banner Area =================-->
-        <section class="home_banner_area blog_banner">
-            <div class="banner_inner d-flex align-items-center">
-            	<div class="overlay bg-parallax" data-stellar-ratio="0.9" data-stellar-vertical-offset="0" data-background=""></div>
-				<div class="container">
-					<div class="blog_b_text text-center">
-						<h2>Treading <br/> The Long Path Uphill</h2>
-						<p>Every aspirational experience has a moment in its existence.</p>
-					</div>
-				</div>
-            </div>
-        </section>
-        <!--================End Home Banner Area =================-->
-        
-        <!--================Blog Area =================-->
-        <section class="blog_area">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-12">
-                        <div class="blog_left_sidebar">
-                            <article class="row blog_item">
-                                <div class="col-md-12">
-                                    <div class="blog_info text-left">
-                                        <div class="post_tag">
-                                            <a class="active" href="#">Sharing,</a>
-                                            <a href="#">Lifestyle</a>
-                                        </div>
-                                    </div>
-                                    <div class="blog_post">
-                                        <img src="assets/images/ishida24.png" alt="" style="width:30%" class="center">
-                                        <div class="blog_details">
-                                            <a href="#"><h2>Astronomy Binoculars A Great Alternative</h2></a>
-                                            <p>MCSE boot camps have its supporters and its detractors. Some people do not understand why you should have to spend money on boot camp when you can get the MCSE study materials yourself at a fraction.</p>
-                                            <!-- <a href="single-blog.html" class="white_bg_btn">View More</a>-->
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-                            <!-- <article class="row blog_item">
-                                <div class="col-md-12">
-                                    <div class="blog_info text-left">
-                                        <div class="post_tag">
-                                            <a href="#">Food,</a>
-                                            <a class="active" href="#">Technology,</a>
-                                            <a href="#">Politics,</a>
-                                            <a href="#">Lifestyle</a>
-                                        </div>
-                                    </div>
-                                    <div class="blog_post">
-                                        <img src="assets/images/ishida24.png" alt="" style="width:30%" class="center">
-                                        <div class="blog_details">
-                                            <a href="single-blog.html"><h2>Astronomy Binoculars A Great Alternative</h2></a>
-                                            <p>MCSE boot camps have its supporters and its detractors. Some people do not understand why you should have to spend money on boot camp when you can get the MCSE study materials yourself at a fraction.</p>
-                                            <a href="single-blog.html" class="white_bg_btn">View More</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article> -->
-                            <nav class="blog-pagination justify-content-center d-flex">
-		                        <ul class="pagination">
-		                            <li class="page-item">
-		                                <a href="#" class="page-link" aria-label="Previous">
-		                                    <span aria-hidden="true">
-		                                        <span class="lnr lnr-chevron-left"></span>
-		                                    </span>
-		                                </a>
-		                            </li>
-		                            <li class="page-item active"><a href="blog.html" class="page-link">01</a></li>
-		                            <li class="page-item "><a href="blog.html" class="page-link">02</a></li>
-		                            <li class="page-item">
-		                                <a href="blog.html" class="page-link" aria-label="Next">
-		                                    <span aria-hidden="true">
-		                                        <span class="lnr lnr-chevron-right"></span>
-		                                    </span>
-		                                </a>
-		                            </li>
-		                        </ul>
-		                    </nav>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!--================Blog Area =================-->
-        
-        <!--================Footer Area =================-->
-        <footer class="footer_area p_120">
-            <div class="container">
-                <div class="row footer_inner">
-                    <div class="col-lg-6 col-sm-6">
-                        <aside class="f_widget ab_widget">
-                            <div class="f_title">
-                                <h3>Office address</h3>
-                            </div>
-                            <p>Jl. Ganesha No. 10
-                            <br>CAS Building, 6th Floor
-                            <br>Bandung, West Java
-                            <br>Indonesia 40132</p>
-                            <p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->Copyright &copy;<script>document.write(new Date().getFullYear());</script> Anton T. Jaelani | This template is made by <a href="https://colorlib.com" target="_blank">Colorlib</a><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p>
-                        </aside>
-                    </div>
-                    <div class="col-lg-6 col-sm-6">
-                        <aside class="f_widget news_widget">
-                            <div class="f_title">
-                                <h3>Links</h3>
-                            </div>
-                            <p><a href="https://www.itb.ac.id/" target="_blank" >Institut Teknologi Bandung</a>
-                            <br><a href="https://fmipa.itb.ac.id/" target="_blank" >Faculty of Mathematics and Natural Sciences</a>
-                            <br><a href="https://www.as.itb.ac.id/" target="_blank" >Astronomy Research Group</a>
-                            <br><a href="https://aicenter.itb.ac.id">U-CoE AI-VLB</a>
-                            <br><a href="https://dpmk.itb.ac.id/pstia/">U-CSSTI</a></p>
-                        </aside>
-                    </div>
-                </div>
-            </div>
-        </footer>
-        <!--================End Footer Area =================-->             
-        
-        <!-- Optional JavaScript -->
-        <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-        <script src="js/jquery-3.3.1.min.js"></script>
-        <script src="js/popper.js"></script>
-        <script src="js/bootstrap.min.js"></script>
-        <script src="js/stellar.js"></script>
-        <script src="vendors/lightbox/simpleLightbox.min.js"></script>
-        <script src="vendors/nice-select/js/jquery.nice-select.min.js"></script>
-        <script src="vendors/isotope/imagesloaded.pkgd.min.js"></script>
-        <script src="vendors/isotope/isotope.pkgd.min.js"></script>
-        <script src="vendors/owl-carousel/owl.carousel.min.js"></script>
-        <script src="vendors/popup/jquery.magnific-popup.min.js"></script>
-        <script src="js/jquery.ajaxchimp.min.js"></script>
-        <script src="vendors/counter-up/jquery.waypoints.min.js"></script>
-        <script src="vendors/counter-up/jquery.counterup.min.js"></script>
-        <script src="js/mail-script.js"></script>
-        <script src="js/theme.js"></script>
-        <script>
-            var slideIndex = 0;
-            showSlides();
+  // ---------- RUBRIK ----------
+  // Daftar rubrik beserta warnanya. "rubrik" pada tulisan memakai salah satu nama ini.
+  rubrik: [
+    { nama: "Riset", warna: "#52b2ff" },
+    { nama: "Opini", warna: "#f09359" },
+    { nama: "Kegiatan", warna: "#73e6b0" },
+    { nama: "Kabar", warna: "#a79fff" }
+  ],
 
-            function showSlides() {
-                var i;
-                var slides = document.getElementsByClassName("mySlides");
-                var dots = document.getElementsByClassName("dot");
-                for (i = 0; i < slides.length; i++) {
-                    slides[i].style.display = "none";  
-                }
-                slideIndex++;
-                if (slideIndex > slides.length) {slideIndex = 1}    
-                for (i = 0; i < dots.length; i++) {
-                    dots[i].className = dots[i].className.replace(" active", "");
-                }
-                slides[slideIndex-1].style.display = "block";  
-                dots[slideIndex-1].className += " active";
-                setTimeout(showSlides, 10000); // Change image every 2 seconds
-                }
-        </script>
-        <link rel="stylesheet" href="academicons/css/academicons.min.css"/>
-    </body>
+  // ---------- TULISAN INI ----------
+  rubrikTulisan: "Riset",
+  judul: "Mengapa kota tropis perlu peta panas sampai tingkat kelurahan",
+  ringkasan: "Rata-rata suhu kota menyembunyikan perbedaan besar antarkampung. Peta yang lebih rinci membantu menentukan di mana peneduh dan layanan kesehatan paling dibutuhkan.",
+  tanggal: "2026-12-26",               // TAHUN-BULAN-HARI; nama hari dihitung otomatis
+  jam: "08.30",                        // kosongkan "" bila tidak perlu
+  diperbarui: "",                      // isi tanggal bila tulisan diperbarui, misalnya "2026-12-28"
+  lokasi: "Bandung",
+  penulis: { nama: "Ratna Wibisana", peran: "Peneliti klimatologi", foto: "" },  // foto: alamat gambar, kosong = inisial
+  gambar: "",                          // gambar utama, misalnya "gambar/peta.jpg". Kosong = sampul pola warna rubrik
+  keteranganGambar: "Ilustrasi sampul. Ganti dengan foto atau peta Anda.",
+  tag: ["panas perkotaan", "peta risiko", "kesehatan publik"],
+
+  // ---------- NOMOR HALAMAN POSTINGAN ----------
+  // Nomor 1, 2, 3 di bawah tulisan; setiap nomor membuka satu postingan (berkas HTML) lain.
+  // Urutkan daftar dari postingan pertama sampai terakhir.
+  nomorHalaman: true,                  // false = nomor halaman disembunyikan
+  postinganIni: 3,                     // nomor urut tulisan ini di daftar (1 = paling atas)
+  daftarPostingan: [
+    { judul: "Kota yang teduh adalah urusan semua bidang", tautan: "postingan-1.html" },
+    { judul: "Sensor murah, data yang tetap bisa dipercaya", tautan: "postingan-2.html" },
+    { judul: "Mengapa kota tropis perlu peta panas sampai tingkat kelurahan", tautan: "postingan-3.html" },
+    { judul: "Lokakarya peneduh bersama warga Cibeunying", tautan: "postingan-4.html" },
+    { judul: "Menghitung nilai sebatang pohon peneduh", tautan: "postingan-5.html" }
+  ],
+
+  // ---------- TULISAN LAIN ----------
+  // Tampil di bawah tulisan. Kosongkan [] bila tidak perlu.
+  tulisanLain: [
+    { judul: "Lokakarya peneduh bersama warga Cibeunying", rubrik: "Kegiatan", tanggal: "2026-12-19", tautan: "#" },
+    { judul: "Sensor murah, data yang tetap bisa dipercaya", rubrik: "Riset", tanggal: "2026-12-12", tautan: "#" },
+    { judul: "Kota yang teduh adalah urusan semua bidang", rubrik: "Opini", tanggal: "2026-12-05", tautan: "#" }
+  ],
+
+  catatanKaki: "A Space for Reflection."
+};
+/* ================= AKHIR BAGIAN INFORMASI ================= */
+</script>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;--main:#000;--on:#fff;--acc:#007bff;--rb:#52b2ff;--bg:light-dark(#fff,#0c0c11);--ink:light-dark(#222,#f4f4fb);--soft:light-dark(#686868,#b4b4c0);--line:light-dark(#e4e3ee,#34343f);--field:light-dark(#f9f9ff,#17171f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.7 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.12;letter-spacing:-.015em;text-wrap:balance;margin:0}
+a{color:inherit;text-underline-offset:4px}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer}img{max-width:100%}
+.w{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--main);color:var(--on)}
+.nav .w{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;min-height:56px}
+.nav b a{font:700 22px "Familjen Grotesk",sans-serif;text-decoration:none;margin-right:auto;display:inline-block;padding:10px 0}.nav b{margin-right:auto}
+.nav .m a{text-decoration:none;font-weight:500;font-size:16px;padding:10px 0;margin-left:24px}.nav .m a:hover{text-decoration:underline}
+#prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--acc)}
+@media(max-width:560px){.nav .m{display:none}}
+.hd{padding:clamp(36px,6vw,72px) 0 28px}.hd .w{max-width:900px}
+.rb{display:inline-flex;align-items:center;gap:8px;background:var(--rb);color:#222;font-weight:700;font-size:15px;border-radius:99px;padding:4px 14px;text-decoration:none}
+.hd h1{font-size:clamp(34px,5.2vw,56px);margin:18px 0 16px}.hd .sum{font-size:clamp(19px,2vw,22px);line-height:1.5;color:var(--soft);max-width:62ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line);font-size:16px}
+.au{display:flex;align-items:center;gap:12px}.av{width:52px;height:52px;border-radius:50%;background:var(--rb) center/cover;color:#222;display:grid;place-items:center;font:700 19px "Familjen Grotesk",sans-serif;flex:none;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}
+.au b{display:block;line-height:1.3}.au span,.meta .d span{color:var(--soft);font-size:15px}.meta .d{line-height:1.35}.meta .d b{display:block;font-weight:600}
+.cov{margin:0 auto;max-width:1240px;padding-inline:max(5vw,16px)}.cov .pic{aspect-ratio:21/9;border-radius:16px;overflow:hidden;background:var(--rb)}.cov img,.cov svg{display:block;width:100%;height:100%;object-fit:cover}
+.cov figcaption{font-size:15px;color:var(--soft);margin-top:10px}
+@media(max-width:640px){.cov{padding:0}.cov .pic{border-radius:0;aspect-ratio:4/3}.cov figcaption{padding-inline:16px}}
+</style>
+<nav class="nav" aria-label="Menu utama"><div class="w"><b><a id="site" href="#"></a></b><span class="m" id="menu"></span></div><i id="prog"></i></nav>
+
+<header class="hd"><div class="w">
+  <a class="rb" id="rubrik" href="#"></a>
+  <h1 id="judul"></h1>
+  <p class="sum" id="ringkasan"></p>
+  <div class="meta">
+    <div class="au"><div class="av" id="av" aria-hidden="true"></div><div><b id="pn"></b><span id="pr"></span></div></div>
+    <div class="d"><b id="hari"></b><span id="jam"></span></div>
+    <div class="d"><b id="baca"></b><span id="upd"></span></div>
+  </div>
+</div></header>
+
+<figure class="cov"><div class="pic" id="pic"></div><figcaption id="cap"></figcaption></figure>
+
+<style>
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,680px) minmax(0,1fr);gap:0 48px;padding-block:clamp(36px,5vw,64px)}
+.toc{grid-column:1;justify-self:end;width:min(240px,100%);position:sticky;top:84px;align-self:start;font-size:15px;line-height:1.4}
+.toc b{display:block;font-size:14px;color:var(--soft);font-weight:600;margin-bottom:10px}.toc a{display:block;padding:7px 0 7px 14px;border-left:2px solid var(--line);text-decoration:none;color:var(--soft)}.toc a.on{border-color:var(--acc);color:var(--ink);font-weight:600}
+#isi{grid-column:2}
+#isi>*{margin:0 0 1.2em}#isi h2{font-size:clamp(26px,3vw,32px);margin:1.8em 0 .6em}#isi h3{font-size:22px;margin:1.5em 0 .5em}
+#isi a{color:var(--acc)}#isi ul,#isi ol{padding-left:1.3em}#isi li{margin:.35em 0}
+#isi blockquote{margin:1.6em 0;padding:0 0 0 22px;border-left:4px solid var(--rb);font:600 clamp(21px,2.4vw,25px)/1.4 "Familjen Grotesk",sans-serif}#isi blockquote cite{display:block;margin-top:10px;font:400 16px Figtree,sans-serif;color:var(--soft);font-style:normal}
+#isi figure img{border-radius:12px;display:block}#isi figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+#isi .catatan{background:var(--field);border-radius:12px;padding:18px 22px;font-size:17px}
+#isi table{width:100%;border-collapse:collapse;font-size:16px}#isi th,#isi td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+#isi>p:first-of-type::first-letter{float:left;font:700 3.4em/.85 "Familjen Grotesk",sans-serif;margin:.06em .1em 0 0;color:var(--rb)}
+.side{grid-column:3;align-self:start;position:sticky;top:84px;width:min(220px,100%)}
+.side button{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;border:1px solid var(--line);background:none;border-radius:99px;font-weight:600;font-size:15px;margin-bottom:8px}.side button:hover{border-color:var(--ink)}
+@media(max-width:1100px){.body{grid-template-columns:minmax(0,1fr);max-width:720px}.toc{display:none}.side{grid-column:1;grid-row:3;position:static;width:auto;display:flex;flex-wrap:wrap;gap:8px}.side button{width:auto;padding:0 18px;margin:0}#isi{grid-column:1}}
+</style>
+<div class="w body">
+<nav class="toc" aria-label="Daftar isi"><b>Daftar isi</b><div id="toc"></div></nav>
+
+<article id="isi">
+<!-- ===================== ISI TULISAN MULAI DI SINI =====================
+     Tulis seperti HTML biasa:
+       <p>Paragraf</p>
+       <h2>Subjudul</h2>                (otomatis masuk daftar isi)
+       <blockquote>Kutipan<cite>Nama</cite></blockquote>
+       <figure><img src="foto.jpg" alt="..."><figcaption>Keterangan</figcaption></figure>
+       <ul><li>Daftar</li></ul>
+       <div class="catatan">Kotak catatan</div>
+     ===================================================================== -->
+
+<p>Ketika orang membicarakan panas kota, angka yang biasa dikutip adalah suhu rata-rata dari satu stasiun cuaca. Angka itu berguna untuk membandingkan tahun ke tahun, tetapi hampir tidak bercerita tentang pengalaman warga yang tinggal di gang sempit beratap seng, beberapa kilometer dari taman kota.</p>
+
+<p>Di dalam satu kota, suhu bisa berbeda jauh antara kawasan yang rimbun dan permukiman padat yang minim pohon. Perbedaan seperti inilah yang menentukan siapa yang paling terdampak saat gelombang panas datang.</p>
+
+<h2>Rata-rata yang menyesatkan</h2>
+
+<p>Data dari satu atau dua stasiun meteorologi biasanya diletakkan di lokasi terbuka yang terawat. Hasilnya mencerminkan kondisi ideal, bukan kondisi kamar tidur di rumah petak. Akibatnya, kebijakan yang dibangun di atas rata-rata cenderung melewatkan kampung yang paling membutuhkan.</p>
+
+<blockquote>Panas tidak dibagi rata. Peta yang rinci membuat ketimpangan itu terlihat.<cite>Catatan lapangan tim klimatologi</cite></blockquote>
+
+<h2>Apa yang berubah dengan peta kelurahan</h2>
+
+<p>Dengan menggabungkan sensor lapangan, citra satelit, dan data kesehatan, tim dapat menyusun peta risiko per kelurahan. Peta ini menjawab tiga pertanyaan praktis:</p>
+
+<ul>
+  <li>Kawasan mana yang paling panas pada siang dan malam hari.</li>
+  <li>Di mana warga rentan, seperti lansia dan anak, paling banyak tinggal.</li>
+  <li>Di mana peneduh, ruang dingin, atau layanan kesehatan paling berdampak.</li>
+</ul>
+
+<div class="catatan"><b>Catatan metode.</b> Semua data pribadi dianonimkan sebelum digabungkan. Peta disusun pada tingkat kelurahan sehingga tidak ada rumah tangga yang bisa dikenali.</div>
+
+<h2>Langkah berikutnya</h2>
+
+<p>Peta ini baru awal. Tahap berikutnya adalah menguji rancangan peneduh bersama warga, lalu menghitung biaya dan manfaatnya bagi pemerintah kota. Kami mengundang peneliti, pemerintah daerah, dan komunitas yang ingin terlibat untuk menghubungi tim.</p>
+
+<!-- ====================== ISI TULISAN BERAKHIR ====================== -->
+</article>
+
+<aside class="side" aria-label="Bagikan"><button id="salin" type="button">Salin tautan</button><button id="atas" type="button">Kembali ke atas</button></aside>
+</div>
+
+<style>
+.pager{max-width:680px;margin:0 auto 36px;padding:28px max(5vw,16px) 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.pager p{width:100%;text-align:center;margin:0 0 6px;font-size:15px;color:var(--soft)}
+.pager a,.pager span.x{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:99px;font-weight:600;font-size:16px;text-decoration:none}
+.pager a:hover{border-color:var(--ink)}.pager [aria-current]{background:var(--acc);border-color:var(--acc);color:#fff}.pager span.x{opacity:.35}.pager i{font-style:normal;color:var(--soft);padding:0 2px}
+.pn2{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}.pn2 a{display:block;height:auto;padding:14px 18px;border-radius:14px;text-align:left;line-height:1.35;font-weight:600}.pn2 a small{display:block;font-weight:400;color:var(--soft);font-size:14px;margin-bottom:2px}.pn2 a.n{text-align:right;grid-column:2}
+.pager .tx{white-space:pre}@media(max-width:480px){.pager .tx{display:none}.pn2{grid-template-columns:minmax(0,1fr)}.pn2 a.n{grid-column:1}}
+.tags{display:flex;flex-wrap:wrap;gap:8px;max-width:680px;margin:0 auto;padding-inline:max(5vw,16px)}.tags span{border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:15px}
+.ab{max-width:680px;margin:36px auto 0;padding-inline:max(5vw,16px)}.ab>div{display:flex;gap:18px;align-items:center;background:var(--field);border-radius:16px;padding:22px}.ab .av{width:68px;height:68px;font-size:24px}.ab small{display:block;color:var(--soft);font-size:14px}.ab b{font-size:20px}
+.more{background:var(--field);margin-top:clamp(48px,7vw,88px);padding-block:clamp(40px,6vw,72px)}.more h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:26px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.card{display:flex;flex-direction:column;gap:12px;background:var(--bg);border-radius:16px;padding:24px;text-decoration:none;border-top:6px solid var(--c)}.card:hover h3{text-decoration:underline}.card h3{font-size:21px;line-height:1.25;flex:1}.card small{color:var(--soft);font-size:15px}.card .rb{background:var(--c);align-self:flex-start;font-size:14px;padding:2px 12px}
+.ft{background:var(--main);color:var(--on);padding-block:28px;font-size:15px}.ft .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+#msg{position:fixed;z-index:9;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 20px;border-radius:20px}
+.err{background:#fff1ee;color:#7a1405;padding:16px max(5vw,16px)}[hidden]{display:none!important}
+</style>
+<nav class="pager" id="pager" aria-label="Halaman postingan" hidden></nav>
+<div class="tags" id="tags" aria-label="Tag"></div>
+<section class="ab" aria-label="Tentang penulis"><div><div class="av" id="av2" aria-hidden="true"></div><div><small>Ditulis oleh</small><b id="pn2"></b><small id="pr2"></small></div></div></section>
+<section class="more" id="more"><div class="w"><h2>Tulisan lain</h2><div class="cards" id="cards"></div></div></section>
+<footer class="ft"><div class="w"><span id="ftn"></span><span id="ftc"></span></div></footer>
+<div id="msg" role="status" hidden></div>
+
+<!-- Kode tampilan: tidak perlu diubah -->
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),txt=(s,v)=>{const e=$(s);if(e)e.textContent=v??''};
+if(typeof DATA==='undefined'){document.body.insertAdjacentHTML('afterbegin','<div class="err" role="alert"><b>Ada salah ketik di blok DATA.</b> Periksa tanda koma, kutip, dan kurung di bagian yang terakhir diubah.</div>')}else{
+const hex=(v,f)=>/^#[0-9a-f]{6}$/i.test(v)?v:f,lum=h=>{const [r,g,b]=[1,3,5].map(i=>{const v=parseInt(h.substr(i,2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+const R=Array.isArray(DATA.rubrik)?DATA.rubrik:[],rc=n=>hex(R.find(r=>r.nama===n)?.warna,'#cfd2e6');
+const tgl=(d,o)=>{if(!/^\d{4}-\d\d-\d\d$/.test(d||''))return '';const t=new Date(d+'T00:00');return isNaN(t)?'':t.toLocaleDateString('id-ID',o)};
+const ini=n=>String(n||'').trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
+const root=document.documentElement.style,m=hex(DATA.warnaUtama,'#000000');
+root.setProperty('--main',m);root.setProperty('--on',lum(m)>.25?'#222':'#fff');root.setProperty('--acc',hex(DATA.warnaAksen,'#007bff'));root.setProperty('--rb',rc(DATA.rubrikTulisan));
+
+document.title=(DATA.judul||'Tulisan')+' | '+(DATA.namaSitus||'');
+const site=$('#site');site.textContent=DATA.namaSitus||'';site.href=DATA.tautanHome||'#';
+$('#menu').innerHTML=(DATA.menu||[]).map(x=>`<a href="${esc(x.tautan||'#')}">${esc(x.nama)}</a>`).join('');
+txt('#rubrik',DATA.rubrikTulisan);txt('#judul',DATA.judul);txt('#ringkasan',DATA.ringkasan);
+const hari=tgl(DATA.tanggal,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+txt('#hari',hari||'Tanggal belum diisi dengan benar');txt('#jam',[DATA.jam?'Pukul '+DATA.jam+' WIB':'',DATA.lokasi].filter(Boolean).join(', '));
+const up=tgl(DATA.diperbarui,{day:'numeric',month:'long',year:'numeric'});txt('#upd',up?'Diperbarui '+up:'');
+const P=DATA.penulis||{},av=P.foto?`<img src="${esc(P.foto)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(ini(P.nama))}'))">`:esc(ini(P.nama));
+for(const [a,b,c] of [['#av','#pn','#pr'],['#av2','#pn2','#pr2']]){$(a).innerHTML=av;txt(b,P.nama);txt(c,P.peran)}
+
+// Waktu baca: sekitar 200 kata per menit
+const isi=$('#isi'),kata=(isi.innerText.match(/\S+/g)||[]).length;txt('#baca',`${Math.max(1,Math.round(kata/200))} menit baca`);if(!up)txt('#upd',`${kata.toLocaleString('id-ID')} kata`);
+
+// Gambar utama atau sampul pola warna rubrik
+const pic=$('#pic');
+if(DATA.gambar){pic.innerHTML=`<img src="${esc(DATA.gambar)}" alt="${esc(DATA.keteranganGambar||'')}">`}
+else{let o='';const c=rc(DATA.rubrikTulisan),dk=lum(c)>.25?'#222':'#fff';for(let i=0;i<9;i++){const x=(i*137)%1000,y=(i*83)%430,r=60+(i*47)%170;o+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${dk}" opacity="${.05+(i%4)*.035}"/>`}
+ pic.innerHTML=`<svg viewBox="0 0 1000 430" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><rect width="1000" height="430" fill="${c}"/>${o}<text x="48" y="382" fill="${dk}" font-family="Familjen Grotesk,sans-serif" font-weight="700" font-size="96" opacity=".9">${esc(DATA.rubrikTulisan)}</text></svg>`}
+txt('#cap',DATA.keteranganGambar);
+
+$('#tags').innerHTML=(DATA.tag||[]).map(t=>`<span>#${esc(t)}</span>`).join('');
+const L=Array.isArray(DATA.tulisanLain)?DATA.tulisanLain:[];$('#more').hidden=!L.length;
+$('#cards').innerHTML=L.map(x=>`<a class="card" style="--c:${rc(x.rubrik)}" href="${esc(x.tautan||'#')}"><span class="rb">${esc(x.rubrik)}</span><h3>${esc(x.judul)}</h3><small>${esc(tgl(x.tanggal,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</small></a>`).join('');
+txt('#ftn',`© ${new Date().getFullYear()} ${DATA.namaSitus||''}`);txt('#ftc',DATA.catatanKaki);
+
+// Daftar isi otomatis dari setiap <h2>
+const H=[...isi.querySelectorAll('h2')];H.forEach((h,i)=>{if(!h.id)h.id='bagian-'+(i+1)});
+$('#toc').innerHTML=H.map(h=>`<a href="#${h.id}">${esc(h.textContent)}</a>`).join('');if(!H.length)$('.toc').hidden=true;
+const on=()=>{let k=-1;H.forEach((h,i)=>{if(h.getBoundingClientRect().top<120)k=i});document.querySelectorAll('#toc a').forEach((a,i)=>a.classList.toggle('on',i===k));
+ const r=isi.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.4-r.top)/r.height));$('#prog').style.width=p*100+'%'};
+addEventListener('scroll',on,{passive:true});on();
+
+// Nomor halaman postingan: setiap nomor membuka postingan lain
+{const L=(Array.isArray(DATA.daftarPostingan)?DATA.daftarPostingan:[]).filter(x=>x&&x.tautan),pg=$('#pager');
+ if(DATA.nomorHalaman!==false&&L.length>1){
+  const file=decodeURIComponent(location.pathname.split('/').pop()),f=L.findIndex(x=>String(x.tautan).split(/[?#]/)[0].split('/').pop()===file);
+  const c=f>=0?f:Math.max(0,Math.min(L.length-1,(+DATA.postinganIni||1)-1)),k=L.length;
+  const show=[...new Set([0,c-1,c,c+1,k-1])].filter(i=>i>=0&&i<k).sort((a,b)=>a-b);
+  const num=i=>i===c?`<a href="${esc(L[i].tautan)}" aria-current="page" title="${esc(L[i].judul)}">${i+1}</a>`:`<a href="${esc(L[i].tautan)}" title="${esc(L[i].judul)}" aria-label="Postingan ${i+1}: ${esc(L[i].judul)}">${i+1}</a>`;
+  const nav=(i,t,l)=>i<0||i>=k?`<span class="x" aria-hidden="true">${t}</span>`:`<a href="${esc(L[i].tautan)}" aria-label="${l}: ${esc(L[i].judul)}">${t}</a>`;
+  let o=`<p>Postingan ${c+1} dari ${k}</p>`+nav(c-1,'‹<span class="tx"> Sebelumnya</span>','Postingan sebelumnya');
+  show.forEach((i,j)=>{if(j&&i-show[j-1]>1)o+='<i>…</i>';o+=num(i)});
+  o+=nav(c+1,'<span class="tx">Berikutnya </span>›','Postingan berikutnya');
+  o+=`<div class="pn2">${c>0?`<a href="${esc(L[c-1].tautan)}"><small>‹ Sebelumnya</small>${esc(L[c-1].judul)}</a>`:''}${c<k-1?`<a class="n" href="${esc(L[c+1].tautan)}"><small>Berikutnya ›</small>${esc(L[c+1].judul)}</a>`:''}</div>`;
+  pg.innerHTML=o;pg.hidden=false}}
+
+const msg=t=>{const e=$('#msg');e.textContent=t;e.hidden=false;clearTimeout(msg.t);msg.t=setTimeout(()=>e.hidden=true,2400)};
+$('#salin').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);msg('Tautan disalin.')}catch(e){msg('Browser menolak penyalinan. Salin dari bilah alamat.')}};
+$('#atas').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+}
+</script>
+</body>
 </html>

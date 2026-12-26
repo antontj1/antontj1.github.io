@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CosmoLens</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<script>
+
+const DATA = {
+
+  // ---------- TAMPILAN ----------
+  warnaUtama: "#000000",            // bilah atas dan kaki halaman
+  warnaAksen: "#766dff",            // tombol, tautan, dan tahun aktif
+
+  // ---------- BILAH ATAS ----------
+  namaSitus: "CosmoLens",
+  logo: "",                          // alamat gambar logo, misalnya "img/logo.png". Kosong = teks namaSitus
+  tautanHome: "index.html",
+  // Menu dengan "sub" tampil sebagai menu tarik-turun. Isi alamat sub menu sesuai situs Anda.
+  menu: [
+    { nama: "Home", tautan: "index.html" },
+    { nama: "Stats", tautan: "dashboard2.html" },
+    { nama: "Research", sub: [ { nama: "Publications", tautan: "results.html" }, { nama: "Member", tautan: "member.html" } ] },
+    { nama: "Teaching", sub: [ { nama: "Courses", tautan: "lectures.html" }, { nama: "Students", tautan: "students.html" } ] },
+    { nama: "Outreach", sub: [ { nama: "Media", tautan: "videos.html" } ] },
+    { nama: "About", sub: [ { nama: "About me", tautan: "about.html" }, { nama: "My Blog", tautan: "blog.html" },{ nama: "Galleries", tautan: "gallery.html" } ] },
+    { nama: "Contact", tautan: "contact.html" }
+  ],
+
+  // ---------- PEMBUKA ----------
+  judul: "Welcome to CosmoLens",
+  tagline: "A Discussion Space for Exploring Beyond the Horizon",
+  tombol: { teks: "View More", tautan: "about.html" },
+  //gambarPembuka: "assets/images/logoCL3.png",   // misalnya "images/logoCL3.jpg"
+  //keteranganGambar: "CosmoLens logo",
+  // Video YouTube: isi kode videonya saja (bagian setelah watch?v=). Kosong = tanpa video.
+  videoYouTube: "6OAErbq2TZU",
+  judulVideo: "",
+
+  // ---------- KABAR TERBARU ----------
+  judulKabar: "News",
+  // Warna setiap kategori. "kategori" pada kabar memakai salah satu nama ini.
+  kategori: [
+    { nama: "Publications", warna: "#52b2ff" },
+    { nama: "Graduation", warna: "#73e6b0" },
+    { nama: "Event", warna: "#f09359" },
+    { nama: "Seminar", warna: "#a79fff" },
+    { nama: "Books", warna: "#f08aa4" },
+    { nama: "Logo", warna: "#d6d6e0" }
+  ],
+  // tanggal: "TAHUN-BULAN". tautan: daftar tautan, boleh kosong []. gambar: alamat gambar, boleh "".
+  // Urutan tampil otomatis dari yang terbaru.
+  kabar: [
+    { no: 20, kategori: "Publications", tanggal: "2026-11", gambar: "assets/images/logoCL3.png",
+      teks: "Haryana et al. (2026), 'Stellar Mass Assembly History of Massive Quiescent Galaxies since z∼4: Insights from Spatially Resolved SED Fitting'",
+      tautan: [ { teks: "Proceedings of the International Astronomical Union, 21 (S396), 37 - 41", url: "https://doi.org/10.1017/S1743921325105309" } ] },
+    { no: 19, kategori: "Event", tanggal: "2026-10", gambar: "assets/images/nvidia-days.png",
+      teks: "It was an honor to serve as a panelist at NVIDIA Days at ITB, where I shared ITB’s experience and practices in using AI in education.",
+      tautan: [] },
+    { no: 18, kategori: "Event", tanggal: "2026-10", gambar: "assets/images/umitb26.png",
+      teks: "Anton completed the ITB Ultra Marathon 2026 for the first time! It was a memorable new experience and the beginning of a healthy habit.",
+      tautan: [] },
+    { no: 17, kategori: "Publications", tanggal: "2026-09", gambar: "assets/images/paic.png",
+      teks: "Paic, et al. (2026), 'Improving Lens Modelling from Ground-Based Imaging with Deconvolution'",
+      tautan: [ { teks: "Galaxies, 14(5), 88", url: "https://doi.org/10.3390/galaxies14050088" } ] },
+    { no: 16, kategori: "Publications", tanggal: "2026-09", gambar: "assets/images/husana26.png",
+      teks: "Husana, et al. (2026), 'Magnitude Transformation from RGB Bayer Filter to the Johnson-Cousins BVR Filter Based on CAT-ITB Telescope Photometric Observations of Selected Open Clusters'",
+      tautan: [ { teks: "Spektra: Jurnal Fisika Dan Aplikasinya, 11(2), 151-162", url: "https://journal.unj.ac.id/unj/index.php/spektra/article/view/68082" } ] },
+    { no: 15, kategori: "Publications", tanggal: "2026-09", gambar: "assets/images/haryana2.png",
+      teks: "Haryana, et al. (2026), 'Interplay of Compaction, Quenching, and Black Hole Growth in the Most Massive Galaxies since z∼5: Insights from JWST and Chandra Data'",
+      tautan: [ { teks: "ApJ, 1009, 2", url: "https://iopscience.iop.org/article/10.3847/1538-4357/ae9f49" } ] },
+    { no: 14, kategori: "Seminar", tanggal: "2026-08", gambar: "assets/images/sinafi26.png",
+      teks: "Anton gave a talk at the 3rd IPC in conjunction with SINAFI 12.0 on August 8th, 2026, at the Auditorium of FPMIPA UPI, Bandung, Indonesia.",
+      tautan: [] },
+    { no: 13, kategori: "Graduation", tanggal: "2026-08", gambar: "assets/images/WAwang.png", teks: "Awang Shandy Candradewani, S.Si.", tautan: [] },
+    { no: 12, kategori: "Graduation", tanggal: "2026-08", gambar: "assets/images/WAkbar.png", teks: "Muhammad Akbar Ibrahim, S.Si.", tautan: [] },
+    { no: 11, kategori: "Graduation", tanggal: "2026-07", gambar: "assets/images/WHafiz.png", teks: "Hafiz Indra Arwinata, M.Si.", tautan: [] },
+    { no: 10, kategori: "Graduation", tanggal: "2026-07", gambar: "assets/images/karina2.png", teks: "Karina Zahra Hasnaningtyas, S.Si.", tautan: [] },
+    { no: 9, kategori: "Graduation", tanggal: "2026-07", gambar: "assets/images/logoCL3.png", teks: "Dicky Setiawan, S.Si.", tautan: [] },
+    { no: 8, kategori: "Publications", tanggal: "2026-05", gambar: "assets/images/hafiz26jpcs.png",
+      teks: "Arwinata & Jaelani (2026), 'Analysis of the Lens-redshift Probability Distribution Method on Constraining Cosmological Parameters'",
+      tautan: [ { teks: "J. Phys.: Conf. Ser., 3234, 012016", url: "https://iopscience.iop.org/article/10.1088/1742-6596/3234/1/012016" } ] },
+    { no: 7, kategori: "Publications", tanggal: "2026-05", gambar: "assets/images/mariyam26jpcs.png",
+      teks: "Mariyam, Premadi, & Jaelani (2026), 'Tracing Cluster Red-Sequence via 2D Kernel 3 Density Estimation: A RELICS Sample within 0.2 < z < 0.6'",
+      tautan: [ { teks: "J. Phys.: Conf. Ser., 3234, 012014", url: "https://iopscience.iop.org/article/10.1088/1742-6596/3234/1/012014" } ] },
+    { no: 6, kategori: "Publications", tanggal: "2026-04", gambar: "assets/images/zahra26.png",
+      teks: "Zahra & Jaelani (2026), 'Pre-selection of Globular Clusters for Detecting Intermediate-Mass Black Holes via Microlensing'",
+      tautan: [ { teks: "Spektra: Jurnal Fisika Dan Aplikasinya, 11(1), 13-28", url: "https://journal.unj.ac.id/unj/index.php/spektra/article/view/59654" } ] },
+    { no: 5, kategori: "Books", tanggal: "2026-02", gambar: "assets/images/panduan2526.png",
+      teks: "Proudly presenting two books published for university students. Many thanks to the dedicated writing team: Prasanti Widyasih Sarli, Yani Suryani, R. Raditya Ardianto Taepoer, Dhewa Edikresnha, April Ramadhan, and Anton Timur Jaelani as well as to our talented designer, Amanda Visakha. Grateful for the collaboration and shared commitment to supporting students in their academic journey.",
+      tautan: [ { teks: "Panduan Bertahan Tumbuh di ITB (2025)", url: "https://digi.lib.itb.ac.id/find/detail/290122" },
+                { teks: "Panduan Bertahan Tumbuh di Kampus (2026)", url: "https://www.itbpress.id/product/panduan-tumbuh-di-kampus/" } ] },
+    { no: 4, kategori: "Publications", tanggal: "2026-02", gambar: "assets/images/mandey26.png",
+      teks: "Mandey et al. (2026), 'Variability Survey of Southern Open Clusters NGC 6134, NGC 6416, Collinder 394, and Alessi 10'",
+      tautan: [ { teks: "JMFS, 57(3), 173-183", url: "https://doi.org/10.5614/j.math.fund.sci.2026.57.3.1" } ] },
+    { no: 3, kategori: "Seminar", tanggal: "2026-02", gambar: "assets/images/komori.png",
+      teks: "Anton was honored to serve as the moderator for Dr. Kentaro Komori from The University of Tokyo, who delivered the talk “Listen to The Universe” at the ITB Short Program Equity 2025.",
+      tautan: [] },
+    { no: 2, kategori: "Publications", tanggal: "2026-01", gambar: "assets/images/parlenge.png",
+      teks: "Parlenge et al. (2026), 'GraViT: Transfer Learning with Vision Transformers and MLP-Mixer for Strong Gravitational Lens Discovery'",
+      tautan: [ { teks: "MNRAS, 545 (2)", url: "https://doi.org/10.1093/mnras/staf1747" } ] },
+    { no: 1, kategori: "Logo", tanggal: "2026-01", gambar: "assets/images/logoCL3.png", teks: "New logo of CosmoLens", tautan: [] }
+  ],
+  tampilAwal: 9,                     // jumlah kabar yang langsung tampil; sisanya lewat tombol "Show more"
+
+  // ---------- ARSIP PER TAHUN ----------
+  tahunIni: 2026,
+  arsip: [
+    { tahun: 2027, tautan: "index.html" },
+    { tahun: 2026, tautan: "index2026.html" },
+    { tahun: 2025, tautan: "index2025.html" },
+    { tahun: 2024, tautan: "index2024.html" },
+    { tahun: 2023, tautan: "index2023.html" },
+    { tahun: 2022, tautan: "index2022.html" },
+    { tahun: 2021, tautan: "index2021.html" }
+  ],
+
+  // ---------- KAKI HALAMAN ----------
+  judulAlamat: "Office address",
+  alamat: ["Jl. Ganesha No. 10", "CAS Building, 6th Floor", "Bandung, West Java", "Indonesia 40132"],
+  judulTautan: "Links",
+  tautanKaki: [
+    { teks: "Institut Teknologi Bandung", url: "https://www.itb.ac.id/" },
+    { teks: "Faculty of Mathematics and Natural Sciences", url: "https://fmipa.itb.ac.id/" },
+    { teks: "Astronomy Research Group", url: "https://www.as.itb.ac.id/" },
+    { teks: "U-CoE AI-VLB", url: "https://aicenter.itb.ac.id" },
+    { teks: "U-CSSTI", url: "https://dpmk.itb.ac.id/pstia/" }
+  ],
+  hakCipta: "Anton T. Jaelani"
+};
+/* ================= AKHIR BAGIAN YANG PERLU DIUBAH ================= */
+</script>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--main:#000;--on:#fff;--acc:#766dff;--bg:light-dark(#fff,#0c0c11);--ink:light-dark(#222,#f4f4fb);--soft:light-dark(#686868,#b4b4c0);--line:light-dark(#e4e3ee,#34343f);--field:light-dark(#f9f9ff,#17171f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.015em;text-wrap:balance;margin:0}
+a{color:inherit;text-underline-offset:4px}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer}img{max-width:100%}
+.w{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:var(--main);color:var(--on)}
+.nav .w{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{margin-right:auto;display:flex;align-items:center;text-decoration:none;font:700 23px "Familjen Grotesk",sans-serif}.brand img{height:42px;width:auto}
+.menu{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.menu>li{position:relative}.menu a,.menu button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;background:none;text-decoration:none;font-weight:600;font-size:15px;border-radius:8px}
+.menu a:hover,.menu button:hover,.menu button[aria-expanded=true]{background:color-mix(in srgb,var(--on) 14%,transparent)}
+.menu button::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.menu ul{position:absolute;top:calc(100% + 6px);left:0;min-width:200px;list-style:none;margin:0;padding:6px;background:var(--bg);color:var(--ink);border-radius:12px;box-shadow:0 12px 40px #0003}
+.menu ul a{font-weight:500;border-radius:8px}.menu ul a:hover{background:var(--field)}
+#burger{display:none;width:44px;height:44px;border:0;background:none;padding:10px}#burger i{display:block;height:2px;background:currentColor;margin:5px 0}
+@media(max-width:900px){#burger{display:block}.menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--main);padding:8px max(5vw,16px) 16px}.menu.open{display:flex}.menu ul{position:static;box-shadow:none;background:none;color:inherit;padding:0 0 0 16px}.menu ul a:hover{background:color-mix(in srgb,var(--on) 14%,transparent)}}
+.hero{background:var(--main);color:var(--on);padding-block:clamp(36px,6vw,72px) 0}
+.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1.02}.hero p{font-size:clamp(18px,1.8vw,21px);opacity:.85;margin:18px 0 28px;max-width:34ch}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none}.btn:hover{filter:brightness(1.1)}
+.vid{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#111;margin-bottom:clamp(-60px,-5vw,-28px);box-shadow:0 20px 60px #0005}
+.vid iframe,.vid button{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid button{background:#111 center/cover;display:grid;place-items:center;padding:0}.vid button::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#000a)}
+.vid button span{position:relative;width:76px;height:54px;border-radius:14px;background:#f00;display:grid;place-items:center}.vid button span::after{content:"";border-style:solid;border-width:11px 0 11px 19px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.vid button b{position:absolute;left:20px;right:20px;bottom:16px;color:#fff;text-align:left;font-size:16px;line-height:1.35}
+.logo{display:grid;place-items:center;padding-bottom:clamp(8px,2vw,24px)}.logo img{display:block;width:min(100%,440px);aspect-ratio:1;object-fit:contain}.logo.miss span{display:grid;place-items:center;width:min(100%,440px);aspect-ratio:1;border:2px dashed color-mix(in srgb,var(--on) 35%,transparent);border-radius:50%;padding:40px;text-align:center;font-size:15px;opacity:.8;overflow-wrap:anywhere}
+.hero .gap{height:clamp(28px,5vw,60px)}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}.vid{margin-bottom:-28px}}
+</style>
+<header class="nav"><div class="w"><a class="brand" id="brand" href="#"></a><button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button><ul class="menu" id="menu"></ul></div></header>
+<section class="hero"><div class="w"><div><h1 id="judul"></h1><p id="tagline"></p><a class="btn" id="tombol" href="#"></a></div><div id="video"></div></div><div class="gap"></div></section>
+
+<style>
+.news{background:var(--field);padding-block:clamp(72px,9vw,120px) clamp(48px,7vw,88px)}
+.nh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 24px;margin-bottom:24px}.nh h2{font-size:clamp(30px,4vw,44px)}
+.fil{display:flex;flex-wrap:wrap;gap:8px}.fil button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:var(--bg);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px}.fil button i{width:10px;height:10px;border-radius:50%;background:var(--c)}.fil [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:var(--bg);border-radius:16px;overflow:hidden;border-top:6px solid var(--c)}
+.card .pic{aspect-ratio:16/9;background:var(--line) center/cover}
+.card .in{display:flex;flex-direction:column;gap:12px;padding:22px;flex:1}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--soft)}
+.chip{background:var(--c);color:#222;font-weight:700;font-size:13px;border-radius:99px;padding:3px 12px}
+.card p{margin:0;flex:1}.card .lk{display:flex;flex-direction:column;gap:6px}.card .lk a{color:var(--acc);font-weight:600;font-size:15px;line-height:1.35}
+.card.long p{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.card.long.open p{display:block}.card .more{align-self:flex-start;border:0;background:none;padding:0;min-height:32px;color:var(--soft);font-weight:600;font-size:14px;text-decoration:underline}
+.empty{color:var(--soft)}
+.ctr{display:flex;justify-content:center;margin-top:28px}.ctr button{min-height:48px;padding:0 24px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-weight:700}
+.years{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:40px}.years a{display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:44px;padding:0 14px;border-radius:10px;text-decoration:none;font-weight:600;color:var(--soft)}.years a:hover{background:var(--bg);color:var(--ink)}.years [aria-current]{background:var(--acc);color:#fff}
+.ft{background:var(--main);color:var(--on);padding-block:56px 32px;font-size:15px}.ft .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px}.ft h3{font-size:20px;margin-bottom:14px}.ft p{margin:0;opacity:.8;line-height:1.7}.ft ul{list-style:none;margin:0;padding:0}.ft li a{display:inline-block;padding:4px 0;color:color-mix(in srgb,var(--acc) 65%,#fff)}.ft .cp{grid-column:1/-1;border-top:1px solid color-mix(in srgb,var(--on) 18%,transparent);padding-top:20px;opacity:.7}
+.err{background:#fff1ee;color:#7a1405;padding:16px max(5vw,16px)}[hidden]{display:none!important}
+</style>
+<main class="news" id="news"><div class="w">
+  <div class="nh"><h2 id="jk"></h2><div class="fil" id="fil" role="group" aria-label="Filter by category"></div></div>
+  <div class="grid" id="grid"></div>
+  <div class="ctr" id="ctr" hidden><button id="lagi" type="button"></button></div>
+  <nav class="years" id="years" aria-label="Archive by year"></nav>
+</div></main>
+<footer class="ft"><div class="w"><div><h3 id="ja"></h3><p id="alamat"></p></div><div><h3 id="jt"></h3><ul id="tk"></ul></div><div class="cp" id="cp"></div></div></footer>
+
+<!-- Kode tampilan: tidak perlu diubah -->
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),url=u=>/^(https?:|mailto:|#|[\w./-]+$)/i.test(String(u||''))?u:'#';
+if(typeof DATA==='undefined'){document.body.insertAdjacentHTML('afterbegin','<div class="err" role="alert"><b>Ada salah ketik di blok DATA.</b> Periksa tanda koma, kutip, dan kurung di bagian yang terakhir diubah.</div>')}else{
+const hex=(v,f)=>/^#[0-9a-f]{6}$/i.test(v)?v:f,lum=h=>{const [r,g,b]=[1,3,5].map(i=>{const v=parseInt(h.substr(i,2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+const st=document.documentElement.style,m=hex(DATA.warnaUtama,'#000000');st.setProperty('--main',m);st.setProperty('--on',lum(m)>.25?'#222':'#fff');st.setProperty('--acc',hex(DATA.warnaAksen,'#766dff'));
+const arr=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object'):[];
+document.title=DATA.namaSitus||'Home';
+
+// Bilah atas dan menu tarik-turun
+const br=$('#brand');br.href=url(DATA.tautanHome);br.innerHTML=DATA.logo?`<img src="${esc(DATA.logo)}" alt="${esc(DATA.namaSitus)}">`:esc(DATA.namaSitus);
+$('#menu').innerHTML=arr(DATA.menu).map((x,i)=>arr(x.sub).length?`<li><button type="button" aria-expanded="false" aria-controls="sub${i}">${esc(x.nama)}</button><ul id="sub${i}" hidden>${arr(x.sub).map(s=>`<li><a href="${esc(url(s.tautan))}">${esc(s.nama)}</a></li>`).join('')}</ul></li>`:`<li><a href="${esc(url(x.tautan))}">${esc(x.nama)}</a></li>`).join('');
+const tutup=k=>document.querySelectorAll('.menu button[aria-expanded=true]').forEach(b=>{if(b!==k){b.setAttribute('aria-expanded','false');b.nextElementSibling.hidden=true}});
+document.addEventListener('click',e=>{const b=e.target.closest('.menu button');tutup(b);if(b){const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.nextElementSibling.hidden=!o}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){tutup();$('#menu').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}});
+$('#burger').onclick=()=>{const o=$('#menu').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+
+// Pembuka dan video (YouTube dimuat setelah diklik)
+$('#judul').textContent=DATA.judul||'';$('#tagline').textContent=DATA.tagline||'';
+const tb=$('#tombol');if(DATA.tombol?.teks){tb.textContent=DATA.tombol.teks;tb.href=url(DATA.tombol.tautan)}else tb.hidden=true;
+const id=String(DATA.videoYouTube||'').trim(),gb=String(DATA.gambarPembuka||'').trim();
+if(gb){const v=$('#video');v.className='logo';v.innerHTML=`<img src="${esc(gb)}" alt="${esc(DATA.keteranganGambar||DATA.namaSitus||'')}">`;v.querySelector('img').onerror=function(){v.classList.add('miss');v.innerHTML=`<span>Gambar tidak ditemukan: ${esc(gb)}</span>`}}
+else if(/^[\w-]{6,}$/.test(id)){const v=$('#video');v.className='vid';v.innerHTML=`<button type="button" aria-label="Play video: ${esc(DATA.judulVideo)}" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span></span><b>${esc(DATA.judulVideo)}</b></button>`;
+ v.querySelector('button').onclick=()=>{v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" title="${esc(DATA.judulVideo)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`}}
+
+// Kabar terbaru: urut dari yang terbaru, filter kategori, "Show more"
+const K=arr(DATA.kategori),kc=n=>hex(K.find(k=>k.nama===n)?.warna,'#d6d6e0');
+const bln=t=>{const m=String(t||'').match(/^(\d{4})-(\d\d)$/);return m?new Date(+m[1],+m[2]-1,1).toLocaleDateString('en-US',{month:'short',year:'numeric'}):String(t||'')};
+const N=arr(DATA.kabar).map((x,i)=>({...x,i})).sort((a,b)=>String(b.tanggal||'').localeCompare(String(a.tanggal||''))||(+b.no||0)-(+a.no||0)||a.i-b.i);
+const awal=Math.max(1,+DATA.tampilAwal||9);let pilih='',batas=awal;
+$('#jk').textContent=DATA.judulKabar||'News';
+const ada=[...new Set(N.map(x=>x.kategori))];
+$('#fil').innerHTML=`<button type="button" data-k="" aria-pressed="true">All</button>`+ada.map(k=>`<button type="button" data-k="${esc(k)}" aria-pressed="false" style="--c:${kc(k)}"><i></i>${esc(k)}</button>`).join('');
+function kabar(){const L=N.filter(x=>!pilih||x.kategori===pilih),S=L.slice(0,batas);
+ $('#grid').innerHTML=S.map(x=>{const t=String(x.teks||''),lk=arr(x.tautan);return `<article class="card${t.length>260?' long':''}" style="--c:${kc(x.kategori)}">${x.gambar?`<div class="pic" role="img" aria-label="" style="background-image:url('${esc(String(x.gambar).replace(/'/g,'%27'))}')"></div>`:''}<div class="in"><div class="top"><span class="chip">${esc(x.kategori)}</span><span>${x.no!=null?`[${esc(x.no)}] · `:''}${esc(bln(x.tanggal))}</span></div><p>${esc(t)}</p>${t.length>260?'<button class="more" type="button">Read more</button>':''}${lk.length?`<div class="lk">${lk.map(l=>`<a href="${esc(url(l.url))}" rel="noopener">${esc(l.teks||l.url)}</a>`).join('')}</div>`:''}</div></article>`}).join('')||'<p class="empty">No news yet.</p>';
+ const c=$('#ctr');c.hidden=L.length<=batas;$('#lagi').textContent=`Show more (${L.length-batas})`}
+$('#fil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pilih=b.dataset.k;batas=awal;$('#fil').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));kabar()});
+$('#lagi').onclick=()=>{batas+=awal;kabar()};
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)return;const c=b.closest('.card'),o=c.classList.toggle('open');b.textContent=o?'Show less':'Read more'});
+kabar();
+addEventListener('claude:export',e=>e.detail.setRows('#grid',N.map(x=>({Category:x.kategori,No:x.no,Date:bln(x.tanggal),Text:x.teks,Links:arr(x.tautan).map(l=>`${l.teks} (${l.url})`).join('; ')}))));
+
+// Arsip per tahun
+const A=arr(DATA.arsip).sort((a,b)=>b.tahun-a.tahun),ci=A.findIndex(a=>+a.tahun===+DATA.tahunIni);
+$('#years').innerHTML=A.map(a=>`<a href="${esc(url(a.tautan))}"${+a.tahun===+DATA.tahunIni?' aria-current="page"':''}>${esc(a.tahun)}</a>`).join('')+(ci>=0&&A[ci+1]?`<a href="${esc(url(A[ci+1].tautan))}" aria-label="Older: ${esc(A[ci+1].tahun)}">Next ›</a>`:'');
+if(!A.length)$('#years').hidden=true;
+
+// Kaki halaman
+$('#ja').textContent=DATA.judulAlamat||'';$('#alamat').innerHTML=(DATA.alamat||[]).map(esc).join('<br>');
+$('#jt').textContent=DATA.judulTautan||'';$('#tk').innerHTML=arr(DATA.tautanKaki).map(l=>`<li><a href="${esc(url(l.url))}" rel="noopener">${esc(l.teks)}</a></li>`).join('');
+$('#cp').textContent=`Copyright © ${new Date().getFullYear()} ${DATA.hakCipta||''}`;
+}
+}
+</script>
+</body>
+</html>
