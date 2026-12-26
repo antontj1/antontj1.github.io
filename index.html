@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
 <script>
-
 const DATA = {
 
   // ---------- TAMPILAN ----------
@@ -17,7 +16,7 @@ const DATA = {
   namaSitus: "CosmoLens",
   logo: "",                          // alamat gambar logo, misalnya "img/logo.png". Kosong = teks namaSitus
   tautanHome: "index.html",
-  // Menu dengan "sub" tampil sebagai menu tarik-turun. Isi alamat sub menu sesuai situs Anda.
+  // Menu dengan "sub" tampil sebagai menu tarik-turun.
   menu: [
     { nama: "Home", tautan: "index.html" },
     { nama: "Stats", tautan: "dashboard2.html" },
@@ -32,11 +31,15 @@ const DATA = {
   judul: "Welcome to CosmoLens",
   tagline: "A Discussion Space for Exploring Beyond the Horizon",
   tombol: { teks: "View More", tautan: "about.html" },
-  gambarPembuka: "assets/images/logoCL3.png",   // misalnya "images/logoCL3.jpg"
-  keteranganGambar: "CosmoLens logo",
-  // Video YouTube: isi kode videonya saja (bagian setelah watch?v=). Kosong = tanpa video.
-  //videoYouTube: "",
-  //judulVideo: "Menjembatani Langit Timau: Pengembangan Pusat Etnoastronomi Bersama Masyarakat Adat Amfoang",
+  gambarPembuka: [
+    { judul: "Strong gravitational lensing (Illustration by Claude)", gambar: "assets/images/lensing-3d.gif",     durasi: 7.2,  keterangan: "Animation of strong gravitational lensing: light from a distant quasar crosses curved spacetime around a foreground galaxy to a telescope, which sees four images of the quasar and an Einstein ring" },
+    { judul: "Finding lenses in large sky surveys (Illustration by Claude)", gambar: "assets/images/lens-search.gif",    durasi: 10.0, keterangan: "Animation of a gravitational lens search in a large sky survey: imaging, colour cuts, machine learning, visual inspection and spectroscopic follow-up" },
+    { judul: "A galaxy passing behind a lens (Illustration by Claude)", gambar: "assets/images/lensing.gif",        durasi: 8.4,  keterangan: "Animation of a background galaxy passing behind a foreground galaxy and forming arcs and an Einstein ring" }
+  ],
+  // Video YouTube sebagai pengganti gambar: isi kode videonya (bagian setelah watch?v=)
+  // dan kosongkan gambarPembuka menjadi []. Kosong = tanpa video.
+  videoYouTube: "",
+  judulVideo: "",
 
   // ---------- KABAR TERBARU ----------
   judulKabar: "News",
@@ -52,9 +55,7 @@ const DATA = {
   // tanggal: "TAHUN-BULAN". tautan: daftar tautan, boleh kosong []. gambar: alamat gambar, boleh "".
   // Urutan tampil otomatis dari yang terbaru.
   kabar: [
-    { no: 1, kategori: "News", tanggal: "2027-1", gambar: "assets/images/logoCL3.png",
-      teks: "New Year 2027",
-      tautan: [ { teks: "", url: "" } ] },
+    { no: 1, kategori: "Logo", tanggal: "2027-01", gambar: "assets/images/logoCL3.png", teks: "New logo of CosmoLens", tautan: [] }
   ],
   tampilAwal: 9,                     // jumlah kabar yang langsung tampil; sisanya lewat tombol "Show more"
 
@@ -78,7 +79,7 @@ const DATA = {
     { teks: "Institut Teknologi Bandung", url: "https://www.itb.ac.id/" },
     { teks: "Faculty of Mathematics and Natural Sciences", url: "https://fmipa.itb.ac.id/" },
     { teks: "Astronomy Research Group", url: "https://www.as.itb.ac.id/" },
-    { teks: "AI center", url: "https://aicenter.itb.ac.id" },
+    { teks: "AI Center", url: "https://aicenter.itb.ac.id" },
     { teks: "U-CSSTI", url: "https://dpmk.itb.ac.id/pstia/" }
   ],
   hakCipta: "Anton T. Jaelani"
@@ -110,7 +111,7 @@ button{font:inherit;color:inherit;cursor:pointer}img{max-width:100%}
 .menu a:hover,.menu button:hover,.menu button[aria-expanded=true]{background:color-mix(in srgb,var(--on) 14%,transparent)}
 .menu button::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
 .menu ul{position:absolute;top:calc(100% + 6px);left:0;min-width:200px;list-style:none;margin:0;padding:6px;background:var(--bg);color:var(--ink);border-radius:12px;box-shadow:0 12px 40px #0003}
-.menu ul a{font-weight:500;border-radius:8px}.menu ul a:hover{background:var(--field)}
+.menu>li>button.on,.menu>li>a[aria-current]{box-shadow:inset 0 -3px var(--acc);border-radius:8px 8px 0 0}.menu ul a{font-weight:500;border-radius:8px}.menu ul a:hover{background:var(--field)}
 #burger{display:none;width:44px;height:44px;border:0;background:none;padding:10px}#burger i{display:block;height:2px;background:currentColor;margin:5px 0}
 @media(max-width:900px){#burger{display:block}.menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--main);padding:8px max(5vw,16px) 16px}.menu.open{display:flex}.menu ul{position:static;box-shadow:none;background:none;color:inherit;padding:0 0 0 16px}.menu ul a:hover{background:color-mix(in srgb,var(--on) 14%,transparent)}}
 .hero{background:var(--main);color:var(--on);padding-block:clamp(36px,6vw,72px) 0}
@@ -122,7 +123,12 @@ button{font:inherit;color:inherit;cursor:pointer}img{max-width:100%}
 .vid button{background:#111 center/cover;display:grid;place-items:center;padding:0}.vid button::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#000a)}
 .vid button span{position:relative;width:76px;height:54px;border-radius:14px;background:#f00;display:grid;place-items:center}.vid button span::after{content:"";border-style:solid;border-width:11px 0 11px 19px;border-color:transparent transparent transparent #fff;margin-left:4px}
 .vid button b{position:absolute;left:20px;right:20px;bottom:16px;color:#fff;text-align:left;font-size:16px;line-height:1.35}
-.logo{display:grid;place-items:center;padding-bottom:clamp(8px,2vw,24px)}.logo img{display:block;width:min(100%,440px);aspect-ratio:1;object-fit:contain}.logo.miss span{display:grid;place-items:center;width:min(100%,440px);aspect-ratio:1;border:2px dashed color-mix(in srgb,var(--on) 35%,transparent);border-radius:50%;padding:40px;text-align:center;font-size:15px;opacity:.8;overflow-wrap:anywhere}
+.logo{display:grid;place-items:center;padding-bottom:clamp(8px,2vw,24px)}.logo img{display:block;width:min(100%,600px);aspect-ratio:1;object-fit:contain}
+.rot{position:relative;width:min(100%,600px);aspect-ratio:1}.rot img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}.rot img.on{opacity:1}
+.rott{margin:10px 0 0;text-align:center;font:600 17px/1.3 "Familjen Grotesk",sans-serif;min-height:1.3em;transition:opacity .4s}.rott.off{opacity:0}
+.rotd{display:flex;justify-content:center;gap:4px;margin-top:6px}.rotd button{width:28px;height:28px;border:0;background:none;padding:0;display:grid;place-items:center}.rotd button::before{content:"";width:8px;height:8px;border-radius:99px;background:color-mix(in srgb,var(--on) 35%,transparent);transition:width .3s}.rotd button[aria-current]::before{width:22px;background:var(--acc)}
+.rot .miss{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:40px;font-size:15px;opacity:.8;border:2px dashed color-mix(in srgb,var(--on) 35%,transparent);border-radius:50%;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.rot img{transition:none}}.logo.miss span{display:grid;place-items:center;width:min(100%,440px);aspect-ratio:1;border:2px dashed color-mix(in srgb,var(--on) 35%,transparent);border-radius:50%;padding:40px;text-align:center;font-size:15px;opacity:.8;overflow-wrap:anywhere}
 .hero .gap{height:clamp(28px,5vw,60px)}
 @media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}.vid{margin-bottom:-28px}}
 </style>
@@ -168,6 +174,7 @@ document.title=DATA.namaSitus||'Home';
 // Bilah atas dan menu tarik-turun
 const br=$('#brand');br.href=url(DATA.tautanHome);br.innerHTML=DATA.logo?`<img src="${esc(DATA.logo)}" alt="${esc(DATA.namaSitus)}">`:esc(DATA.namaSitus);
 $('#menu').innerHTML=arr(DATA.menu).map((x,i)=>arr(x.sub).length?`<li><button type="button" aria-expanded="false" aria-controls="sub${i}">${esc(x.nama)}</button><ul id="sub${i}" hidden>${arr(x.sub).map(s=>`<li><a href="${esc(url(s.tautan))}">${esc(s.nama)}</a></li>`).join('')}</ul></li>`:`<li><a href="${esc(url(x.tautan))}">${esc(x.nama)}</a></li>`).join('');
+{const f=decodeURIComponent(location.pathname.split('/').pop())||'index.html';document.querySelectorAll('.menu a').forEach(x=>{if(x.getAttribute('href')===f){x.setAttribute('aria-current','page');x.closest('ul ul')?.previousElementSibling?.classList.add('on')}})}
 const tutup=k=>document.querySelectorAll('.menu button[aria-expanded=true]').forEach(b=>{if(b!==k){b.setAttribute('aria-expanded','false');b.nextElementSibling.hidden=true}});
 document.addEventListener('click',e=>{const b=e.target.closest('.menu button');tutup(b);if(b){const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.nextElementSibling.hidden=!o}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){tutup();$('#menu').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}});
@@ -176,8 +183,26 @@ $('#burger').onclick=()=>{const o=$('#menu').classList.toggle('open');$('#burger
 // Pembuka dan video (YouTube dimuat setelah diklik)
 $('#judul').textContent=DATA.judul||'';$('#tagline').textContent=DATA.tagline||'';
 const tb=$('#tombol');if(DATA.tombol?.teks){tb.textContent=DATA.tombol.teks;tb.href=url(DATA.tombol.tautan)}else tb.hidden=true;
-const id=String(DATA.videoYouTube||'').trim(),gb=String(DATA.gambarPembuka||'').trim();
-if(gb){const v=$('#video');v.className='logo';v.innerHTML=`<img src="${esc(gb)}" alt="${esc(DATA.keteranganGambar||DATA.namaSitus||'')}">`;v.querySelector('img').onerror=function(){v.classList.add('miss');v.innerHTML=`<span>Gambar tidak ditemukan: ${esc(gb)}</span>`}}
+const id=String(DATA.videoYouTube||'').trim();
+// gambarPembuka boleh berupa daftar [{gambar,durasi,keterangan}] atau satu alamat teks
+const GB=(Array.isArray(DATA.gambarPembuka)?DATA.gambarPembuka:[DATA.gambarPembuka]).map(g=>typeof g==='string'?{gambar:g}:g).filter(g=>g&&String(g.gambar||'').trim());
+const gb=GB.length;
+if(gb){const v=$('#video');v.className='logo';const alt=g=>g.keterangan||DATA.keteranganGambar||DATA.namaSitus||'';
+ v.innerHTML=`<div class="rot" role="img" aria-label="${esc(alt(GB[0]))}"></div>${GB.some(g=>g.judul)?'<p class="rott" aria-hidden="true"></p>':''}${GB.length>1?`<div class="rotd" role="group" aria-label="Choose animation">${GB.map((g,i)=>`<button type="button" aria-label="Show: ${esc(g.judul||'animation '+(i+1))}"></button>`).join('')}</div>`:''}`;
+ const box=v.querySelector('.rot'),dots=[...v.querySelectorAll('.rotd button')];let cur=-1,tm=0;
+ function tampilGb(k){k=(k+GB.length)%GB.length;cur=k;const g=GB[k];
+  // gambar baru dibuat ulang agar GIF selalu mulai dari awal
+  const im=new Image();im.alt='';im.decoding='async';
+  im.onload=()=>{requestAnimationFrame(()=>im.classList.add('on'));[...box.querySelectorAll('img.on')].forEach(o=>{if(o!==im){o.classList.remove('on');setTimeout(()=>o.remove(),900)}})};
+  im.onerror=()=>{im.remove();box.querySelectorAll('img').forEach(o=>o.classList.remove('on'));box.querySelector('.miss')?.remove();box.insertAdjacentHTML('beforeend',`<span class="miss">Gambar tidak ditemukan: ${esc(g.gambar)}</span>`)};
+  im.src=g.gambar;box.querySelector('.miss')?.remove();box.appendChild(im);box.setAttribute('aria-label',alt(g));
+  const tt=v.querySelector('.rott');if(tt){tt.classList.add('off');setTimeout(()=>{tt.textContent=g.judul||'';tt.classList.remove('off')},cur===k&&!tt.textContent?0:300)}
+  dots.forEach((d,i)=>i===k?d.setAttribute('aria-current','true'):d.removeAttribute('aria-current'));
+  if(GB.length>1){const p=new Image();p.src=GB[(k+1)%GB.length].gambar}   // muat gambar berikutnya lebih dulu
+  clearTimeout(tm);if(GB.length>1)tm=setTimeout(()=>tampilGb(cur+1),Math.max(2,+g.durasi||8)*1000)}
+ dots.forEach((d,i)=>d.addEventListener('click',()=>tampilGb(i)));
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(tm);else if(GB.length>1)tampilGb(cur+1)});
+ tampilGb(0)}
 else if(/^[\w-]{6,}$/.test(id)){const v=$('#video');v.className='vid';v.innerHTML=`<button type="button" aria-label="Play video: ${esc(DATA.judulVideo)}" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span></span><b>${esc(DATA.judulVideo)}</b></button>`;
  v.querySelector('button').onclick=()=>{v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" title="${esc(DATA.judulVideo)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`}}
 
