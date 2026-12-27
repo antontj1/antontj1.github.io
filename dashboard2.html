@@ -26,8 +26,6 @@
 </script>
 
 <script>
-// Nama negara dalam bahasa Inggris (Japan, Netherlands, United Kingdom, ...).
-// Hapus blok ini untuk kembali ke nama negara bahasa Indonesia.
 (function () {
   const Asli = Intl.DisplayNames;
   Intl.DisplayNames = class extends Asli {
@@ -39,14 +37,15 @@
 </script>
 
 <script>
-// Nama bulan dalam bahasa Inggris (Jan, Feb, Mar, ... Dec).
-// Hapus blok ini untuk kembali ke nama bulan bahasa Indonesia.
 (function () {
   const asli = Date.prototype.toLocaleDateString;
   Date.prototype.toLocaleDateString = function (bahasa, opsi) {
     return asli.call(this, bahasa === 'id-ID' ? 'en-US' : bahasa, opsi);
   };
 })();
+</script>
+<script>
+try{const t=localStorage.getItem('cosmolens-tema');if(t)document.documentElement.dataset.tema=t}catch(e){}
 </script>
 
 <script>
@@ -55,6 +54,8 @@ const DATA = {
   // ---------- TAMPILAN ----------
   warnaUtama: "#000000",   // latar pembuka, peta, dan kontak
   warnaAksen: "#007bff",   // grafik dan sorotan
+  temaAwal: "gelap",       // "gelap" (bilah hitam) atau "putih" (bernuansa putih)
+  tombolTema: true,        // tombol ganti tema di bilah atas; false = sembunyikan
   hurufJudul: "Familjen Grotesk",   // nama huruf dari fonts.google.com
 
   // ---------- PEMBUKA ----------
@@ -688,6 +689,9 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset
 .top{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,48px);max-width:760px}.top p{color:var(--soft);max-width:62ch}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html[data-tema=putih]{color-scheme:light;--main:#fff;--on:#222}
+html[data-tema=putih] .nav{box-shadow:0 1px 0 var(--line)}html[data-tema=putih] .con,html[data-tema=putih] #roadmap{border-top:1px solid var(--line)}html[data-tema=putih] .glo,html[data-tema=putih] .pn.hi{box-shadow:inset 0 0 0 1px var(--line)}
+#tema{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid color-mix(in srgb,var(--on) 30%,transparent);background:none;color:inherit;display:grid;place-items:center;padding:0;margin-left:4px;cursor:pointer}#tema:hover{background:color-mix(in srgb,var(--on) 12%,transparent)}#tema svg{width:19px;height:19px}
 </style>
 </head>
 <body>
@@ -988,12 +992,22 @@ luaran:i=>`<section id="luaran" class="band" style="padding-top:0"><div class="i
 aturan:i=>`<section id="aturan" class="band rule"><div class="in">${top_(i)}<div class="rules">${D.aturan.map((o,j)=>`<article>${T(`aturan.${j}.name`,'h3')}${T(`aturan.${j}.d`,'p')}</article>`).join('')}</div></div></section>`,
 kontak:i=>`<section id="kontak" class="band con"><div class="in">${top_(i)}<div class="row"><a class="mail" href="mailto:${esc(D.email)}">${esc(D.email)}</a><button class="btn" data-a="mail">Copy email</button></div>${T('foot','small')}</div></section>`};
 
+// Tema: "gelap" = pembuka, peta dan kontak memakai warnaUtama; "putih" = bernuansa putih
+let temaKini=String(DATA.temaAwal||'gelap').toLowerCase()==='putih'?'putih':'gelap';
+try{const t=localStorage.getItem('cosmolens-tema');if(t==='putih'||t==='gelap')temaKini=t}catch(e){}
+document.documentElement.dataset.tema=temaKini;
+const IKON={putih:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',gelap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'};
+// Tombol dipasang ulang setiap kali halaman digambar, karena bilah atas ikut digambar ulang
+function tombolTema(){if(DATA.tombolTema===false)return;const bar=document.querySelector('.nav .bar');if(!bar||bar.querySelector('#tema'))return;
+ const b=document.createElement('button');b.type='button';b.id='tema';b.innerHTML=IKON[temaKini];const lbl=temaKini==='putih'?'Switch to dark theme':'Switch to white theme';b.setAttribute('aria-label',lbl);b.title=lbl;
+ b.addEventListener('click',()=>{temaKini=temaKini==='putih'?'gelap':'putih';document.documentElement.dataset.tema=temaKini;try{localStorage.setItem('cosmolens-tema',temaKini)}catch(e){}draw();document.getElementById('tema')?.focus()});
+ bar.appendChild(b)}
 function look(){
- const r=document.documentElement.style,t=D.theme,m=hex(t.main,'#000000'),a=hex(t.acc,'#007bff'),f=t.font||'Familjen Grotesk';
+ const r=document.documentElement.style,t=D.theme,m=temaKini==='putih'?'#ffffff':hex(t.main,'#000000'),a=hex(t.acc,'#007bff'),f=t.font||'Familjen Grotesk';
  r.setProperty('--main',m);r.setProperty('--on',on(m));r.setProperty('--acc',a);r.setProperty('--head',JSON.stringify(f));
  const u=`https://fonts.googleapis.com/css2?family=${encodeURIComponent(f).replace(/%20/g,'+')}:wght@700&display=swap`;
  if($('#font').getAttribute('href')!==u)$('#font').href=u}
-function draw(){look();$('#app').innerHTML=(ERR.length?`<div class="err" role="alert"><b>Ada isian yang perlu diperbaiki di blok DATA:</b><ul>${[...new Set(ERR)].map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>`:'')+hero()+D.sections.map((s,i)=>s.on&&S[s.k]?S[s.k](i):'').join('');paint();requestAnimationFrame(()=>$('#app').classList.add('still'))}
+function draw(){look();$('#app').innerHTML=(ERR.length?`<div class="err" role="alert"><b>Ada isian yang perlu diperbaiki di blok DATA:</b><ul>${[...new Set(ERR)].map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>`:'')+hero()+D.sections.map((s,i)=>s.on&&S[s.k]?S[s.k](i):'').join('');paint();tombolTema();requestAnimationFrame(()=>$('#app').classList.add('still'))}
 function msg(t){const m=$('#msg');m.textContent=t;m.hidden=false;clearTimeout(msg.t);msg.t=setTimeout(()=>m.hidden=true,2600)}
 const clip=async(t,m)=>{try{await navigator.clipboard.writeText(t);msg(m)}catch(e){msg('Your browser blocked copying. Please copy the text manually.')}};
 
