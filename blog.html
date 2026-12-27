@@ -17,7 +17,6 @@ const DATA = {
   menu: [                              // tautan di bilah atas
     { nama: "Home", tautan: "index.html" },
     { nama: "My Thoughts", tautan: "#" },
-    { nama: "What I’m Working On", tautan: "dashboard2.html" }
   ],
   warnaUtama: "#000000",               // bilah atas dan kaki halaman
   warnaAksen: "#007bff",               // tautan dan sorotan
@@ -27,44 +26,45 @@ const DATA = {
   // ---------- RUBRIK ----------
   // Daftar rubrik beserta warnanya. "rubrik" pada tulisan memakai salah satu nama ini.
   rubrik: [
-    { nama: "Riset", warna: "#52b2ff" },
-    { nama: "Opini", warna: "#f09359" },
-    { nama: "Kegiatan", warna: "#73e6b0" },
-    { nama: "Kabar", warna: "#a79fff" }
+    { nama: "Research", warna: "#52b2ff" },
+    { nama: "Opinion", warna: "#f09359" },
+    { nama: "Activities", warna: "#73e6b0" },
+    { nama: "News", warna: "#a79fff" }
   ],
 
   // ---------- TULISAN INI ----------
-  rubrikTulisan: "Riset",
-  judul: "Mengapa kota tropis perlu peta panas sampai tingkat kelurahan",
-  ringkasan: "Rata-rata suhu kota menyembunyikan perbedaan besar antarkampung. Peta yang lebih rinci membantu menentukan di mana peneduh dan layanan kesehatan paling dibutuhkan.",
-  tanggal: "2026-12-26",               // TAHUN-BULAN-HARI; nama hari dihitung otomatis
-  jam: "08.30",                        // kosongkan "" bila tidak perlu
+  rubrikTulisan: "Research",
+  judul: "The Indonesia Network for Astrophysical Gravitational Lensing EducatioN and reSearch (INAGLENS)",
+  ringkasan: "INAGLENS mengajak mahasiswa dari seluruh Indonesia, dari bidang apa pun, mengenal lensa gravitasi sekaligus merasakan riset astrofisika secara langsung: mengolah data astronomi nyata dan berdiskusi dengan pakar lensa gravitasi dari luar negeri.",
+  tanggal: "2025-04-01",               // TAHUN-BULAN-HARI; nama hari dihitung otomatis
+  jam: "10.27",                        // kosongkan "" bila tidak perlu
+  bahasaTanggal: "en-GB",             // bahasa hari dan tanggal: "en-GB" = Saturday, 26 December 2026, "en-US" = Saturday, December 26, 2026, "id-ID" = Indonesia
   diperbarui: "",                      // isi tanggal bila tulisan diperbarui, misalnya "2026-12-28"
   lokasi: "Bandung",
-  penulis: { nama: "Ratna Wibisana", peran: "Peneliti klimatologi", foto: "" },  // foto: alamat gambar, kosong = inisial
-  gambar: "",                          // gambar utama, misalnya "gambar/peta.jpg". Kosong = sampul pola warna rubrik
-  keteranganGambar: "Ilustrasi sampul. Ganti dengan foto atau peta Anda.",
-  tag: ["panas perkotaan", "peta risiko", "kesehatan publik"],
+  penulis: { nama: "Anton T. Jaelani", peran: "Astrophysicist", foto: "" },  // foto: alamat gambar, kosong = inisial
+  gambar: "img/blog/inaglens.png",                          // gambar utama, misalnya "gambar/peta.jpg". Kosong = sampul pola warna rubrik
+  keteranganGambar: "",
+  tag: ["Astrofisika", "Lensa gravitasi", "Pengalaman riset"],
 
   // ---------- NOMOR HALAMAN POSTINGAN ----------
   // Nomor 1, 2, 3 di bawah tulisan; setiap nomor membuka satu postingan (berkas HTML) lain.
   // Urutkan daftar dari postingan pertama sampai terakhir.
   nomorHalaman: true,                  // false = nomor halaman disembunyikan
-  postinganIni: 3,                     // nomor urut tulisan ini di daftar (1 = paling atas)
+  postinganIni: 1,                     // nomor urut tulisan ini di daftar (1 = paling atas)
   daftarPostingan: [
-    { judul: "Kota yang teduh adalah urusan semua bidang", tautan: "postingan-1.html" },
-    { judul: "Sensor murah, data yang tetap bisa dipercaya", tautan: "postingan-2.html" },
-    { judul: "Mengapa kota tropis perlu peta panas sampai tingkat kelurahan", tautan: "postingan-3.html" },
-    { judul: "Lokakarya peneduh bersama warga Cibeunying", tautan: "postingan-4.html" },
-    { judul: "Menghitung nilai sebatang pohon peneduh", tautan: "postingan-5.html" }
+    { judul: "The Indonesia Network for Astrophysical Gravitational Lensing EducatioN and reSearch (INAGLENS)", tautan: "blog.html" },
+    { judul: "Dicari: Pahlawan Tanpa Tanda Jasa, Kesejahteraan Menyusul", tautan: "blog2.html" },
+    //{ judul: "Mengapa kota tropis perlu peta panas sampai tingkat kelurahan", tautan: "postingan-3.html" },
+    //{ judul: "Lokakarya peneduh bersama warga Cibeunying", tautan: "postingan-4.html" },
+    //{ judul: "Menghitung nilai sebatang pohon peneduh", tautan: "postingan-5.html" }
   ],
 
   // ---------- TULISAN LAIN ----------
   // Tampil di bawah tulisan. Kosongkan [] bila tidak perlu.
   tulisanLain: [
-    { judul: "Lokakarya peneduh bersama warga Cibeunying", rubrik: "Kegiatan", tanggal: "2026-12-19", tautan: "#" },
-    { judul: "Sensor murah, data yang tetap bisa dipercaya", rubrik: "Riset", tanggal: "2026-12-12", tautan: "#" },
-    { judul: "Kota yang teduh adalah urusan semua bidang", rubrik: "Opini", tanggal: "2026-12-05", tautan: "#" }
+    //{ judul: "Lokakarya peneduh bersama warga Cibeunying", rubrik: "Activities", tanggal: "2026-12-19", tautan: "#" },
+    //{ judul: "Sensor murah, data yang tetap bisa dipercaya", rubrik: "Research", tanggal: "2026-12-12", tautan: "#" },
+    //{ judul: "Kota yang teduh adalah urusan semua bidang", rubrik: "Opinion", tanggal: "2026-12-05", tautan: "#" }
   ],
 
   catatanKaki: "A Space for Reflection."
@@ -131,6 +131,10 @@ html[data-tema=putih] .nav{box-shadow:0 1px 0 var(--line)}html[data-tema=putih] 
 #isi a{color:var(--acc)}#isi ul,#isi ol{padding-left:1.3em}#isi li{margin:.35em 0}
 #isi blockquote{margin:1.6em 0;padding:0 0 0 22px;border-left:4px solid var(--rb);font:600 clamp(21px,2.4vw,25px)/1.4 "Familjen Grotesk",sans-serif}#isi blockquote cite{display:block;margin-top:10px;font:400 16px Figtree,sans-serif;color:var(--soft);font-style:normal}
 #isi figure img{border-radius:12px;display:block}#isi figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+#isi figure{margin:1.6em 0}#isi figure img{width:100%;height:auto}
+#isi figure.kanan,#isi figure.kiri{width:min(44%,340px);margin:.3em 0 1em}#isi figure.kanan{float:right;margin-left:24px}#isi figure.kiri{float:left;margin-right:24px}
+#isi h2,#isi h3,#isi blockquote,#isi .catatan,#isi table{clear:both}
+@media(max-width:560px){#isi figure.kanan,#isi figure.kiri{float:none;width:100%;margin:1.4em 0}}
 #isi .catatan{background:var(--field);border-radius:12px;padding:18px 22px;font-size:17px}
 #isi table{width:100%;border-collapse:collapse;font-size:16px}#isi th,#isi td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
 #isi>p:first-of-type::first-letter{float:left;font:700 3.4em/.85 "Familjen Grotesk",sans-serif;margin:.06em .1em 0 0;color:var(--rb)}
@@ -139,7 +143,7 @@ html[data-tema=putih] .nav{box-shadow:0 1px 0 var(--line)}html[data-tema=putih] 
 @media(max-width:1100px){.body{grid-template-columns:minmax(0,1fr);max-width:720px}.toc{display:none}.side{grid-column:1;grid-row:3;position:static;width:auto;display:flex;flex-wrap:wrap;gap:8px}.side button{width:auto;padding:0 18px;margin:0}#isi{grid-column:1}}
 </style>
 <div class="w body">
-<nav class="toc" aria-label="Daftar isi"><b>Daftar isi</b><div id="toc"></div></nav>
+<nav class="toc" aria-label="Daftar isi"><b>Contents</b><div id="toc"></div></nav>
 
 <article id="isi">
 <!-- ===================== ISI TULISAN MULAI DI SINI =====================
@@ -152,36 +156,20 @@ html[data-tema=putih] .nav{box-shadow:0 1px 0 var(--line)}html[data-tema=putih] 
        <div class="catatan">Kotak catatan</div>
      ===================================================================== -->
 
-<p>Ketika orang membicarakan panas kota, angka yang biasa dikutip adalah suhu rata-rata dari satu stasiun cuaca. Angka itu berguna untuk membandingkan tahun ke tahun, tetapi hampir tidak bercerita tentang pengalaman warga yang tinggal di gang sempit beratap seng, beberapa kilometer dari taman kota.</p>
+<p> INAGLENS (<i>Indonesia Network for Astrophysical Gravitational Lensing EducatioN and reSearch</i>) adalah jejaring pendidikan dan riset yang memperkenalkan salah satu fenomena paling memukau dalam astrofisika modern, yaitu lensa gravitasi, kepada mahasiswa dari seluruh Indonesia. Fenomena ini terjadi ketika cahaya dari galaksi atau kuasar yang sangat jauh dibelokkan oleh massa raksasa di depannya, sehingga tampak sebagai busur, citra ganda, atau cincin Einstein. Melalui pembelokan cahaya itu, para astronom dapat "menimbang" materi gelap, mengukur laju ekspansi alam semesta, hingga mengintip galaksi-galaksi paling awal. INAGLENS terbuka bagi mahasiswa dari berbagai kampus dan latar belakang keilmuan, mulai dari astronomi, fisika, matematika, informatika, sampai sains data. Tujuannya agar riset astrofisika tidak hanya menjadi milik segelintir institusi, tetapi menjadi ruang belajar bersama bagi siapa saja yang penasaran dengan cara kerja alam semesta.</p>
 
-<p>Di dalam satu kota, suhu bisa berbeda jauh antara kawasan yang rimbun dan permukiman padat yang minim pohon. Perbedaan seperti inilah yang menentukan siapa yang paling terdampak saat gelombang panas datang.</p>
+<figure>
+  <img src="assets/images/lensing-3d.gif" alt="">
+  <figcaption>Ilustrasi pembentukan citra latar belakang pada peristiwa lensa gravitasi. (<i>Generated by claude.ai</i>)</figcaption>
+</figure>
 
-<h2>Rata-rata yang menyesatkan</h2>
+<p>Lebih dari sekadar pengenalan, INAGLENS memberi peserta pengalaman riset astrofisika secara langsung. Mahasiswa diajak mengolah data astronomi yang sesungguhnya: menelusuri citra dari survei langit berskala besar, mencari dan menandai kandidat lensa gravitasi, memodelkan distribusi massa lensa, hingga menafsirkan hasilnya secara ilmiah. Di sepanjang proses itu, peserta belajar menggunakan perangkat analisis yang dipakai para peneliti di garda depan, termasuk pemrograman dan pembelajaran mesin. Peserta juga berkesempatan berinteraksi dan berdiskusi dengan peneliti dari luar negeri yang pakar di bidang lensa gravitasi. Mereka bisa bertanya, mendapat masukan atas pekerjaan mereka, dan melihat langsung bagaimana kolaborasi riset internasional berjalan. Pengalaman ini diharapkan menumbuhkan bukan hanya keterampilan teknis, tetapi juga keberanian dan kepercayaan diri bahwa mahasiswa Indonesia mampu berkontribusi dalam riset kosmologi dan astrofisika dunia.</p>
 
-<p>Data dari satu atau dua stasiun meteorologi biasanya diletakkan di lokasi terbuka yang terawat. Hasilnya mencerminkan kondisi ideal, bukan kondisi kamar tidur di rumah petak. Akibatnya, kebijakan yang dibangun di atas rata-rata cenderung melewatkan kampung yang paling membutuhkan.</p>
-
-<blockquote>Panas tidak dibagi rata. Peta yang rinci membuat ketimpangan itu terlihat.<cite>Catatan lapangan tim klimatologi</cite></blockquote>
-
-<h2>Apa yang berubah dengan peta kelurahan</h2>
-
-<p>Dengan menggabungkan sensor lapangan, citra satelit, dan data kesehatan, tim dapat menyusun peta risiko per kelurahan. Peta ini menjawab tiga pertanyaan praktis:</p>
-
-<ul>
-  <li>Kawasan mana yang paling panas pada siang dan malam hari.</li>
-  <li>Di mana warga rentan, seperti lansia dan anak, paling banyak tinggal.</li>
-  <li>Di mana peneduh, ruang dingin, atau layanan kesehatan paling berdampak.</li>
-</ul>
-
-<div class="catatan"><b>Catatan metode.</b> Semua data pribadi dianonimkan sebelum digabungkan. Peta disusun pada tingkat kelurahan sehingga tidak ada rumah tangga yang bisa dikenali.</div>
-
-<h2>Langkah berikutnya</h2>
-
-<p>Peta ini baru awal. Tahap berikutnya adalah menguji rancangan peneduh bersama warga, lalu menghitung biaya dan manfaatnya bagi pemerintah kota. Kami mengundang peneliti, pemerintah daerah, dan komunitas yang ingin terlibat untuk menghubungi tim.</p>
 
 <!-- ====================== ISI TULISAN BERAKHIR ====================== -->
 </article>
 
-<aside class="side" aria-label="Bagikan"><button id="salin" type="button">Salin tautan</button><button id="atas" type="button">Kembali ke atas</button></aside>
+<aside class="side" aria-label="Bagikan"><button id="atas" type="button">Back to Top</button></aside>
 </div>
 
 <style>
@@ -200,10 +188,10 @@ html[data-tema=putih] .nav{box-shadow:0 1px 0 var(--line)}html[data-tema=putih] 
 #msg{position:fixed;z-index:9;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 20px;border-radius:20px}
 .err{background:#fff1ee;color:#7a1405;padding:16px max(5vw,16px)}[hidden]{display:none!important}
 </style>
-<nav class="pager" id="pager" aria-label="Halaman postingan" hidden></nav>
+<nav class="pager" id="pager" aria-label="Post page" hidden></nav>
 <div class="tags" id="tags" aria-label="Tag"></div>
-<section class="ab" aria-label="Tentang penulis"><div><div class="av" id="av2" aria-hidden="true"></div><div><small>Ditulis oleh</small><b id="pn2"></b><small id="pr2"></small></div></div></section>
-<section class="more" id="more"><div class="w"><h2>Tulisan lain</h2><div class="cards" id="cards"></div></div></section>
+<section class="ab" aria-label="Tentang penulis"><div><div class="av" id="av2" aria-hidden="true"></div><div><small>Written by</small><b id="pn2"></b><small id="pr2"></small></div></div></section>
+<section class="more" id="more"><div class="w"><h2>Others</h2><div class="cards" id="cards"></div></div></section>
 <footer class="ft"><div class="w"><span id="ftn"></span><span id="ftc"></span></div></footer>
 <div id="msg" role="status" hidden></div>
 
@@ -214,7 +202,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>
 if(typeof DATA==='undefined'){document.body.insertAdjacentHTML('afterbegin','<div class="err" role="alert"><b>Ada salah ketik di blok DATA.</b> Periksa tanda koma, kutip, dan kurung di bagian yang terakhir diubah.</div>')}else{
 const hex=(v,f)=>/^#[0-9a-f]{6}$/i.test(v)?v:f,lum=h=>{const [r,g,b]=[1,3,5].map(i=>{const v=parseInt(h.substr(i,2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
 const R=Array.isArray(DATA.rubrik)?DATA.rubrik:[],rc=n=>hex(R.find(r=>r.nama===n)?.warna,'#cfd2e6');
-const tgl=(d,o)=>{if(!/^\d{4}-\d\d-\d\d$/.test(d||''))return '';const t=new Date(d+'T00:00');return isNaN(t)?'':t.toLocaleDateString('id-ID',o)};
+const tgl=(d,o)=>{if(!/^\d{4}-\d\d-\d\d$/.test(d||''))return '';const t=new Date(d+'T00:00');return isNaN(t)?'':t.toLocaleDateString(DATA.bahasaTanggal||'en-GB',o)};
 const ini=n=>String(n||'').trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
 const root=document.documentElement.style;
 root.setProperty('--acc',hex(DATA.warnaAksen,'#007bff'));root.setProperty('--rb',rc(DATA.rubrikTulisan));
@@ -235,13 +223,13 @@ const site=$('#site');site.textContent=DATA.namaSitus||'';site.href=DATA.tautanH
 $('#menu').innerHTML=(DATA.menu||[]).map(x=>`<a href="${esc(x.tautan||'#')}">${esc(x.nama)}</a>`).join('');
 txt('#rubrik',DATA.rubrikTulisan);txt('#judul',DATA.judul);txt('#ringkasan',DATA.ringkasan);
 const hari=tgl(DATA.tanggal,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-txt('#hari',hari||'Tanggal belum diisi dengan benar');txt('#jam',[DATA.jam?'Pukul '+DATA.jam+' WIB':'',DATA.lokasi].filter(Boolean).join(', '));
-const up=tgl(DATA.diperbarui,{day:'numeric',month:'long',year:'numeric'});txt('#upd',up?'Diperbarui '+up:'');
+txt('#hari',hari||'Tanggal belum diisi dengan benar');txt('#jam',[DATA.lokasi, DATA.jam?''+DATA.jam+' WIB':''].filter(Boolean).join(', '));
+const up=tgl(DATA.diperbarui,{day:'numeric',month:'long',year:'numeric'});txt('#upd',up?'Updated '+up:'');
 const P=DATA.penulis||{},av=P.foto?`<img src="${esc(P.foto)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(ini(P.nama))}'))">`:esc(ini(P.nama));
 for(const [a,b,c] of [['#av','#pn','#pr'],['#av2','#pn2','#pr2']]){$(a).innerHTML=av;txt(b,P.nama);txt(c,P.peran)}
 
 // Waktu baca: sekitar 200 kata per menit
-const isi=$('#isi'),kata=(isi.innerText.match(/\S+/g)||[]).length;txt('#baca',`${Math.max(1,Math.round(kata/200))} menit baca`);if(!up)txt('#upd',`${kata.toLocaleString('id-ID')} kata`);
+const isi=$('#isi'),kata=(isi.innerText.match(/\S+/g)||[]).length;txt('#baca',`${Math.max(1,Math.round(kata/200))} min read`);if(!up)txt('#upd',`${kata.toLocaleString('id-ID')} words`);
 
 // Gambar utama atau sampul pola warna rubrik
 const pic=$('#pic');
@@ -270,10 +258,10 @@ addEventListener('scroll',on,{passive:true});on();
   const show=[...new Set([0,c-1,c,c+1,k-1])].filter(i=>i>=0&&i<k).sort((a,b)=>a-b);
   const num=i=>i===c?`<a href="${esc(L[i].tautan)}" aria-current="page" title="${esc(L[i].judul)}">${i+1}</a>`:`<a href="${esc(L[i].tautan)}" title="${esc(L[i].judul)}" aria-label="Postingan ${i+1}: ${esc(L[i].judul)}">${i+1}</a>`;
   const nav=(i,t,l)=>i<0||i>=k?`<span class="x" aria-hidden="true">${t}</span>`:`<a href="${esc(L[i].tautan)}" aria-label="${l}: ${esc(L[i].judul)}">${t}</a>`;
-  let o=`<p>Postingan ${c+1} dari ${k}</p>`+nav(c-1,'‹<span class="tx"> Sebelumnya</span>','Postingan sebelumnya');
+  let o=`<p>Post ${c+1} from ${k}</p>`+nav(c-1,'‹<span class="tx"> Previous</span>','Next post');
   show.forEach((i,j)=>{if(j&&i-show[j-1]>1)o+='<i>…</i>';o+=num(i)});
-  o+=nav(c+1,'<span class="tx">Berikutnya </span>›','Postingan berikutnya');
-  o+=`<div class="pn2">${c>0?`<a href="${esc(L[c-1].tautan)}"><small>‹ Sebelumnya</small>${esc(L[c-1].judul)}</a>`:''}${c<k-1?`<a class="n" href="${esc(L[c+1].tautan)}"><small>Berikutnya ›</small>${esc(L[c+1].judul)}</a>`:''}</div>`;
+  o+=nav(c+1,'<span class="tx">Next </span>›','Next post');
+  o+=`<div class="pn2">${c>0?`<a href="${esc(L[c-1].tautan)}"><small>‹ Previous</small>${esc(L[c-1].judul)}</a>`:''}${c<k-1?`<a class="n" href="${esc(L[c+1].tautan)}"><small>Next ›</small>${esc(L[c+1].judul)}</a>`:''}</div>`;
   pg.innerHTML=o;pg.hidden=false}}
 
 const msg=t=>{const e=$('#msg');e.textContent=t;e.hidden=false;clearTimeout(msg.t);msg.t=setTimeout(()=>e.hidden=true,2400)};
