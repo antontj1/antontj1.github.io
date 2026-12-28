@@ -703,11 +703,33 @@ html[data-tema=putih] .nav{box-shadow:0 1px 0 var(--line)}html[data-tema=putih] 
 .hero h1{font-size:clamp(36px,5vw,60px);line-height:1.02}.hero .lead{margin:20px 0 26px;font-size:18px;max-width:48ch}
 .hero .btn,.con .btn{background:var(--on);color:var(--main)}
 .nums{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:34px}.nums .big{display:block;font-size:44px}
-.fig{position:relative;width:100%;max-width:600px;margin:auto;aspect-ratio:1}
-.fig svg{display:block;width:100%;height:100%;overflow:visible}.fig g{isolation:isolate}
-.pt{mix-blend-mode:multiply;transition:opacity .25s;transform-origin:300px 300px;animation:open .9s cubic-bezier(.2,.8,.2,1) backwards}
+.fig{position:relative;width:100%;max-width:600px;margin:auto;aspect-ratio:1;container-type:inline-size}.fig svg{display:block;width:100%;height:100%;overflow:visible}.fig g{isolation:isolate}
+.pt{transform-origin:300px 300px;animation:open .9s cubic-bezier(.2,.8,.2,1) backwards}
+/* Bunga interaktif: kelopak bernapas, terangkat saat disorot, mekar saat dipilih */
+.pw{mix-blend-mode:multiply;transform-box:view-box;transform-origin:300px 300px;cursor:pointer;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,filter .3s;outline:none}
+.br{transform-box:view-box;transform-origin:300px 300px;animation:napas 5.5s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-1.1s)}
+@keyframes napas{to{transform:scale(1.035) rotate(1.2deg)}}
+.pw:hover,.pw.hov{transform:translate(calc(var(--dx)*10px),calc(var(--dy)*10px)) scale(1.04);filter:saturate(1.25) brightness(1.04)}
+.pw.on{transform:translate(calc(var(--dx)*22px),calc(var(--dy)*22px)) scale(1.09);filter:saturate(1.3)}
+.pw.on .br{animation-duration:2.6s}
+.pw.off{opacity:.22}.pw.off:hover,.pw.off.hov{opacity:.5}
+.baru .pw.on{animation:pop .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{0%{transform:none}55%{transform:translate(calc(var(--dx)*30px),calc(var(--dy)*30px)) scale(1.14)}}
+.baru .pw.off{animation:redup .45s ease-out}@keyframes redup{from{opacity:1}}
+.rip{fill:none;stroke-width:3;opacity:0;transform-box:view-box;transform-origin:300px 300px;pointer-events:none}
+.baru .rip{animation:riak 1.1s cubic-bezier(.2,.7,.3,1)}@keyframes riak{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(3.1)}}
+.halo{fill:none;stroke:#fff;stroke-width:2;opacity:.0;transform-box:view-box;transform-origin:300px 300px;pointer-events:none;animation:halo 3.6s ease-out infinite}
+@keyframes halo{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+.lb{transition:transform .45s cubic-bezier(.2,.8,.2,1),color .2s}
+.lb.hov{transform:translate(-50%,-50%) translate(calc(var(--dx)*1.7cqw),calc(var(--dy)*1.7cqw))}
+.lb.on{transform:translate(-50%,-50%) translate(calc(var(--dx)*3.7cqw),calc(var(--dy)*3.7cqw)) scale(1.06)}
+.lb:focus-visible{outline:2px solid #222;outline-offset:2px;border-radius:6px}
+.core{transition:transform .3s}.core.klik{cursor:pointer}.core.klik:hover{transform:translate(-50%,-50%) scale(1.04)}
+.core>span{font-size:.74em;overflow-wrap:anywhere;hyphens:auto;animation:muncul .35s ease-out}@keyframes muncul{from{opacity:0;transform:scale(.85)}}
+.core small{display:block;font:600 clamp(10px,1vw,12px)/1.2 Figtree,sans-serif;margin-top:4px;opacity:.65}
+@media(prefers-reduced-motion:reduce){.core>span,.br,.halo,.baru .pw.on,.baru .pw.off,.baru .rip{animation:none}.pw,.lb{transition:none}}
 @keyframes open{from{transform:rotate(var(--r)) scale(.3)}}
-.pt{transform:rotate(var(--r))}.pt.off{opacity:.22}
+.pt{transform:rotate(var(--r))}
 .lb{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:12px 2px;color:#222222;font-weight:700;font-size:clamp(13px,1.35vw,17px);line-height:1.15;text-align:center}
 .lb.off{color:var(--on)}
 .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:27%;aspect-ratio:1;border-radius:50%;background:#fff;color:#222222;display:grid;place-items:center;text-align:center;padding:2%;font:700 clamp(13px,1.6vw,20px)/1.1 var(--head),sans-serif}
@@ -816,7 +838,7 @@ const D={theme:{main:DATA.warnaUtama,acc:DATA.warnaAksen,font:DATA.hurufJudul},b
  luaran:arr('outputs').map(x=>({type:x.jenis,name:x.judul,st:str(x.status),url:str(x.tautan)})),aturan:arr('kesepakatan').map(x=>({name:x.judul,d:x.isi})),email:str(DATA.email),foot:DATA.catatanKaki};
 D.main=D.db.find(d=>d.name===DATA.databaseUtama)||D.db[0]||{name:'',rows:[]};
 if(DATA.databaseUtama&&D.db.length&&D.main.name!==DATA.databaseUtama)ERR.push(`databaseUtama "${DATA.databaseUtama}" tidak ada di daftar database.`);
-let sel='';
+let sel='',baru=false;
 let dbi=D.db.length>1?'':'0'; // '' = bandingkan semua database
 let met='doc',area='dunia',cs='',cum='';
 const hex=(v,f)=>/^#[0-9a-f]{6}$/i.test(v)?v:f;
@@ -929,13 +951,13 @@ function say(){
  return `${b.name}: ${D.tim.filter(m=>m.b===sel).length} anggota, memimpin ${L} paket kerja, berkontribusi di ${K}.`}
 function hero(){
  const n=D.bidang.length||1, rx=Math.max(50,Math.min(125,480/n+16));
- const P=D.bidang.map((b,i)=>({b,i,r:360/n*i,x:50+30.5*Math.sin(2*Math.PI*i/n),y:50-30.5*Math.cos(2*Math.PI*i/n),off:sel&&sel!==b.id?' off':''}));
+ const P=D.bidang.map((b,i)=>({b,i,r:360/n*i,x:50+30.5*Math.sin(2*Math.PI*i/n),y:50-30.5*Math.cos(2*Math.PI*i/n),st:`--i:${i};--dx:${Math.sin(2*Math.PI*i/n).toFixed(3)};--dy:${(-Math.cos(2*Math.PI*i/n)).toFixed(3)}`,off:sel&&sel!==b.id?' off':''}));
  return `<div id="atas"></div><div class="nav"><nav class="bar in"><b><a href="${esc(D.homeUrl)}">${esc(D.brand)}</a></b>${D.sections.filter(s=>s.on).map(s=>`<a href="#${s.k}">${esc(s.n)}</a>`).join('')}</nav></div><header class="hero band"><div class="in">
  <div class="hg"><div>${T('title','h1')}${T('lead','p','class="lead"')}<a class="btn" href="#kontak">${esc(D.cta)}</a>
  <div class="nums">${[[D.bidang.length,'Field'],[D.tim.length,'researcher'],[new Set(D.tim.map(m=>m.org.trim().toLowerCase())).size,'institution']].map(([a,b])=>`<div><span class="big">${a}</span>${b}</div>`).join('')}</div></div>
- <div><div class="fig"><svg viewBox="0 0 600 600" aria-hidden="true"><g>${P.map(p=>`<ellipse class="pt${p.off}" style="--r:${p.r}deg" cx="300" cy="140" rx="${rx}" ry="138" fill="${col(p.b)}"/>`).join('')}</g></svg>
- ${P.map(p=>{const s=`style="left:${p.x}%;top:${p.y}%;width:${rx*.29}%"`;return `<button class="lb${p.off}" ${s} data-a="sel" data-v="${esc(p.b.id)}" aria-pressed="${sel===p.b.id}">${esc(p.b.name)}</button>`}).join('')}
- <div class="core">${T('core')}</div></div><p class="say" aria-live="polite">${esc(say())}</p></div></div></div></header>`}
+ <div><div class="fig${baru?' baru':''}"><svg viewBox="0 0 600 600" aria-hidden="true"><g>${P.map(p=>`<g class="pw${p.off}${sel===p.b.id?' on':''}" style="${p.st}" data-a="sel" data-v="${esc(p.b.id)}"><g class="br"><ellipse class="pt" style="--r:${p.r}deg" cx="300" cy="140" rx="${rx}" ry="138" fill="${col(p.b)}"/></g></g>`).join('')}</g><circle class="halo" cx="300" cy="300" r="82"/>${sel?`<circle class="rip" cx="300" cy="300" r="82" stroke="${col(B(sel))}"/>`:''}</svg>
+ ${P.map(p=>{const s=`style="left:${p.x}%;top:${p.y}%;width:${rx*.29}%;${p.st}"`;return `<button class="lb${p.off}${sel===p.b.id?' on':''}" ${s} data-a="sel" data-v="${esc(p.b.id)}" aria-pressed="${sel===p.b.id}">${esc(p.b.name)}</button>`}).join('')}
+ <div class="core${sel?' klik':''}"${sel?' data-a="sel" data-v="" title="Show all fields"':''}>${sel?`<span>${esc(B(sel)?.name||'')}<small>Click to show all</small></span>`:T('core')}</div></div><p class="say" aria-live="polite">${esc(say())}</p></div></div></div></header>`}
 
 function hist(){
  const d=cur(),cy=`<div class="sg" role="group" aria-label="Citation View"><button data-a="cum" data-v="" aria-pressed="${!cum}">Per year</button><button data-a="cum" data-v="1" aria-pressed="${!!cum}">Cumulative</button></div>`;
@@ -1019,8 +1041,9 @@ sl(b){slg(slk()+ +b.v)},
  db(b){dbi=b.v;draw()},
  area(b){area=b.v;cs='';draw()},
  ctry(b){cs=cs===b.v?'':b.v;draw()},
- sel(b){sel=sel===b.v?'':b.v;draw()},
+ sel(b){sel=sel===b.v?'':b.v;baru=true;draw();baru=false},
  mail(){clip(D.email,'Email is copied.')}};
+for(const [t,on] of [['pointerover',1],['pointerout',0],['focusin',1],['focusout',0]])document.addEventListener(t,e=>{const el=e.target.closest?.('.fig [data-v]');if(!el||!el.dataset.v)return;el.closest('.fig').querySelectorAll(`[data-v="${CSS.escape(el.dataset.v)}"]`).forEach(x=>x.classList.toggle('hov',!!on))});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const {a,v}=b.dataset;A[a]?.(b.dataset);if(v!=null&&!b.isConnected)[...document.querySelectorAll(`#app button[data-a="${a}"]`)].find(x=>x.dataset.v===v)?.focus({preventScroll:true})});
 draw();
 }
