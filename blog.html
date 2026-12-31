@@ -32,39 +32,41 @@ const DATA = {
     { nama: "News", warna: "#a79fff" }
   ],
 
-  // ---------- TULISAN INI ----------
-  rubrikTulisan: "Research",
-  judul: "The Indonesia Network for Astrophysical Gravitational Lensing EducatioN and reSearch (INAGLENS)",
-  ringkasan: "INAGLENS mengajak mahasiswa dari seluruh Indonesia, dari bidang apa pun, mengenal lensa gravitasi sekaligus merasakan riset astrofisika secara langsung: mengolah data astronomi nyata dan berdiskusi dengan pakar lensa gravitasi dari luar negeri.",
-  tanggal: "2025-04-01",               // TAHUN-BULAN-HARI; nama hari dihitung otomatis
-  jam: "10.27",                        // kosongkan "" bila tidak perlu
+  // ---------- PENULIS DAN TANGGAL ----------
+  // Dipakai untuk postingan yang tidak mengisi "penulis" sendiri.
+  penulisUtama: { nama: "Anton T. Jaelani", peran: "Astrophysicist", foto: "" },  // foto: alamat gambar, kosong = inisial
   bahasaTanggal: "en-GB",             // bahasa hari dan tanggal: "en-GB" = Saturday, 26 December 2026, "en-US" = Saturday, December 26, 2026, "id-ID" = Indonesia
-  diperbarui: "",                      // isi tanggal bila tulisan diperbarui, misalnya "2026-12-28"
-  lokasi: "Bandung",
-  penulis: { nama: "Anton T. Jaelani", peran: "Astrophysicist", foto: "" },  // foto: alamat gambar, kosong = inisial
-  gambar: "img/blog/inaglens.png",                          // gambar utama, misalnya "gambar/peta.jpg". Kosong = sampul pola warna rubrik
-  keteranganGambar: "",
-  tag: ["Astrofisika", "Lensa gravitasi", "Pengalaman riset"],
 
-  // ---------- NOMOR HALAMAN POSTINGAN ----------
-  // Nomor 1, 2, 3 di bawah tulisan; setiap nomor membuka satu postingan (berkas HTML) lain.
-  // Urutkan daftar dari postingan pertama sampai terakhir.
+  // ---------- TAMPILAN ----------
+  bukaPertama: "terakhir",             // "terakhir" = postingan paling bawah di daftar (terbaru), "pertama" = paling atas
   nomorHalaman: true,                  // false = nomor halaman disembunyikan
-  postinganIni: 1,                     // nomor urut tulisan ini di daftar (1 = paling atas)
-  daftarPostingan: [
-    { judul: "The Indonesia Network for Astrophysical Gravitational Lensing EducatioN and reSearch (INAGLENS)", tautan: "blog.html" },
-    { judul: "Dicari: Pahlawan Tanpa Tanda Jasa, Kesejahteraan Menyusul", tautan: "blog2.html" },
-    //{ judul: "Mengapa kota tropis perlu peta panas sampai tingkat kelurahan", tautan: "postingan-3.html" },
-    //{ judul: "Lokakarya peneduh bersama warga Cibeunying", tautan: "postingan-4.html" },
-    //{ judul: "Menghitung nilai sebatang pohon peneduh", tautan: "postingan-5.html" }
-  ],
+  jumlahTulisanLain: 3,                // kartu "Others" di bawah tulisan; 0 = disembunyikan
 
-  // ---------- TULISAN LAIN ----------
-  // Tampil di bawah tulisan. Kosongkan [] bila tidak perlu.
-  tulisanLain: [
-    //{ judul: "Lokakarya peneduh bersama warga Cibeunying", rubrik: "Activities", tanggal: "2026-12-19", tautan: "#" },
-    //{ judul: "Sensor murah, data yang tetap bisa dipercaya", rubrik: "Research", tanggal: "2026-12-12", tautan: "#" },
-    //{ judul: "Kota yang teduh adalah urusan semua bidang", rubrik: "Opinion", tanggal: "2026-12-05", tautan: "#" }
+  // ---------- DAFTAR POSTINGAN ----------
+  // Semua postingan ada di berkas ini dan tampil satu per satu.
+  // Urutkan dari yang paling lama ke yang paling baru; nomor halaman mengikuti urutan ini.
+  // "id": nama pendek tanpa spasi (huruf kecil, angka, tanda -). Menjadi tautan, misalnya blog.html#inaglens
+  // Isi setiap postingan ditulis di bawah, di <template data-post="id"> ... </template>.
+  postingan: [
+    {
+      id: "inaglens",
+      rubrik: "Research",
+      judul: "The Indonesia Network for Astrophysical Gravitational Lensing EducatioN and reSearch (INAGLENS)",
+      ringkasan: "INAGLENS mengajak mahasiswa dari seluruh Indonesia, dari bidang apa pun, mengenal lensa gravitasi sekaligus merasakan riset astrofisika secara langsung: mengolah data astronomi nyata dan berdiskusi dengan pakar lensa gravitasi dari luar negeri.",
+      tanggal: "2025-04-01", jam: "10.27", diperbarui: "", lokasi: "Bandung",
+      gambar: "img/blog/inaglens.png", keteranganGambar: "",
+      tag: ["Astrofisika", "Lensa gravitasi", "Pengalaman riset"]
+    },
+    {
+      id: "pahlawan-tanpa-tanda-jasa",
+      rubrik: "Opinion",
+      judul: "Dicari: Pahlawan Tanpa Tanda Jasa, Kesejahteraan Menyusul",
+      ringkasan: "Ketika lulusan terbaik berbondong-bondong ke startup, bank, dan dunia konten, stan pendidik justru sepi. Mungkin sudah saatnya kita berhenti memuji guru sebagai pahlawan dan mulai membayar mereka selayaknya profesional.",
+      tanggal: "2026-12-27", jam: "10.00", diperbarui: "", lokasi: "Bandung",
+      gambar: "img/blog/guru-oh-guru.png", keteranganGambar: "",
+      tag: ["tanpa tanda jasa", "Pendidik", "Kesejahteraan"]
+    }
+    // Postingan baru: salin satu blok { ... } di atas, beri koma sebelumnya, ganti id dan isinya.
   ],
 
   catatanKaki: "A Space for Reflection."
@@ -76,13 +78,16 @@ const DATA = {
 <style>
 :root{color-scheme:light dark;--main:#000;--on:#fff;--acc:#007bff;--rb:#52b2ff;--bg:light-dark(#fff,#0c0c11);--ink:light-dark(#222,#f4f4fb);--soft:light-dark(#686868,#b4b4c0);--line:light-dark(#e4e3ee,#34343f);--field:light-dark(#f9f9ff,#17171f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.7 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.12;letter-spacing:-.015em;text-wrap:balance;margin:0}
 a{color:inherit;text-underline-offset:4px}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 button{font:inherit;color:inherit;cursor:pointer}img{max-width:100%}
 .w{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+/* Animasi saat berganti postingan */
+.muncul{animation:muncul .5s cubic-bezier(.2,.8,.2,1) both}.cov.muncul{animation-delay:.06s}.body.muncul{animation-delay:.12s}
+@keyframes muncul{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.muncul{animation:none}}
 html[data-tema=putih]{color-scheme:light;--main:#fff;--on:#222}
 html[data-tema=putih] .nav{box-shadow:0 1px 0 var(--line)}html[data-tema=putih] .ft{border-top:1px solid var(--line)}html[data-tema=putih] .ft li a{color:var(--acc)}html[data-tema=putih] .menu.open{box-shadow:0 10px 20px #0002}html[data-tema=putih] .rot img,html[data-tema=putih] .logo>img{border-radius:24px}
 #tema{order:3;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid color-mix(in srgb,var(--on) 30%,transparent);background:none;color:inherit;display:grid;place-items:center;padding:0}#tema:hover{background:color-mix(in srgb,var(--on) 12%,transparent)}#tema svg{width:20px;height:20px}.menu{order:2}
@@ -109,9 +114,9 @@ html[data-tema=putih] .nav{box-shadow:0 1px 0 var(--line)}html[data-tema=putih] 
 </style>
 <nav class="nav" aria-label="Menu utama"><div class="w"><b><a id="site" href="#"></a></b><span class="m" id="menu"></span></div><i id="prog"></i></nav>
 
-<header class="hd"><div class="w">
+<header class="hd"><div class="w" id="kepala">
   <a class="rb" id="rubrik" href="#"></a>
-  <h1 id="judul"></h1>
+  <h1 id="judul" tabindex="-1"></h1>
   <p class="sum" id="ringkasan"></p>
   <div class="meta">
     <div class="au"><div class="av" id="av" aria-hidden="true"></div><div><b id="pn"></b><span id="pr"></span></div></div>
@@ -120,7 +125,7 @@ html[data-tema=putih] .nav{box-shadow:0 1px 0 var(--line)}html[data-tema=putih] 
   </div>
 </div></header>
 
-<figure class="cov"><div class="pic" id="pic"></div><figcaption id="cap"></figcaption></figure>
+<figure class="cov" id="cov"><div class="pic" id="pic"></div><figcaption id="cap"></figcaption></figure>
 
 <style>
 .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,680px) minmax(0,1fr);gap:0 48px;padding-block:clamp(36px,5vw,64px)}
@@ -137,25 +142,36 @@ html[data-tema=putih] .nav{box-shadow:0 1px 0 var(--line)}html[data-tema=putih] 
 @media(max-width:560px){#isi figure.kanan,#isi figure.kiri{float:none;width:100%;margin:1.4em 0}}
 #isi .catatan{background:var(--field);border-radius:12px;padding:18px 22px;font-size:17px}
 #isi table{width:100%;border-collapse:collapse;font-size:16px}#isi th,#isi td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+#isi .kosong{background:#fff1ee;color:#7a1405;border-radius:12px;padding:18px 22px;font-size:16px}#isi .kosong::first-letter{all:unset}
 #isi>p:first-of-type::first-letter{float:left;font:700 3.4em/.85 "Familjen Grotesk",sans-serif;margin:.06em .1em 0 0;color:var(--rb)}
 .side{grid-column:3;align-self:start;position:sticky;top:84px;width:min(220px,100%)}
 .side button{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;border:1px solid var(--line);background:none;border-radius:99px;font-weight:600;font-size:15px;margin-bottom:8px}.side button:hover{border-color:var(--ink)}
 @media(max-width:1100px){.body{grid-template-columns:minmax(0,1fr);max-width:720px}.toc{display:none}.side{grid-column:1;grid-row:3;position:static;width:auto;display:flex;flex-wrap:wrap;gap:8px}.side button{width:auto;padding:0 18px;margin:0}#isi{grid-column:1}}
 </style>
-<div class="w body">
-<nav class="toc" aria-label="Daftar isi"><b>Contents</b><div id="toc"></div></nav>
+<div class="w body" id="badan">
+<nav class="toc" id="tocw" aria-label="Daftar isi"><b>Contents</b><div id="toc"></div></nav>
 
-<article id="isi">
-<!-- ===================== ISI TULISAN MULAI DI SINI =====================
-     Tulis seperti HTML biasa:
+<!-- Isi postingan yang sedang dibuka ditaruh di sini secara otomatis. Jangan menulis di dalam article ini. -->
+<article id="isi" aria-live="polite"></article>
+
+<aside class="side" aria-label="Bagikan"><button id="atas" type="button">Back to Top</button></aside>
+</div>
+
+<!-- ===================== ISI POSTINGAN MULAI DI SINI =====================
+     Satu <template data-post="ID"> untuk setiap postingan. ID harus sama dengan "id" di DATA.
+     Urutan template di sini tidak penting; urutan tampil mengikuti daftar postingan di DATA.
+     Di dalamnya tulis seperti HTML biasa:
        <p>Paragraf</p>
        <h2>Subjudul</h2>                (otomatis masuk daftar isi)
        <blockquote>Kutipan<cite>Nama</cite></blockquote>
        <figure><img src="foto.jpg" alt="..."><figcaption>Keterangan</figcaption></figure>
+       <figure class="kanan"> atau <figure class="kiri">   (gambar kecil di samping teks)
        <ul><li>Daftar</li></ul>
        <div class="catatan">Kotak catatan</div>
-     ===================================================================== -->
+     Tautan ke postingan lain di berkas ini: <a href="#inaglens">teks</a>
+     ======================================================================= -->
 
+<template data-post="inaglens">
 <p> INAGLENS (<i>Indonesia Network for Astrophysical Gravitational Lensing EducatioN and reSearch</i>) adalah jejaring pendidikan dan riset yang memperkenalkan salah satu fenomena paling memukau dalam astrofisika modern, yaitu lensa gravitasi, kepada mahasiswa dari seluruh Indonesia. Fenomena ini terjadi ketika cahaya dari galaksi atau kuasar yang sangat jauh dibelokkan oleh massa raksasa di depannya, sehingga tampak sebagai busur, citra ganda, atau cincin Einstein. Melalui pembelokan cahaya itu, para astronom dapat "menimbang" materi gelap, mengukur laju ekspansi alam semesta, hingga mengintip galaksi-galaksi paling awal. INAGLENS terbuka bagi mahasiswa dari berbagai kampus dan latar belakang keilmuan, mulai dari astronomi, fisika, matematika, informatika, sampai sains data. Tujuannya agar riset astrofisika tidak hanya menjadi milik segelintir institusi, tetapi menjadi ruang belajar bersama bagi siapa saja yang penasaran dengan cara kerja alam semesta.</p>
 
 <figure>
@@ -164,13 +180,15 @@ html[data-tema=putih] .nav{box-shadow:0 1px 0 var(--line)}html[data-tema=putih] 
 </figure>
 
 <p>Lebih dari sekadar pengenalan, INAGLENS memberi peserta pengalaman riset astrofisika secara langsung. Mahasiswa diajak mengolah data astronomi yang sesungguhnya: menelusuri citra dari survei langit berskala besar, mencari dan menandai kandidat lensa gravitasi, memodelkan distribusi massa lensa, hingga menafsirkan hasilnya secara ilmiah. Di sepanjang proses itu, peserta belajar menggunakan perangkat analisis yang dipakai para peneliti di garda depan, termasuk pemrograman dan pembelajaran mesin. Peserta juga berkesempatan berinteraksi dan berdiskusi dengan peneliti dari luar negeri yang pakar di bidang lensa gravitasi. Mereka bisa bertanya, mendapat masukan atas pekerjaan mereka, dan melihat langsung bagaimana kolaborasi riset internasional berjalan. Pengalaman ini diharapkan menumbuhkan bukan hanya keterampilan teknis, tetapi juga keberanian dan kepercayaan diri bahwa mahasiswa Indonesia mampu berkontribusi dalam riset kosmologi dan astrofisika dunia.</p>
+</template>
 
+<template data-post="pahlawan-tanpa-tanda-jasa">
+<p>Guru dan dosen adalah tiang penyangga terakhir dari bangunan yang kita sebut institusi pendidikan. Gedung boleh megah, kurikulum boleh terus berganti nama, dan akreditasi boleh berderet di dinding, tetapi tanpa mereka yang setiap hari berdiri di depan kelas, semua itu hanyalah papan nama. Ironisnya, tiang penyangga itu justru dibiarkan keropos. Pelan-pelan sekolah dan kampus bergeser menjadi penyedia layanan, sementara siswa, mahasiswa, dan orang tua diperlakukan sebagai klien yang harus selalu dipuaskan. Dalam logika semacam ini, nilai menjadi produk, ijazah menjadi barang yang sudah dibayar, dan pendidik turun derajat menjadi petugas layanan pelanggan. Pendidik dituntut ramah, cepat, dan siap dikomplain kapan saja, tetapi nyaris tanpa perlindungan ketika teguran mendidik dibalas laporan, ancaman, atau viral di media sosial. Mereka diminta mendidik dengan sepenuh hati, padahal yang dijaga lembaganya lebih sering mementingkan citra dan kepuasan klien daripada martabat orang yang mengajar. Selama pendidik hanya dipuji sebagai pahlawan tetapi diperlakukan seperti pekerja layanan yang mudah diganti, jangan heran bila semakin sedikit orang yang mau mengantre untuk menjadi pahlawan semacam itu.</p>
 
-<!-- ====================== ISI TULISAN BERAKHIR ====================== -->
-</article>
+<p>Di atas semua itu, pendidik masih harus memikul tuntutan yang terus bertambah tanpa pernah dikurangi. Guru diminta terus meningkatkan kapasitas diri lewat pelatihan, sertifikasi, dan platform yang silih berganti, sering kali dengan waktu dan biaya sendiri yang tak sedikit jumlahnya. Dosen dikejar Tri Dharma: mengajar dengan beban SKS penuh, meneliti dan menerbitkan di jurnal bereputasi, lalu masih harus mengabdi kepada masyarakat. Semua itu harus dibuktikan lewat tumpukan administrasi yang tak ada habisnya: laporan kinerja, borang akreditasi, unggahan bukti ke berbagai aplikasi, dan formulir yang sama yang diisi berulang-ulang dalam format berbeda. Waktu untuk menyiapkan kelas, membaca, dan benar-benar mendampingi peserta didik justru habis untuk membuktikan bahwa mereka sudah bekerja. Pendidik diharapkan menjadi <i>jelema nu masagi</i>, manusia paripurna yang cerdas, saleh, terampil, sabar, kreatif, melek teknologi, sekaligus teladan moral. Namun ironisnya, dukungan untuk menjadi sosok seutuh itu nyaris tidak pernah diberikan secara utuh, baik dalam bentuk kesejahteraan, waktu, maupun perlindungan. Kita menuntut manusia yang <i>masagi</i> dari sistem yang membiarkan mereka hidup serba kurang.</p>
+</template>
 
-<aside class="side" aria-label="Bagikan"><button id="atas" type="button">Back to Top</button></aside>
-</div>
+<!-- ====================== ISI POSTINGAN BERAKHIR ====================== -->
 
 <style>
 .pager{max-width:680px;margin:0 auto 36px;padding:28px max(5vw,16px) 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
@@ -196,7 +214,7 @@ html[data-tema=putih] .nav{box-shadow:0 1px 0 var(--line)}html[data-tema=putih] 
 .hero .w{position:relative}
 .hero .w::before{content:"";position:absolute;right:8%;top:6%;width:min(52vw,640px);aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 38%,transparent),transparent 65%);filter:blur(10px);animation:denyut 7s ease-in-out infinite alternate;pointer-events:none}
 @keyframes denyut{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.05)}}
-#judul{background:linear-gradient(100deg,var(--on) 35%,color-mix(in srgb,var(--acc) 70%,var(--on)) 50%,var(--on) 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kilap 9s ease-in-out infinite}
+#judul{background:linear-gradient(100deg,var(--ink) 35%,color-mix(in srgb,var(--acc) 70%,var(--ink)) 50%,var(--ink) 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kilap 9s ease-in-out infinite}
 @keyframes kilap{0%,15%{background-position:100% 0}60%,100%{background-position:0 0}}
 .btn{box-shadow:0 10px 30px -10px var(--acc);transition:transform .25s,box-shadow .25s,filter .25s}.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px var(--acc)}
 .logo{perspective:1100px}
@@ -240,9 +258,11 @@ if(typeof DATA==='undefined'){document.body.insertAdjacentHTML('afterbegin','<di
 const hex=(v,f)=>/^#[0-9a-f]{6}$/i.test(v)?v:f,lum=h=>{const [r,g,b]=[1,3,5].map(i=>{const v=parseInt(h.substr(i,2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
 const R=Array.isArray(DATA.rubrik)?DATA.rubrik:[],rc=n=>hex(R.find(r=>r.nama===n)?.warna,'#cfd2e6');
 const tgl=(d,o)=>{if(!/^\d{4}-\d\d-\d\d$/.test(d||''))return '';const t=new Date(d+'T00:00');return isNaN(t)?'':t.toLocaleDateString(DATA.bahasaTanggal||'en-GB',o)};
+const PANJANG={weekday:'long',day:'numeric',month:'long',year:'numeric'};
 const ini=n=>String(n||'').trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
+const gerak=()=>!matchMedia('(prefers-reduced-motion:reduce)').matches;
 const root=document.documentElement.style;
-root.setProperty('--acc',hex(DATA.warnaAksen,'#007bff'));root.setProperty('--rb',rc(DATA.rubrikTulisan));
+root.setProperty('--acc',hex(DATA.warnaAksen,'#007bff'));
 // Tema: "gelap" = bilah atas dan kaki halaman memakai warnaUtama; "putih" = bernuansa putih
 const IKON={putih:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',gelap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'};
 function pasangTema(t,simpan){const putih=t==='putih',m=putih?'#ffffff':hex(DATA.warnaUtama,'#000000');
@@ -255,55 +275,97 @@ if(DATA.tombolTema!==false){const b=document.createElement('button');b.type='but
  b.addEventListener('click',()=>{temaKini=temaKini==='putih'?'gelap':'putih';pasangTema(temaKini,true)})}
 pasangTema(temaKini,false);
 
-document.title=(DATA.judul||'Tulisan')+' | '+(DATA.namaSitus||'');
+// Bagian yang sama untuk semua postingan
 const site=$('#site');site.textContent=DATA.namaSitus||'';site.href=DATA.tautanHome||'#';
 $('#menu').innerHTML=(DATA.menu||[]).map(x=>`<a href="${esc(x.tautan||'#')}">${esc(x.nama)}</a>`).join('');
-txt('#rubrik',DATA.rubrikTulisan);txt('#judul',DATA.judul);txt('#ringkasan',DATA.ringkasan);
-const hari=tgl(DATA.tanggal,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-txt('#hari',hari||'Tanggal belum diisi dengan benar');txt('#jam',[DATA.lokasi, DATA.jam?''+DATA.jam+' WIB':''].filter(Boolean).join(', '));
-const up=tgl(DATA.diperbarui,{day:'numeric',month:'long',year:'numeric'});txt('#upd',up?'Updated '+up:'');
-const P=DATA.penulis||{},av=P.foto?`<img src="${esc(P.foto)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(ini(P.nama))}'))">`:esc(ini(P.nama));
-for(const [a,b,c] of [['#av','#pn','#pr'],['#av2','#pn2','#pr2']]){$(a).innerHTML=av;txt(b,P.nama);txt(c,P.peran)}
-
-// Waktu baca: sekitar 200 kata per menit
-const isi=$('#isi'),kata=(isi.innerText.match(/\S+/g)||[]).length;txt('#baca',`${Math.max(1,Math.round(kata/200))} min read`);if(!up)txt('#upd',`${kata.toLocaleString('id-ID')} words`);
-
-// Gambar utama atau sampul pola warna rubrik
-const pic=$('#pic');
-if(DATA.gambar){pic.innerHTML=`<img src="${esc(DATA.gambar)}" alt="${esc(DATA.keteranganGambar||'')}">`}
-else{let o='';const c=rc(DATA.rubrikTulisan),dk=lum(c)>.25?'#222':'#fff';for(let i=0;i<9;i++){const x=(i*137)%1000,y=(i*83)%430,r=60+(i*47)%170;o+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${dk}" opacity="${.05+(i%4)*.035}"/>`}
- pic.innerHTML=`<svg viewBox="0 0 1000 430" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><rect width="1000" height="430" fill="${c}"/>${o}<text x="48" y="382" fill="${dk}" font-family="Familjen Grotesk,sans-serif" font-weight="700" font-size="96" opacity=".9">${esc(DATA.rubrikTulisan)}</text></svg>`}
-txt('#cap',DATA.keteranganGambar);
-
-$('#tags').innerHTML=(DATA.tag||[]).map(t=>`<span>#${esc(t)}</span>`).join('');
-const L=Array.isArray(DATA.tulisanLain)?DATA.tulisanLain:[];$('#more').hidden=!L.length;
-$('#cards').innerHTML=L.map(x=>`<a class="card" style="--c:${rc(x.rubrik)}" href="${esc(x.tautan||'#')}"><span class="rb">${esc(x.rubrik)}</span><h3>${esc(x.judul)}</h3><small>${esc(tgl(x.tanggal,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</small></a>`).join('');
 txt('#ftn',`© ${new Date().getFullYear()} ${DATA.namaSitus||''}`);txt('#ftc',DATA.catatanKaki);
 
-// Daftar isi otomatis dari setiap <h2>
-const H=[...isi.querySelectorAll('h2')];H.forEach((h,i)=>{if(!h.id)h.id='bagian-'+(i+1)});
-$('#toc').innerHTML=H.map(h=>`<a href="#${h.id}">${esc(h.textContent)}</a>`).join('');if(!H.length)$('.toc').hidden=true;
-const on=()=>{let k=-1;H.forEach((h,i)=>{if(h.getBoundingClientRect().top<120)k=i});document.querySelectorAll('#toc a').forEach((a,i)=>a.classList.toggle('on',i===k));
- const r=isi.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.4-r.top)/r.height));$('#prog').style.width=p*100+'%'};
-addEventListener('scroll',on,{passive:true});on();
+// Daftar postingan dan isinya (dari <template data-post="...">)
+const P=(Array.isArray(DATA.postingan)?DATA.postingan:[]).filter(Boolean).map((p,i)=>({...p,id:String(p.id||'postingan-'+(i+1)).trim()}));
+const T={};document.querySelectorAll('template[data-post]').forEach(t=>{T[t.dataset.post.trim()]=t});
+const isi=$('#isi'),cari=h=>P.findIndex(p=>p.id===h),tautan=p=>'#'+encodeURIComponent(p.id);
+let cur=-1,H=[];
 
-// Nomor halaman postingan: setiap nomor membuka postingan lain
-{const L=(Array.isArray(DATA.daftarPostingan)?DATA.daftarPostingan:[]).filter(x=>x&&x.tautan),pg=$('#pager');
- if(DATA.nomorHalaman!==false&&L.length>1){
-  const file=decodeURIComponent(location.pathname.split('/').pop()),f=L.findIndex(x=>String(x.tautan).split(/[?#]/)[0].split('/').pop()===file);
-  const c=f>=0?f:Math.max(0,Math.min(L.length-1,(+DATA.postinganIni||1)-1)),k=L.length;
-  const show=[...new Set([0,c-1,c,c+1,k-1])].filter(i=>i>=0&&i<k).sort((a,b)=>a-b);
-  const num=i=>i===c?`<a href="${esc(L[i].tautan)}" aria-current="page" title="${esc(L[i].judul)}">${i+1}</a>`:`<a href="${esc(L[i].tautan)}" title="${esc(L[i].judul)}" aria-label="Postingan ${i+1}: ${esc(L[i].judul)}">${i+1}</a>`;
-  const nav=(i,t,l)=>i<0||i>=k?`<span class="x" aria-hidden="true">${t}</span>`:`<a href="${esc(L[i].tautan)}" aria-label="${l}: ${esc(L[i].judul)}">${t}</a>`;
-  let o=`<p>Post ${c+1} from ${k}</p>`+nav(c-1,'‹<span class="tx"> Previous</span>','Next post');
-  show.forEach((i,j)=>{if(j&&i-show[j-1]>1)o+='<i>…</i>';o+=num(i)});
-  o+=nav(c+1,'<span class="tx">Next </span>›','Next post');
-  o+=`<div class="pn2">${c>0?`<a href="${esc(L[c-1].tautan)}"><small>‹ Previous</small>${esc(L[c-1].judul)}</a>`:''}${c<k-1?`<a class="n" href="${esc(L[c+1].tautan)}"><small>Next ›</small>${esc(L[c+1].judul)}</a>`:''}</div>`;
-  pg.innerHTML=o;pg.hidden=false}}
+const sampul=c=>{let o='';const dk=lum(c)>.25?'#222':'#fff';for(let i=0;i<9;i++){const x=(i*137)%1000,y=(i*83)%430,r=60+(i*47)%170;o+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${dk}" opacity="${.05+(i%4)*.035}"/>`}return [o,dk]};
+
+function tampil(i,awal){
+  if(i<0||i>=P.length||i===cur)return;cur=i;const p=P[i],c=rc(p.rubrik);
+  root.setProperty('--rb',c);
+  document.title=(p.judul||'Tulisan')+' | '+(DATA.namaSitus||'');
+  txt('#rubrik',p.rubrik);txt('#judul',p.judul);txt('#ringkasan',p.ringkasan);
+  const hari=tgl(p.tanggal,PANJANG);txt('#hari',hari||'Tanggal belum diisi dengan benar');
+  txt('#jam',[p.lokasi,p.jam?p.jam+' WIB':''].filter(Boolean).join(', '));
+
+  // Penulis: milik postingan, atau penulisUtama
+  const A=p.penulis||DATA.penulisUtama||{},av=A.foto?`<img src="${esc(A.foto)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(ini(A.nama))}'))">`:esc(ini(A.nama));
+  for(const [a,b,d] of [['#av','#pn','#pr'],['#av2','#pn2','#pr2']]){$(a).innerHTML=av;txt(b,A.nama);txt(d,A.peran)}
+
+  // Isi: salinan dari template yang ID-nya sama
+  const t=T[p.id];
+  if(t)isi.replaceChildren(t.content.cloneNode(true));
+  else isi.innerHTML=`<p class="kosong">Isi postingan ini belum ditulis. Tambahkan <code>&lt;template data-post="${esc(p.id)}"&gt; … &lt;/template&gt;</code> di bagian ISI POSTINGAN.</p>`;
+
+  // Waktu baca: sekitar 200 kata per menit
+  const kata=t?(t.content.textContent.match(/\S+/g)||[]).length:0;txt('#baca',`${Math.max(1,Math.round(kata/200))} min read`);
+  const up=tgl(p.diperbarui,{day:'numeric',month:'long',year:'numeric'});txt('#upd',up?'Updated '+up:`${kata.toLocaleString('id-ID')} words`);
+
+  // Gambar utama atau sampul pola warna rubrik
+  const pic=$('#pic');
+  if(p.gambar)pic.innerHTML=`<img src="${esc(p.gambar)}" alt="${esc(p.keteranganGambar||'')}">`;
+  else{const [o,dk]=sampul(c);pic.innerHTML=`<svg viewBox="0 0 1000 430" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><rect width="1000" height="430" fill="${c}"/>${o}<text x="48" y="382" fill="${dk}" font-family="Familjen Grotesk,sans-serif" font-weight="700" font-size="96" opacity=".9">${esc(p.rubrik)}</text></svg>`}
+  txt('#cap',p.keteranganGambar);
+
+  $('#tags').innerHTML=(p.tag||[]).map(x=>`<span>#${esc(x)}</span>`).join('');
+
+  // Daftar isi dari setiap <h2> postingan ini
+  H=[...isi.querySelectorAll('h2')];H.forEach((h,k)=>{if(!h.id)h.id=p.id+'-'+(k+1)});
+  $('#toc').innerHTML=H.map(h=>`<a href="#${h.id}" data-ke="${h.id}">${esc(h.textContent)}</a>`).join('');$('#tocw').hidden=!H.length;
+
+  // Tulisan lain: postingan terbaru selain yang sedang dibuka
+  const n=Math.max(0,+DATA.jumlahTulisanLain||0),L=P.filter((x,k)=>k!==i).reverse().slice(0,n);
+  $('#more').hidden=!L.length;
+  $('#cards').innerHTML=L.map(x=>`<a class="card" style="--c:${rc(x.rubrik)}" href="${tautan(x)}"><span class="rb">${esc(x.rubrik)}</span><h3>${esc(x.judul)}</h3><small>${esc(tgl(x.tanggal,PANJANG))}</small></a>`).join('');
+
+  // Nomor halaman
+  const pg=$('#pager'),k=P.length;
+  if(DATA.nomorHalaman!==false&&k>1){
+    const show=[...new Set([0,i-1,i,i+1,k-1])].filter(j=>j>=0&&j<k).sort((a,b)=>a-b);
+    const num=j=>`<a href="${tautan(P[j])}"${j===i?' aria-current="page"':''} title="${esc(P[j].judul)}" aria-label="Post ${j+1}: ${esc(P[j].judul)}">${j+1}</a>`;
+    const nav=(j,tx,l)=>j<0||j>=k?`<span class="x" aria-hidden="true">${tx}</span>`:`<a href="${tautan(P[j])}" aria-label="${l}: ${esc(P[j].judul)}">${tx}</a>`;
+    let o=`<p>Post ${i+1} of ${k}</p>`+nav(i-1,'‹<span class="tx"> Previous</span>','Previous post');
+    show.forEach((j,q)=>{if(q&&j-show[q-1]>1)o+='<i>…</i>';o+=num(j)});
+    o+=nav(i+1,'<span class="tx">Next </span>›','Next post');
+    o+=`<div class="pn2">${i>0?`<a href="${tautan(P[i-1])}"><small>‹ Previous</small>${esc(P[i-1].judul)}</a>`:''}${i<k-1?`<a class="n" href="${tautan(P[i+1])}"><small>Next ›</small>${esc(P[i+1].judul)}</a>`:''}</div>`;
+    pg.innerHTML=o;pg.hidden=false}else pg.hidden=true;
+
+  // Saat berganti postingan: kembali ke atas dan animasi masuk
+  if(!awal){
+    scrollTo({top:0,behavior:'auto'});$('#judul').focus({preventScroll:true});
+    for(const e of [$('#kepala'),$('#cov'),$('#badan')]){e.classList.remove('muncul');void e.offsetWidth;e.classList.add('muncul')}
+  }
+  on();
+}
+
+// Sorotan daftar isi dan bilah kemajuan baca
+const on=()=>{let k=-1;H.forEach((h,j)=>{if(h.getBoundingClientRect().top<120)k=j});document.querySelectorAll('#toc a').forEach((a,j)=>a.classList.toggle('on',j===k));
+  const r=isi.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.4-r.top)/Math.max(1,r.height)));$('#prog').style.width=p*100+'%'};
+addEventListener('scroll',on,{passive:true});
+
+// Klik daftar isi menggulir ke subjudul tanpa mengganti tautan postingan
+$('#toc').addEventListener('click',e=>{const a=e.target.closest('a[data-ke]');if(!a)return;e.preventDefault();document.getElementById(a.dataset.ke)?.scrollIntoView({behavior:gerak()?'smooth':'auto'})});
+
+// Tautan #id-postingan (nomor halaman, kartu, tautan di isi, tombol kembali browser)
+addEventListener('hashchange',()=>{const i=cari(decodeURIComponent(location.hash.slice(1)));if(i>=0)tampil(i)});
+
+// Postingan pertama yang dibuka
+if(!P.length){isi.innerHTML='<p class="kosong">Belum ada postingan. Isi daftar "postingan" di blok DATA.</p>';$('#tocw').hidden=$('#more').hidden=true}
+else{let i=cari(decodeURIComponent(location.hash.slice(1)));
+  if(i<0){i=DATA.bukaPertama==='pertama'?0:P.length-1;try{history.replaceState(null,'',tautan(P[i]))}catch(e){}}
+  tampil(i,true)}
 
 const msg=t=>{const e=$('#msg');e.textContent=t;e.hidden=false;clearTimeout(msg.t);msg.t=setTimeout(()=>e.hidden=true,2400)};
-$('#salin').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);msg('Tautan disalin.')}catch(e){msg('Browser menolak penyalinan. Salin dari bilah alamat.')}};
-$('#atas').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const sb=$('#salin');if(sb)sb.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);msg('Link copied.')}catch(e){msg('Copy blocked by the browser. Copy it from the address bar.')}};
+const ab=$('#atas');if(ab)ab.onclick=()=>scrollTo({top:0,behavior:gerak()?'smooth':'auto'});
 }
 }
 </script>
