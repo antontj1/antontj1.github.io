@@ -27,7 +27,7 @@ const DATA = {
     { nama: "Home", tautan: "index.html" },
     { nama: "Dashboard", tautan: "dashboard2.html" },
     { nama: "Research", sub: [ { nama: "Publications", tautan: "results.html" }, { nama: "Member", tautan: "member.html" } ] },
-    { nama: "Teaching", sub: [ { nama: "Courses", tautan: "lectures.html" }, { nama: "Students", tautan: "students.html" } ] },
+    { nama: "Teaching", sub: [ { nama: "Courses", tautan: "lectures.html" }, { nama: "Students", tautan: "students.html" }, , { nama: "Theses", tautan: "student-theses.html" } ] },
     { nama: "Outreach", sub: [ { nama: "Media", tautan: "videos.html" } ] },
     { nama: "About", sub: [ { nama: "About me", tautan: "about.html" }, { nama: "My Blog", tautan: "blog.html" },{ nama: "Galleries", tautan: "gallery.html" } ] },
     { nama: "Contact", tautan: "contact.html" }
@@ -176,10 +176,41 @@ html[data-tema=putih] .nav{box-shadow:0 1px 0 var(--line)}html[data-tema=putih] 
 .wc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}.wc article{background:var(--bg);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px}
 .wc .ic{width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--acc) 16%,var(--bg));color:var(--acc);display:grid;place-items:center}.wc svg{width:26px;height:26px}.wc h3{font-size:22px}.wc p{margin:0;color:var(--soft);font-size:16px}
 .ft{background:var(--main);color:var(--on);padding-block:56px 32px;font-size:15px}.ft .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px}.ft h3{font-size:20px;margin-bottom:14px}.ft p{margin:0;opacity:.8;line-height:1.7}.ft ul{list-style:none;margin:0;padding:0}.ft li a{display:inline-block;padding:4px 0;color:color-mix(in srgb,var(--acc) 65%,#fff)}.ft .cp{grid-column:1/-1;border-top:1px solid color-mix(in srgb,var(--on) 18%,transparent);padding-top:20px;opacity:.7}
-.err{background:#fff1ee;color:#7a1405;padding:16px max(5vw,16px)}[hidden]{display:none!important}
+/* ---------- Efek 3D: foto profil, kartu "What I am doing", dan garis waktu ---------- */
+.t3{perspective:1000px}
+.t3 .c3{position:relative;transform-style:preserve-3d;transform:rotateX(calc(var(--ty,0)*-10deg)) rotateY(calc(var(--tx,0)*12deg));transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
+.t3.akt .c3{transition:transform .1s linear,box-shadow .2s}
+.t3 .c3::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a,0deg),transparent 0 55%,var(--acc),#53c7ff,transparent 85%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none;z-index:3}
+.t3.akt .c3::before{opacity:1;animation:putar 3s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes putar{to{--a:360deg}}
+.t3 .gl{position:absolute;inset:0;border-radius:inherit;pointer-events:none;transform:translateZ(60px);opacity:0;transition:opacity .3s;mix-blend-mode:soft-light;z-index:2;
+ background:radial-gradient(circle at calc(var(--gx,50)*1%) calc(var(--gy,50)*1%),rgb(255 255 255/.9),rgb(255 255 255/0) 55%)}
+.t3.akt .gl{opacity:1}
+/* foto profil: melayang, dengan pelat cahaya di belakang dan dua titik orbit */
+.ph{overflow:visible;background:none;display:block;animation:apung 7s ease-in-out infinite alternate}
+.ph .c3{height:100%;border-radius:20px;background:color-mix(in srgb,var(--acc) 40%,var(--main));display:grid;place-items:center;box-shadow:0 34px 60px -30px rgb(0 0 0/.8)}
+.ph .c3 img{border-radius:20px;transform:translateZ(1px)}
+.ph .c3::after{content:"";position:absolute;inset:7% -7% -7% 7%;border-radius:22px;background:linear-gradient(135deg,var(--acc),#53c7ff);opacity:.55;filter:blur(2px);transform:translateZ(-60px);z-index:-1}
+.ph .orb{position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 50%,transparent),0 0 24px 6px var(--acc);transform:translateZ(70px);z-index:4;animation:kedip 2.8s ease-in-out infinite alternate}
+.ph .o1{top:-7px;right:14%}.ph .o2{bottom:12%;left:-7px;width:10px;height:10px;animation-delay:-1.4s}
+@keyframes kedip{to{opacity:.45;transform:translateZ(70px) scale(.7)}}
+@keyframes apung{to{transform:translateY(-8px)}}
+/* kartu kegiatan */
+.wc .t3{display:flex;background:none;padding:0;border-radius:0}.wc .c3{flex:1;background:var(--bg);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px;box-shadow:0 22px 44px -28px rgb(0 0 0/.45)}
+.wc .t3.akt .c3{box-shadow:calc(var(--tx)*-14px) calc(26px + var(--ty)*-10px) 50px -22px rgb(0 0 0/.55)}
+.wc .ic{transform:translateZ(46px);box-shadow:0 12px 22px -12px color-mix(in srgb,var(--acc) 70%,transparent)}.wc .c3 h3{transform:translateZ(32px)}.wc .c3 p{transform:translateZ(18px)}
+/* muncul saat digulir */
+.rv{opacity:0}.rv.in{animation:masuk .8s cubic-bezier(.2,.8,.2,1) calc(var(--d,0)*90ms) both}
+@keyframes masuk{from{opacity:0;transform:translateY(42px) rotateX(-34deg) scale(.94)}to{opacity:1;transform:none}}
+.line{perspective:900px}.line li.rv.in{animation-name:geser}
+@keyframes geser{from{opacity:0;transform:translateX(-36px) rotateY(28deg)}to{opacity:1;transform:none}}
+.line li.in::after{animation:denyut 2.4s ease-out calc(var(--d,0)*90ms + .4s) 2}
+@keyframes denyut{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 70%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1}.rv.in,.ph,.ph .orb,.line li.in::after{animation:none}.t3 .c3{transform:none!important}.t3.akt .c3::before{animation:none}}
 </style>
 <header class="nav"><div class="w"><a class="brand" id="brand" href="#"></a><button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button><ul class="menu" id="menu"></ul></div></header>
-<section class="pf"><div class="w"><div class="ph" id="foto"></div><div>
+<section class="pf"><div class="w"><div class="ph t3" id="foto"></div><div>
   <p class="hi" id="sapaan"></p><h1 id="nama"></h1><p class="role" id="peran"></p>
   <ul class="pos" id="posisi"></ul><ul class="kt" id="kontak"></ul>
   <p class="lab">Profiles</p><div class="pl" id="profil"></div>
@@ -225,7 +256,7 @@ $('#burger').onclick=()=>{const o=$('#menu').classList.toggle('open');$('#burger
 document.title=(DATA.nama||'About')+' | '+(DATA.namaSitus||'');
 const T=(s,v)=>{const e=$(s);if(e)e.textContent=v??''};
 const ini=String(DATA.nama||'').split(/\s+/).filter(w=>/^[A-Z]/.test(w)).map(w=>w[0]).slice(0,2).join('');
-$('#foto').innerHTML=DATA.foto?`<img src="${esc(DATA.foto)}" alt="${esc(DATA.nama)}" onerror="this.replaceWith(document.createTextNode('${esc(ini)}'))">`:esc(ini);
+$('#foto').innerHTML=`<div class="c3">${DATA.foto?`<img src="${esc(DATA.foto)}" alt="${esc(DATA.nama)}" onerror="this.replaceWith(document.createTextNode('${esc(ini)}'))">`:esc(ini)}<span class="gl" aria-hidden="true"></span><span class="orb o1" aria-hidden="true"></span><span class="orb o2" aria-hidden="true"></span></div>`;
 T('#sapaan',DATA.sapaan);T('#nama',DATA.nama);T('#peran',DATA.peran);
 $('#posisi').innerHTML=arr(DATA.posisi).map(p=>`<li>${esc(p.awal)} ${p.url?`<a href="${esc(url(p.url))}" rel="noopener">${esc(p.teks)}</a>`:esc(p.teks)}${esc(p.akhir)}</li>`).join('');
 const IK={telepon:'<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',email:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',alamat:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
@@ -241,14 +272,23 @@ if(DATA.cv?.url){T('#cvt',DATA.cv.teks||'Curriculum Vitae');$('#cvl').href=url(D
 
 // Pengalaman dan pendidikan dalam tab
 T('#tab-p',DATA.judulPengalaman);T('#tab-e',DATA.judulPendidikan);
-$('#pan-p').innerHTML=arr(DATA.pengalaman).map(x=>`<li><time>${esc(x.waktu)}</time><div><h3>${esc(x.tempat)}</h3><p>${esc(x.jabatan)}<br>${esc(x.unit)}</p></div></li>`).join('');
-$('#pan-e').innerHTML=arr(DATA.pendidikan).map(x=>`<li><time>${esc(x.waktu)}</time><div><h3>${esc(x.jenjang)}</h3><p>${esc(x.program)}<br>${esc(x.tempat)}</p></div></li>`).join('');
+$('#pan-p').innerHTML=arr(DATA.pengalaman).map((x,i)=>`<li class="rv" style="--d:${i%10}"><time>${esc(x.waktu)}</time><div><h3>${esc(x.tempat)}</h3><p>${esc(x.jabatan)}<br>${esc(x.unit)}</p></div></li>`).join('');
+$('#pan-e').innerHTML=arr(DATA.pendidikan).map((x,i)=>`<li class="rv" style="--d:${i%10}"><time>${esc(x.waktu)}</time><div><h3>${esc(x.jenjang)}</h3><p>${esc(x.program)}<br>${esc(x.tempat)}</p></div></li>`).join('');
 const TB=[$('#tab-p'),$('#tab-e')],pilih=t=>TB.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#'+b.getAttribute('aria-controls')).hidden=!on});
 TB.forEach((b,i)=>{b.onclick=()=>pilih(b);b.onkeydown=e=>{if(/^Arrow(Left|Right)$/.test(e.key)){const n=TB[1-i];pilih(n);n.focus()}}});
 
 // Yang saya kerjakan
 T('#jk2',DATA.judulKegiatan);T('#pk2',DATA.pengantarKegiatan);
-$('#kegiatan').innerHTML=arr(DATA.kegiatan).map(k=>`<article><span class="ic">${svg(k.ikon)}</span><h3>${esc(k.judul)}</h3><p>${esc(k.isi)}</p></article>`).join('');
+$('#kegiatan').innerHTML=arr(DATA.kegiatan).map((k,i)=>`<article class="t3 rv" style="--d:${i}"><div class="c3"><span class="ic">${svg(k.ikon)}</span><h3>${esc(k.judul)}</h3><p>${esc(k.isi)}</p><span class="gl" aria-hidden="true"></span></div></article>`).join('');
+// Efek 3D: muncul saat digulir, dan miring mengikuti kursor
+{const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+ document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let raf=0;
+  const lepas=x=>{x.classList.remove('akt');x.style.removeProperty('--tx');x.style.removeProperty('--ty')};
+  document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.t3');document.querySelectorAll('.t3.akt').forEach(x=>{if(x!==c)lepas(x)});if(!c)return;
+   cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.classList.add('akt');c.style.setProperty('--tx',(x*2-1).toFixed(3));c.style.setProperty('--ty',(y*2-1).toFixed(3));c.style.setProperty('--gx',(x*100).toFixed(1));c.style.setProperty('--gy',(y*100).toFixed(1))})});
+  document.addEventListener('pointerleave',()=>document.querySelectorAll('.t3.akt').forEach(lepas))}}
 
 // Kaki halaman
 $('#ja').textContent=DATA.judulAlamat||'';$('#alamat').innerHTML=(DATA.alamat||[]).map(esc).join('<br>');

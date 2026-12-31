@@ -181,7 +181,44 @@ html[data-tema=putih] .nav{box-shadow:0 1px 0 var(--line)}html[data-tema=putih] 
 .card{display:flex;flex-direction:column;gap:12px;background:var(--bg);border-radius:16px;padding:24px;text-decoration:none;border-top:6px solid var(--c)}.card:hover h3{text-decoration:underline}.card h3{font-size:21px;line-height:1.25;flex:1}.card small{color:var(--soft);font-size:15px}.card .rb{background:var(--c);align-self:flex-start;font-size:14px;padding:2px 12px}
 .ft{background:var(--main);color:var(--on);padding-block:28px;font-size:15px}.ft .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 #msg{position:fixed;z-index:9;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 20px;border-radius:20px}
-.err{background:#fff1ee;color:#7a1405;padding:16px max(5vw,16px)}[hidden]{display:none!important}
+/* ---------- Tampilan fancy: langit berbintang di pembuka, kartu kabar 3D, gambar "pop out" saat diklik ---------- */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before,.hero::after{content:"";position:absolute;inset:-50%;z-index:-1;pointer-events:none;
+ background-image:radial-gradient(1.4px 1.4px at 20px 30px,color-mix(in srgb,var(--on) 80%,transparent) 50%,transparent 52%),radial-gradient(1px 1px at 90px 120px,color-mix(in srgb,var(--on) 60%,transparent) 50%,transparent 52%),radial-gradient(1.6px 1.6px at 160px 60px,color-mix(in srgb,var(--on) 70%,transparent) 50%,transparent 52%),radial-gradient(1px 1px at 230px 180px,color-mix(in srgb,var(--on) 55%,transparent) 50%,transparent 52%);
+ background-size:260px 220px;animation:langit 140s linear infinite;opacity:.55}
+.hero::after{background-size:410px 360px;animation-duration:220s;animation-direction:reverse;opacity:.35}
+@keyframes langit{to{transform:translate(260px,220px)}}
+.hero .w{position:relative}
+.hero .w::before{content:"";position:absolute;right:8%;top:6%;width:min(52vw,640px);aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 38%,transparent),transparent 65%);filter:blur(10px);animation:denyut 7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes denyut{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.05)}}
+#judul{background:linear-gradient(100deg,var(--on) 35%,color-mix(in srgb,var(--acc) 70%,var(--on)) 50%,var(--on) 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kilap 9s ease-in-out infinite}
+@keyframes kilap{0%,15%{background-position:100% 0}60%,100%{background-position:0 0}}
+.btn{box-shadow:0 10px 30px -10px var(--acc);transition:transform .25s,box-shadow .25s,filter .25s}.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px var(--acc)}
+.logo{perspective:1100px}
+.rot{cursor:zoom-in;transform-style:preserve-3d;transform:rotateX(calc(var(--ty,0)*-8deg)) rotateY(calc(var(--tx,0)*10deg));transition:transform .6s cubic-bezier(.2,.8,.2,1);animation:apung 7s ease-in-out infinite alternate}
+.logo.akt .rot{transition:transform .1s linear}
+@keyframes apung{to{translate:0 -8px}}
+.rot .zm,.card .zm{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:#fff;color:#222;display:grid;place-items:center;font-size:19px;box-shadow:0 8px 20px #0005;opacity:0;transform:scale(.7);transition:.3s;pointer-events:none;z-index:2}
+.rot:hover .zm,.rot:focus-visible .zm,.card .pic:hover .zm,.card .pic:focus-visible .zm{opacity:1;transform:none}
+/* kartu kabar */
+.card{position:relative;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;box-shadow:0 1px 0 var(--line)}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgb(0 0 0/.55),0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent)}
+.card .pic{position:relative;display:block;width:100%;border:0;padding:0;overflow:hidden;cursor:zoom-in;background:var(--line)}
+.card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card .pic:hover img{transform:scale(1.07)}
+.card .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgb(0 0 0/.35));opacity:0;transition:opacity .35s}.card .pic:hover::after{opacity:1}
+.card.rv{opacity:0}.card.rv.in{animation:masuk .8s cubic-bezier(.2,.8,.2,1) calc(var(--d,0)*70ms) both}
+@keyframes masuk{from{opacity:0;transform:perspective(1000px) translateY(40px) rotateX(-22deg)}to{opacity:1;transform:none}}
+/* jendela gambar */
+#pop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:clamp(12px,3vw,40px)}
+#pop .bg{position:absolute;inset:0;background:rgb(4 4 12/.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#pop figure{position:relative;margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:min(96vw,1100px)}
+#pop img{display:block;max-width:100%;max-height:78vh;border-radius:18px;box-shadow:0 30px 80px -20px #000;background:#000;transform-origin:0 0}
+#pop figcaption{color:#fff;text-align:center;max-width:70ch;font-size:16px;line-height:1.5}#pop figcaption b{display:block;font:700 20px/1.25 "Familjen Grotesk",sans-serif;margin-bottom:4px}#pop figcaption small{display:block;opacity:.7;margin-top:4px}
+#pop .x{position:absolute;top:16px;right:16px;z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#222;font-size:26px;line-height:1}
+#pop .nv{position:absolute;top:50%;z-index:2;width:50px;height:50px;margin-top:-25px;border-radius:50%;border:0;background:#fff2;color:#fff;font-size:30px;backdrop-filter:blur(4px)}#pop .nv:hover{background:#fff4}#pop .pv{left:16px}#pop .nx{right:16px}#pop .ct{position:absolute;top:24px;left:24px;z-index:2;color:#fff;opacity:.7;font-size:14px;font-variant-numeric:tabular-nums}
+@media(max-width:640px){#pop .nv{top:auto;bottom:16px;margin:0}}
+@media(prefers-reduced-motion:reduce){.hero::before,.hero::after,.hero .w::before,#judul,.rot,.card.rv.in{animation:none}.card.rv{opacity:1}.rot{transform:none!important}}
 </style>
 <nav class="pager" id="pager" aria-label="Post page" hidden></nav>
 <div class="tags" id="tags" aria-label="Tag"></div>

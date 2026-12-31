@@ -27,7 +27,7 @@ const DATA = {
     { nama: "Home", tautan: "index.html" },
     { nama: "Dashboard", tautan: "dashboard2.html" },
     { nama: "Research", sub: [ { nama: "Publications", tautan: "results.html" }, { nama: "Member", tautan: "member.html" } ] },
-    { nama: "Teaching", sub: [ { nama: "Courses", tautan: "lectures.html" }, { nama: "Students", tautan: "students.html" } ] },
+    { nama: "Teaching", sub: [ { nama: "Courses", tautan: "lectures.html" }, { nama: "Students", tautan: "students.html" }, , { nama: "Theses", tautan: "student-theses.html" } ] },
     { nama: "Outreach", sub: [ { nama: "Media", tautan: "videos.html" } ] },
     { nama: "About", sub: [ { nama: "About me", tautan: "about.html" }, { nama: "My Blog", tautan: "blog.html" },{ nama: "Galleries", tautan: "gallery.html" } ] },
     { nama: "Contact", tautan: "contact.html" }
@@ -114,15 +114,73 @@ html[data-tema=putih] .nav{box-shadow:0 1px 0 var(--line)}html[data-tema=putih] 
 .mm{background:var(--field);padding-block:clamp(36px,5vw,64px) clamp(48px,7vw,88px)}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}.tabs button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:99px;background:var(--bg);font-weight:600;font-size:15px}.tabs button span{opacity:.6;margin-left:6px;font-weight:500}.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tabs [aria-pressed=true] span{opacity:.8}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:20px}
-.mc{background:var(--bg);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.mc button{display:block;width:100%;padding:0;border:0;background:color-mix(in srgb,var(--acc) 22%,var(--bg));aspect-ratio:1;cursor:zoom-in;position:relative}
-.mc img{position:relative;width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.mc button:hover img{transform:scale(1.04)}
-.mc .ini{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(40px,5vw,60px) "Familjen Grotesk",sans-serif;color:var(--acc)}
-.mc .tx{padding:16px 18px 20px;display:flex;flex-direction:column;gap:4px}.mc h3{font-size:19px;line-height:1.25}.mc p{margin:0;color:var(--soft);font-size:15px;line-height:1.4}
+/* Kartu profil 3D: miring mengikuti kursor, foto dan teks berlapis kedalaman, kilau cahaya */
+.grid{gap:26px}
+.mc{perspective:900px;opacity:0}
+.mc.in{animation:masuk .8s cubic-bezier(.2,.8,.2,1) calc(var(--d)*70ms) both,apung 6s ease-in-out calc(var(--d)*70ms + .8s + var(--d)*-.9s) infinite alternate}
+@keyframes masuk{from{opacity:0;transform:translateY(46px) rotateX(-38deg) scale(.92)}to{opacity:1;transform:none}}
+@keyframes apung{from{opacity:1;transform:none}to{opacity:1;transform:translateY(-6px)}}
+.c3{position:relative;height:100%;display:flex;flex-direction:column;background:var(--bg);border-radius:24px;padding:12px 12px 2px;transform-style:preserve-3d;
+ transform:rotateX(calc(var(--ty,0)*-11deg)) rotateY(calc(var(--tx,0)*13deg));transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s;
+ box-shadow:0 1px 0 var(--line),0 22px 44px -26px rgb(0 0 0/.5)}
+.mc.akt .c3{transition:transform .1s linear,box-shadow .2s;box-shadow:calc(var(--tx)*-14px) calc(26px + var(--ty)*-10px) 50px -22px rgb(0 0 0/.6),0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent)}
+.c3::before{content:"";position:absolute;inset:-1px;border-radius:25px;padding:1.5px;background:conic-gradient(from var(--a,0deg),transparent 0 55%,var(--acc),#53c7ff,transparent 85%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none}
+.mc.akt .c3::before{opacity:1;animation:putar 3s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes putar{to{--a:360deg}}
+.mc button{display:block;width:100%;padding:0;border:0;border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,color-mix(in srgb,var(--acc) 40%,var(--bg)),color-mix(in srgb,var(--acc) 12%,var(--bg)));aspect-ratio:1;cursor:zoom-in;position:relative;
+ transform:translateZ(38px);box-shadow:0 16px 30px -16px rgb(0 0 0/.55);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.mc.akt button{transform:translateZ(52px)}
+.mc img{position:relative;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform:scale(1.08) translate(calc(var(--tx,0)*-3%),calc(var(--ty,0)*-3%))}
+.mc .gl{position:absolute;inset:0;border-radius:24px;pointer-events:none;transform:translateZ(70px);opacity:0;transition:opacity .3s;mix-blend-mode:soft-light;
+ background:radial-gradient(circle at calc(var(--gx,50)*1%) calc(var(--gy,50)*1%),rgb(255 255 255/.9),rgb(255 255 255/0) 55%)}
+.mc.akt .gl{opacity:1}
+.mc .ini{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(44px,5.5vw,68px) "Familjen Grotesk",sans-serif;color:var(--acc);text-shadow:0 6px 18px color-mix(in srgb,var(--acc) 45%,transparent)}
+.mc .tx{padding:16px 8px 18px;display:flex;flex-direction:column;gap:4px;transform:translateZ(24px)}
+@media(prefers-reduced-motion:reduce){.mc{opacity:1}.mc.in{animation:none}.c3{transform:none!important}.mc.akt .c3::before{animation:none}.mc button,.mc.akt button{transform:none}.mc img{transform:none}}
+.mc h3{font-size:19px;line-height:1.25}.mc p{margin:0;color:var(--soft);font-size:15px;line-height:1.4}
 .mc .g{align-self:flex-start;margin-top:8px;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;background:color-mix(in srgb,var(--acc) 16%,var(--bg));color:var(--acc)}
 .empty{color:var(--soft)}
 .ft{background:var(--main);color:var(--on);padding-block:56px 32px;font-size:15px}.ft .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px}.ft h3{font-size:20px;margin-bottom:14px}.ft p{margin:0;opacity:.8;line-height:1.7}.ft ul{list-style:none;margin:0;padding:0}.ft li a{display:inline-block;padding:4px 0;color:color-mix(in srgb,var(--acc) 65%,#fff)}.ft .cp{grid-column:1/-1;border-top:1px solid color-mix(in srgb,var(--on) 18%,transparent);padding-top:20px;opacity:.7}
 .err{background:#fff1ee;color:#7a1405;padding:16px max(5vw,16px)}[hidden]{display:none!important}
+/* ---------- Tampilan fancy: langit berbintang di pembuka, kartu kabar 3D, gambar "pop out" saat diklik ---------- */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before,.hero::after{content:"";position:absolute;inset:-50%;z-index:-1;pointer-events:none;
+ background-image:radial-gradient(1.4px 1.4px at 20px 30px,color-mix(in srgb,var(--on) 80%,transparent) 50%,transparent 52%),radial-gradient(1px 1px at 90px 120px,color-mix(in srgb,var(--on) 60%,transparent) 50%,transparent 52%),radial-gradient(1.6px 1.6px at 160px 60px,color-mix(in srgb,var(--on) 70%,transparent) 50%,transparent 52%),radial-gradient(1px 1px at 230px 180px,color-mix(in srgb,var(--on) 55%,transparent) 50%,transparent 52%);
+ background-size:260px 220px;animation:langit 140s linear infinite;opacity:.55}
+.hero::after{background-size:410px 360px;animation-duration:220s;animation-direction:reverse;opacity:.35}
+@keyframes langit{to{transform:translate(260px,220px)}}
+.hero .w{position:relative}
+.hero .w::before{content:"";position:absolute;right:8%;top:6%;width:min(52vw,640px);aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 38%,transparent),transparent 65%);filter:blur(10px);animation:denyut 7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes denyut{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.05)}}
+#judul{background:linear-gradient(100deg,var(--on) 35%,color-mix(in srgb,var(--acc) 70%,var(--on)) 50%,var(--on) 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kilap 9s ease-in-out infinite}
+@keyframes kilap{0%,15%{background-position:100% 0}60%,100%{background-position:0 0}}
+.btn{box-shadow:0 10px 30px -10px var(--acc);transition:transform .25s,box-shadow .25s,filter .25s}.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px var(--acc)}
+.logo{perspective:1100px}
+.rot{cursor:zoom-in;transform-style:preserve-3d;transform:rotateX(calc(var(--ty,0)*-8deg)) rotateY(calc(var(--tx,0)*10deg));transition:transform .6s cubic-bezier(.2,.8,.2,1);animation:apung 7s ease-in-out infinite alternate}
+.logo.akt .rot{transition:transform .1s linear}
+@keyframes apung{to{translate:0 -8px}}
+.rot .zm,.card .zm{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:#fff;color:#222;display:grid;place-items:center;font-size:19px;box-shadow:0 8px 20px #0005;opacity:0;transform:scale(.7);transition:.3s;pointer-events:none;z-index:2}
+.rot:hover .zm,.rot:focus-visible .zm,.card .pic:hover .zm,.card .pic:focus-visible .zm{opacity:1;transform:none}
+/* kartu kabar */
+.card{position:relative;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;box-shadow:0 1px 0 var(--line)}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgb(0 0 0/.55),0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent)}
+.card .pic{position:relative;display:block;width:100%;border:0;padding:0;overflow:hidden;cursor:zoom-in;background:var(--line)}
+.card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card .pic:hover img{transform:scale(1.07)}
+.card .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgb(0 0 0/.35));opacity:0;transition:opacity .35s}.card .pic:hover::after{opacity:1}
+.card.rv{opacity:0}.card.rv.in{animation:masuk .8s cubic-bezier(.2,.8,.2,1) calc(var(--d,0)*70ms) both}
+@keyframes masuk{from{opacity:0;transform:perspective(1000px) translateY(40px) rotateX(-22deg)}to{opacity:1;transform:none}}
+/* jendela gambar */
+#pop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:clamp(12px,3vw,40px)}
+#pop .bg{position:absolute;inset:0;background:rgb(4 4 12/.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#pop figure{position:relative;margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:min(96vw,1100px)}
+#pop img{display:block;max-width:100%;max-height:78vh;border-radius:18px;box-shadow:0 30px 80px -20px #000;background:#000;transform-origin:0 0}
+#pop figcaption{color:#fff;text-align:center;max-width:70ch;font-size:16px;line-height:1.5}#pop figcaption b{display:block;font:700 20px/1.25 "Familjen Grotesk",sans-serif;margin-bottom:4px}#pop figcaption small{display:block;opacity:.7;margin-top:4px}
+#pop .x{position:absolute;top:16px;right:16px;z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#222;font-size:26px;line-height:1}
+#pop .nv{position:absolute;top:50%;z-index:2;width:50px;height:50px;margin-top:-25px;border-radius:50%;border:0;background:#fff2;color:#fff;font-size:30px;backdrop-filter:blur(4px)}#pop .nv:hover{background:#fff4}#pop .pv{left:16px}#pop .nx{right:16px}#pop .ct{position:absolute;top:24px;left:24px;z-index:2;color:#fff;opacity:.7;font-size:14px;font-variant-numeric:tabular-nums}
+@media(max-width:640px){#pop .nv{top:auto;bottom:16px;margin:0}}
+@media(prefers-reduced-motion:reduce){.hero::before,.hero::after,.hero .w::before,#judul,.rot,.card.rv.in{animation:none}.card.rv{opacity:1}.rot{transform:none!important}}
 #lb{position:fixed;inset:0;z-index:30;background:#000d;display:grid;place-items:center;padding:24px}#lb figure{margin:0;max-width:min(92vw,640px);text-align:center;color:#fff}#lb img{max-width:100%;max-height:78vh;border-radius:16px;display:block;margin:auto}#lb figcaption{margin-top:12px;font-size:17px}#lb figcaption small{display:block;opacity:.75;font-size:15px}
 #lb .x{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#222;font-size:26px;line-height:1}
 #lb .nv{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:#fff3;color:#fff;font-size:28px}#lb .nv:hover{background:#fff5}#lb .pv{left:16px}#lb .nx{right:16px}
@@ -174,7 +232,15 @@ $('#stat').innerHTML=`<div><b>${M.length}</b><span>Members</span></div>`+G.map(g
 $('#tabs').innerHTML=`<button type="button" data-g="" aria-pressed="true">All<span>${M.length}</span></button>`+G.map(g=>`<button type="button" data-g="${esc(g.id)}" aria-pressed="false">${esc(g.nama)}<span>${M.filter(m=>m.grup===g.id).length}</span></button>`).join('');
 let grp='',L=[];
 function tampil(){L=M.filter(m=>!grp||m.grup===grp);
- $('#grid').innerHTML=L.map((m,i)=>`<article class="mc"><button type="button" data-i="${i}" aria-label="View photo of ${esc(m.nama)}"><span class="ini" aria-hidden="true">${esc(ini(m.nama))}</span>${m.foto?`<img src="${esc(m.foto)}" alt="" loading="lazy" onerror="this.remove()">`:''}</button><div class="tx"><h3>${esc(m.nama)}</h3><p>${esc(m.institusi)}</p>${!grp&&gn(m.grup)?`<span class="g">${esc(gn(m.grup))}</span>`:''}</div></article>`).join('')||'<p class="empty">No members yet.</p>'}
+ $('#grid').innerHTML=L.map((m,i)=>`<article class="mc" style="--d:${i%12}"><div class="c3"><button type="button" data-i="${i}" aria-label="View photo of ${esc(m.nama)}"><span class="ini" aria-hidden="true">${esc(ini(m.nama))}</span>${m.foto?`<img src="${esc(m.foto)}" alt="" loading="lazy" onerror="this.remove()">`:''}</button><div class="tx"><h3>${esc(m.nama)}</h3><p>${esc(m.institusi)}</p>${!grp&&gn(m.grup)?`<span class="g">${esc(gn(m.grup))}</span>`:''}</div><span class="gl" aria-hidden="true"></span></div></article>`).join('')||'<p class="empty">No members yet.</p>';muncul('#grid')}
+// Efek 3D: kartu muncul saat digulir, miring mengikuti kursor
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+function muncul(g){document.querySelectorAll(g+' .mc').forEach(c=>io?io.observe(c):c.classList.add('in'))}
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let raf=0;
+ document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.mc');document.querySelectorAll('.mc.akt').forEach(x=>{if(x!==c){x.classList.remove('akt');['--tx','--ty'].forEach(v=>x.style.removeProperty(v))}});if(!c)return;
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   c.classList.add('akt');c.style.setProperty('--tx',(x*2-1).toFixed(3));c.style.setProperty('--ty',(y*2-1).toFixed(3));c.style.setProperty('--gx',(x*100).toFixed(1));c.style.setProperty('--gy',(y*100).toFixed(1))})});
+ document.addEventListener('pointerleave',()=>document.querySelectorAll('.mc.akt').forEach(x=>{x.classList.remove('akt');x.style.removeProperty('--tx');x.style.removeProperty('--ty')}))}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;grp=b.dataset.g;$('#tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));tampil()});
 let li=0,back=null;const lb=$('#lb');
 function buka(i){li=(i+L.length)%L.length;const m=L[li];const im=$('#lbi');im.hidden=!m.foto;if(m.foto){im.src=m.foto;im.alt=m.nama}$('#lbc').innerHTML=`${esc(m.nama)}<small>${esc(m.institusi)}${gn(m.grup)?' · '+esc(gn(m.grup)):''}</small>`;lb.hidden=false;lb.querySelector('.x').focus()}

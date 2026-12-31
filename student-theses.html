@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Student Theses</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+try{const t=localStorage.getItem('cosmolens-tema');if(t)document.documentElement.dataset.tema=t}catch(e){}
+</script>
+
+<script>
+
+const DATA = {
+
+  // ---------- TAMPILAN ----------
+  warnaUtama: "#000000",            // bilah atas dan kaki halaman
+  warnaAksen: "#766dff",            // tombol, tautan, dan tahun aktif
+  temaAwal: "gelap",                // "gelap" (bilah hitam) atau "putih" (bernuansa putih)
+  tombolTema: true,                 // tombol ganti tema di bilah atas; false = sembunyikan
+
+  // ---------- BILAH ATAS ----------
+  namaSitus: "CosmoLens",
+  logo: "",                          // alamat gambar logo, misalnya "img/logo.png". Kosong = teks namaSitus
+  tautanHome: "index.html",
+  // Menu dengan "sub" tampil sebagai menu tarik-turun.
+  menu: [
+    { nama: "Home", tautan: "index.html" },
+    { nama: "Dashboard", tautan: "dashboard2.html" },
+    { nama: "Research", sub: [ { nama: "Publications", tautan: "results.html" }, { nama: "Member", tautan: "member.html" } ] },
+    { nama: "Teaching", sub: [ { nama: "Courses", tautan: "lectures.html" }, { nama: "Students", tautan: "students.html" }, , { nama: "Theses", tautan: "student-theses.html" } ] },
+    { nama: "Outreach", sub: [ { nama: "Media", tautan: "videos.html" } ] },
+    { nama: "About", sub: [ { nama: "About me", tautan: "about.html" }, { nama: "My Blog", tautan: "blog.html" },{ nama: "Galleries", tautan: "gallery.html" } ] },
+    { nama: "Contact", tautan: "contact.html" }
+  ],
+
+  // ---------- JUDUL HALAMAN ----------
+  judul: "Student Theses",
+  jejak: [ { teks: "Teaching" }, { teks: "Student theses" } ],
+  pengantar: "Summaries of the bachelor's and master's theses I have supervised. Sort, filter, or open a card to read the full summary.",
+
+  // ---------- JENJANG ----------
+  jenjang: [
+    { id: "ug",     nama: "Bachelor" },
+    { id: "master", nama: "Master" },
+    { id: "phd",    nama: "Doctoral" }
+  ],
+
+  // ---------- TOPIK ----------
+  // id dipakai di kolom "topik" setiap tesis. Warna boleh diganti (kode #rrggbb).
+  topik: [
+    { id: "lensing",   nama: "Gravitational lensing",   warna: "#766dff" },
+    { id: "ml",        nama: "Machine learning",        warna: "#2fb8e8" },
+    { id: "galaxies",  nama: "Galaxies",                warna: "#f0a04b" },
+    { id: "cosmology", nama: "Cosmology & dark matter", warna: "#3cc98a" },
+    { id: "bh",        nama: "Black holes & AGN",       warna: "#e8618c" },
+    { id: "site",      nama: "Site testing",            warna: "#9b8cff" },
+    { id: "outreach",  nama: "Outreach & education",    warna: "#e8b931" }
+  ],
+
+  // ---------- RINGKASAN TESIS ----------
+  // Satu blok { ... } untuk satu tesis. Salin satu blok untuk menambah.
+  //   jenjang   : "ug" (skripsi), "master" (tesis) atau "phd" (disertasi)
+  //   judulAsli : judul dalam bahasa aslinya, jika berbeda dari judul (boleh "")
+  //   program   : program studi dan kampus
+  //   gambar    : gambar ilustrasi, sebaiknya 16:10 (misalnya 960 x 600 piksel)
+  //   abstrak   : ringkasan tesis. Kosongkan "" jika belum ada (kartu menampilkan "Summary coming soon")
+  //   poin      : temuan utama (boleh [])
+  //   mahasiswa : nama, keterangan, dan foto. foto boleh "" (tampil inisial)
+  sorotan: [
+    { judul: "Constraints on the cross-section of self-interacting dark matter from gravitational lensing and stellar kinematics in CSWA 31 and RXJ1131–1231",
+      judulAsli: "", tanggal: "2026", jenjang: "master", status: "Alumni", topik: ["lensing", "cosmology"],
+      program: "Master's thesis · Astronomy, ITB", gambar: "assets/images/hl-sidm.png",
+      abstrak: "If dark matter particles collide with each other, the centres of halos should be less dense than in standard cold dark matter. This thesis measures that self-interaction strength in two group-scale strong lenses by combining stellar kinematics of the central galaxy (pPXF and Jeans anisotropic modelling) with lens models from lenstronomy, then fitting a self-interacting dark matter Jeans model in a Bayesian framework.",
+      poin: [ "Cross-section ≈ 0.48 cm²/g for CSWA 31 at a collision velocity of ≈ 2190 km/s", "Cross-section ≈ 0.68 cm²/g for RXJ1131–1231 at ≈ 970 km/s", "A joint Yukawa-mediator fit agrees with constraints from galaxy to cluster scales" ],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view_data/konstrain-penampang-lintang-self-interacting-dark-matter-dari-lensa-gravitasi-dan-kinematika-bintang-pada-sistem-cswa-31-dan-rxj1131-1231-20324002/hafiz-indra?rows=3&per_page=2" } ],
+      mahasiswa: [ { nama: "Hafiz Indra Arwinata", peran: "Master's 2026", foto: "assets/images/hafiz.png" } ] },
+    { judul: "Determination of the IMF mismatch parameter using the lens galaxy of the Eye of Horus system",
+      judulAsli: "", tanggal: "2026", jenjang: "master", status: "Alumni", topik: ["lensing", "galaxies"],
+      program: "Master's thesis · Astronomy, ITB", gambar: "assets/images/hl-doublering.png",
+      abstrak: "The Eye of Horus is a rare lens with two background sources at different distances. This thesis rebuilds the mass of its lens galaxy from Hubble imaging and SDSS spectroscopy with glafic, separating stars (Hernquist) from dark matter (NFW), and compares the stellar mass with what different initial mass functions predict.",
+      poin: [ "Dark matter dominates the lens galaxy’s total mass", "Stellar velocity dispersion ≈ 336 ± 42 km/s from pPXF", "Mismatch parameter ≈ 2.1 ± 0.5: close to a Salpeter IMF, with more low-mass stars than Chabrier predicts" ],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view_data/penentuan-parameter-ketidakcocokan-mismatch-imf-menggunalkan-galaksi-pelensa-dari-sistem-lensa-gravitasi-eye-of-horus/i-gde-daffananda?rows=1&per_page=2" } ],
+      mahasiswa: [ { nama: "I Gde Daffananda", peran: "Master's 2026", foto: "assets/images/daffa.png" } ] },
+    { judul: "The star-forming galaxy main sequence on spatially resolved scales in JWST fields",
+      judulAsli: "", tanggal: "2025", jenjang: "master", status: "Alumni", topik: ["galaxies"],
+      program: "Master's thesis · Astronomy, ITB", gambar: "assets/images/hl-mainseq-v1.png",
+      abstrak: "",
+      poin: [],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view_data/deret-utama-galaksi-pembentuk-bintang-pada-skala-spatially-resolved-dalam-field-jwst/sultan-hadi-kusuma?rows=2990&per_page=4" } ],
+      mahasiswa: [ { nama: "Sultan Hadi Kusuma", peran: "Master's 2025", foto: "assets/images/sultan.png" } ] },
+    { judul: "Prediction of intermediate-mass black hole detection in globular clusters using microlensing",
+      judulAsli: "", tanggal: "2025", jenjang: "master", status: "Alumni", topik: ["bh", "lensing"],
+      program: "Master's thesis · Astronomy, ITB", gambar: "assets/images/hl-imbh.png",
+      abstrak: "Intermediate-mass black holes may be leftover seeds of supermassive black holes, hidden in globular clusters. This thesis picks ten clusters toward the Galactic centre, measures background star density and relative proper motion from Gaia, and uses Monte Carlo simulations to estimate how likely a central black hole would be caught lensing a background star.",
+      poin: [ "NGC 6656 is the strongest candidate within a 20-year campaign", "NGC 6544 and NGC 6626 join it at 25 years, and NGC 6553 at 30 years" ],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view_data/prediksi-pendeteksian-intermediate-mass-black-hole-di-gugus-bola-dengan-microlensing/Fatimah-Zahra?rows=474&per_page=9" } ],
+      mahasiswa: [ { nama: "Fatimah Zahra", peran: "Master's 2025", foto: "assets/images/zea.png" } ] },
+    { judul: "Estimation of seeing from atmospheric parameters at Mauna Kea Observatory with random forest",
+      judulAsli: "", tanggal: "2025", jenjang: "master", status: "Alumni", topik: ["site", "ml"],
+      program: "Master's thesis · Astronomy, ITB", gambar: "assets/images/hl-seeing-v1.png",
+      abstrak: "Seeing, the blurring of starlight by turbulence, normally needs dedicated instruments to measure. This thesis instead predicts it from ERA5 reanalysis weather data (2014–2024), training a random forest on Mauna Kea seeing measurements so the approach can be applied to sites without monitors.",
+      poin: [ "Best model: atmospheric levels 1000–150 hPa with humidity inputs and 300 trees", "Reaches R² ≈ 0.80 and MAE ≈ 0.10 after keeping night hours and removing humid (> 85%) data" ],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view_data/estimasi-nilai-seeing-dengan-data-parameter-atmosfer-di-observatorium-maunakea-menggunakan-random-forest/bayu-septiadi?rows=510&per_page=3" } ],
+      mahasiswa: [ { nama: "Bayu Septiadi", peran: "Master's 2025", foto: "assets/images/bayu.png" } ] },
+    { judul: "Inferring warm dark matter substructure from strong-lensing images with deep learning and hierarchical Bayesian inference",
+      judulAsli: "Inferensi Parameter Substruktur Warm Dark Matter dari Citra Pelensaan Gravitasi Kuat Menggunakan Deep Learning dan Inferensi Hierarkis Bayesian", tanggal: "2026", jenjang: "ug", status: "Alumni", topik: ["lensing", "cosmology", "ml"],
+      program: "Bachelor's thesis · Astronomy, ITB", gambar: "assets/images/hl-substructure.png",
+      abstrak: "Small dark matter clumps leave faint fingerprints in lensed images that hand modelling cannot read. This thesis trains neural networks with simulation-based inference (PALTAX) on lenses containing subhalos and line-of-sight halos under warm dark matter, then combines many images with hierarchical Bayesian inference.",
+      poin: [ "Main lens parameters are predicted very accurately", "Single images say little about substructure, but combining many recovers the subhalo abundance and constrains the half-mode mass" ],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view_data/inferensi-parameter-substruktur-warm-dark-matter-dari-citra-pelensaan-gravitasi-kuat-menggunakan-deep-learning-dan-inferensi-hierarkis-bayesian-10322042/Awang-Shandy-Candradewani?rows=1&per_page=2" } ],
+      mahasiswa: [ { nama: "Awang Shandy Candradewani", peran: "Bachelor's 2026", foto: "assets/images/awang.png" } ] },
+    { judul: "Reconstructing the density distribution of an inhomogeneous universe with strong gravitational lensing",
+      judulAsli: "Rekonstruksi Distribusi Kerapatan di Alam Semesta Inhomogen Menggunakan Lensa Gravitasi Kuat", tanggal: "2026", jenjang: "ug", status: "Alumni", topik: ["cosmology", "lensing"],
+      program: "Bachelor's thesis · Astronomy, ITB", gambar: "assets/images/hl-inhomog.png",
+      abstrak: "Could we live in a lower-density patch of the universe, and could that explain the Hubble tension? This thesis uses distance ratios from two strong-lens samples, rather than galaxy light, to map the local mass density and fits the model with MCMC.",
+      poin: [ "Our local region comes out underdense, with a density contrast of about −0.4", "The implied local Hubble constant is ≈ 72 km/s/Mpc, close to supernova measurements" ],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view_data/rekonstruksi-distribusi-kerapatan-di-alam-semesta-inhomogen-dengan-lensa-gravitasi-kuat-10322018/Muhammad-Akbar-Ibrahim?rows=3&per_page=2" } ],
+      mahasiswa: [ { nama: "Muhammad Akbar Ibrahim", peran: "Bachelor's 2026", foto: "assets/images/akbar.png" } ] },
+    { judul: "Dust attenuation in high-redshift star-forming galaxies (1 < z < 7) in the JADES survey",
+      judulAsli: "Karakteristik dan Evolusi Atenuasi Debu Galaksi Pembentuk Bintang Redshift Tinggi 1 < z < 7 pada Survei JADES", tanggal: "2026", jenjang: "ug", status: "Alumni", topik: ["galaxies"],
+      program: "Bachelor's thesis · Astronomy, ITB", gambar: "assets/images/hl-dust.png",
+      abstrak: "Dust dims and reddens young galaxies, but how that changed over cosmic time is still open. This thesis uses JWST/NIRSpec spectra of 314 JADES galaxies at 1 < z < 7, measuring dust around star-forming regions with the Balmer decrement and in the wider interstellar medium with SED fitting.",
+      poin: [ "The link between dust and stellar mass weakens toward higher redshift", "Star formation rate indicators stay tightly correlated across the whole range", "Dust growth appears to switch on above a gas metallicity of 12 + log(O/H) ≈ 8.2" ],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view_data/karakteristik-dan-evolusi-atenuasi-debu-galaksi-pembentuk-bintang-redshift-tinggi-1-z-7-pada-survei-jades-10322053/Karina-Zahra-Hasnaningtyas?rows=1&per_page=2" } ],
+      mahasiswa: [ { nama: "Karina Zahra Hasnaningtyas", peran: "Bachelor's 2026", foto: "assets/images/karina.png" } ] },
+    { judul: "Systematic biases in recovering CARMA(2,1) parameters of AGN UV/optical variability from contaminated, limited time series",
+      judulAsli: "Analisis Bias Sistematis Pemulihan Parameter Model Stokastik CARMA(2,1) Akibat Kontaminasi dan Keterbatasan Data Deret Waktu pada Variabilitas UV/Optik AGN", tanggal: "2026", jenjang: "ug", status: "Alumni", topik: ["bh"],
+      program: "Bachelor's thesis · Astronomy, ITB", gambar: "assets/images/hl-agn.png",
+      abstrak: "Active galactic nuclei flicker randomly, and a damped-oscillator model (CARMA(2,1)) is used to read black hole properties from that flicker. This thesis runs Monte Carlo simulations to see how observing gaps, short surveys and contaminating events bias the recovered parameters.",
+      poin: [ "Random gaps cause no systematic bias; seasonal gaps do, tolerable up to a gap fraction of about 0.73", "Short surveys distort the decay timescale, and microlensing is the most damaging contaminant", "Black hole mass estimates stay reliable if gap and survey-length limits are met" ],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view_data/analisis-bias-sistematis-parameter-pemulihan-model-stokastik-carma-2-1-akibat-kontaminasi-dan-keterbatasan-data-deret-waktu-pada-variabilitas-uv-optik-agn-10322010/DICKY-SETIAWAN?rows=5&per_page=2" } ],
+      mahasiswa: [ { nama: "Dicky Setiawan", peran: "Bachelor's 2026", foto: "assets/images/dicky.png" } ] },
+    { judul: "Design of a portable ethnoastronomy storytelling tool for Timau National Observatory and local communities",
+      judulAsli: "", tanggal: "2025", jenjang: "ug", status: "Alumni", topik: ["outreach"],
+      program: "Bachelor's thesis · ITB", gambar: "assets/images/hl-ethno.png",
+      abstrak: "Langit Katong (OurSky) is a portable storytelling kit that helps communities around the Timau National Observatory share their oral star knowledge and take part in the observatory’s development. It was designed through participatory co-creation workshops with children aged 11–15 and is meant to fit school curricula.",
+      poin: [ "Children took part as knowledge holders, not just audiences", "The prototype is easy to replicate and adapt for schools and communities" ],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view_data/desain-sarana-tutur-portabel-etnoastronomi-bagi-pengelola-observatorium-nasional-timau-dan-komunitas-lokal/angelica-maureen?rows=54&per_page=2" } ],
+      mahasiswa: [ { nama: "Angelica Maureen Elti", peran: "Bachelor's 2025", foto: "" } ] },
+    { judul: "Estimation of gravitational lens parameters at intermediate redshift using convolutional neural networks",
+      judulAsli: "", tanggal: "2025", jenjang: "ug", status: "Alumni", topik: ["lensing", "ml"],
+      program: "Bachelor's thesis · Astronomy, ITB", gambar: "assets/images/hl-cnnlens.png",
+      abstrak: "Fitting each lens by hand with MCMC is slow. This thesis trains a CNN on HSC-SSP Data Release 3 lenses at redshift 0.3–0.9, modelled with lenstronomy, to predict the Einstein radius, axis ratio and position angle directly from images.",
+      poin: [ "Results were later published in Spektra (2025)" ],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view/99360" } ],
+      mahasiswa: [ { nama: "Muhammad Doni Setiawan", peran: "Bachelor's 2025", foto: "assets/images/doni.png" } ] },
+    { judul: "Subhalo detection from strong lensing data",
+      judulAsli: "", tanggal: "2025", jenjang: "ug", status: "Alumni", topik: ["lensing", "cosmology"],
+      program: "Bachelor's thesis · Physics, UNPAR", gambar: "assets/images/hl-substructure.png",
+      abstrak: "",
+      poin: [],
+      tautan: [],
+      mahasiswa: [ { nama: "Johanes Fernandi", peran: "Bachelor's 2025 · UNPAR", foto: "assets/images/jo.png" } ] },
+    { judul: "Estimation of physical parameters of binary black holes from gravitational-wave data using convolutional neural networks",
+      judulAsli: "", tanggal: "2025", jenjang: "ug", status: "Alumni", topik: ["bh", "ml"],
+      program: "Bachelor's thesis · Physics, UPI", gambar: "assets/images/hl-gw.png",
+      abstrak: "",
+      poin: [],
+      tautan: [ { teks: "Thesis record", url: "https://repository.upi.edu/138334/" } ],
+      mahasiswa: [ { nama: "Sadam Habnawi", peran: "Bachelor's 2025 · UPI", foto: "assets/images/sadam.png" } ] },
+    { judul: "Application of a restricted Boltzmann machine in a movie recommendation system",
+      judulAsli: "", tanggal: "2024", jenjang: "ug", status: "Alumni", topik: ["ml"],
+      program: "Bachelor's thesis · Physics, ITB", gambar: "assets/images/hl-rbm.png",
+      abstrak: "A physics-inspired neural network meets everyday data: this thesis uses restricted Boltzmann machines, a generative stochastic network, for collaborative filtering, learning from users’ ratings and implicit feedback to predict how they would rate films they have not seen.",
+      poin: [],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view/83282" } ],
+      mahasiswa: [ { nama: "Revanda Muhammad Nofrizal", peran: "Bachelor's 2024", foto: "assets/images/revanda2.png" } ] },
+    { judul: "Prediction of Planet Nine detection using the microlensing method",
+      judulAsli: "", tanggal: "2024", jenjang: "ug", status: "Alumni", topik: ["lensing"],
+      program: "Bachelor's thesis · Astronomy, ITB", gambar: "assets/images/hl-planet9.png",
+      abstrak: "A hypothetical ninth planet far beyond Neptune could reveal itself by briefly magnifying a background star. Assuming 5–10 Earth masses at 400–800 AU, this thesis computes the expected microlensing signal and checks candidate orbits against Gaia DR3 stars.",
+      poin: [ "An event would brighten the star by 2.9–5.1 magnitudes for about 20–71 minutes", "No event is expected in the next 12 years in the regions studied, because no Gaia star lies close enough" ],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view/82298" } ],
+      mahasiswa: [ { nama: "Fatimah Zahra", peran: "Bachelor's 2024", foto: "assets/images/zea.png" } ] },
+    { judul: "Evolution of the star-forming galaxy main sequence on a global scale",
+      judulAsli: "", tanggal: "2024", jenjang: "ug", status: "Alumni", topik: ["galaxies"],
+      program: "Bachelor's thesis · Astronomy, ITB", gambar: "assets/images/hl-mainseq.png",
+      abstrak: "How does the link between a galaxy’s star formation rate and its stellar mass change from today back to redshift ~12? This thesis fits JWST and HST photometry with Dense Basis to derive the main sequence and stellar mass function across 0 < z < 12.",
+      poin: [ "Most star-forming galaxies in the sample are below ~10⁹ solar masses", "The main sequence rises with redshift, pointing to more gas in the early universe", "Its slope dips near z ≈ 4, consistent with inside-out growth" ],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view/82349" } ],
+      mahasiswa: [ { nama: "Sultan Hadi Kusuma", peran: "Bachelor's 2024", foto: "assets/images/sultan.png" } ] },
+    { judul: "Probability analysis of SDSS galaxy spectra as gravitational lens candidates using machine learning",
+      judulAsli: "", tanggal: "2024", jenjang: "ug", status: "Alumni", topik: ["lensing", "ml"],
+      program: "Bachelor's thesis · Astronomy, ITB", gambar: "assets/images/hl-spectra.png",
+      abstrak: "A lens can hide in a spectrum: light from a background galaxy mixed into a foreground one. This thesis builds mock lensed spectra by combining pairs of SDSS galaxy spectra and trains neural networks (ANN and CNN) to spot them.",
+      poin: [ "High accuracy on test data", "Only part of the known candidates were recovered, pointing to limits of the mock spectra" ],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view/86264" } ],
+      mahasiswa: [ { nama: "Vincent", peran: "Bachelor's 2024", foto: "assets/images/vincent.png" } ] },
+    { judul: "Estimation of seeing from refractive-index structure parameter models at Mauna Kea, Hawaii",
+      judulAsli: "", tanggal: "2024", jenjang: "ug", status: "Alumni", topik: ["site"],
+      program: "Bachelor's thesis · Astronomy, ITB", gambar: "assets/images/hl-seeing.png",
+      abstrak: "To help choose good observatory sites, this thesis links ERA5 reanalysis winds from about 100 m up to 32 km to optical turbulence through the refractive-index structure parameter and the Fried parameter.",
+      poin: [ "The modelled seeing distribution closely matches what Mauna Kea Observatory measures" ],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view/82302" } ],
+      mahasiswa: [ { nama: "Bayu Septiadi", peran: "Bachelor's 2024", foto: "assets/images/bayu.png" } ] },
+    { judul: "Astronomy for mental health: the impact of stargazing on reducing negative emotions in university students",
+      judulAsli: "", tanggal: "2024", jenjang: "ug", status: "Alumni", topik: ["outreach"],
+      program: "Bachelor's thesis · Astronomy, ITB", gambar: "assets/images/hl-stargazing.png",
+      abstrak: "Does looking at the night sky make us feel better? University students filled in the PANAS questionnaire before and after a stargazing session, in a one-group pre-test/post-test design, along with qualitative reflections.",
+      poin: [ "Negative affect dropped from 34.0 to 16.8 on average, a large and significant effect", "Participants described calm, awe, reflection and greater mindfulness" ],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view/85564" } ],
+      mahasiswa: [ { nama: "Riri Saputri", peran: "Bachelor's 2024", foto: "assets/images/riri.png" } ] },
+    { judul: "Lens redshift probability distribution of strong lenses for constraining cosmology and galaxy evolution",
+      judulAsli: "", tanggal: "2024", jenjang: "ug", status: "Alumni", topik: ["lensing", "cosmology"],
+      program: "Bachelor's thesis · Astronomy, ITB", gambar: "assets/images/hl-lensredshift.png",
+      abstrak: "How often lenses appear at each redshift depends on both cosmology and how galaxies evolve. This thesis uses 171 strong lenses in eight groups to test ΛCDM and wCDM with no, power-law or exponential galaxy evolution, adding H0LiCOW velocity dispersions for isolated lenses.",
+      poin: [ "Cosmological constraints agree with H0LiCOW", "Velocity dispersion is useful once corrected; the ΔE criterion is weak for finding isolated lenses" ],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view/79935" } ],
+      mahasiswa: [ { nama: "Hafiz Indra Arwinata", peran: "Bachelor's 2024", foto: "assets/images/hafiz.png" } ] },
+    { judul: "A review of general properties of spiral galaxies using HSC-SSP and SDSS data",
+      judulAsli: "", tanggal: "2023", jenjang: "ug", status: "Alumni", topik: ["galaxies"],
+      program: "Bachelor's thesis · Astronomy, ITB", gambar: "assets/images/hl-spirals.png",
+      abstrak: "A census of 76,635 spiral galaxies from HSC-SSP Data Release 2, with SDSS DR16, looking at their colours, magnitudes, masses, shapes and where they sit inside galaxy clusters.",
+      poin: [ "Most are Sb or SBb types", "They are spread through clusters but stay fairly close to cluster centres" ],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view/77043" } ],
+      mahasiswa: [ { nama: "Shabrina Firdausa", peran: "Bachelor's 2023", foto: "assets/images/shab1.png" } ] },
+    { judul: "A transformer-based galaxy detection system for finding new gravitational lens candidates",
+      judulAsli: "", tanggal: "2023", jenjang: "ug", status: "Alumni", topik: ["lensing", "ml"],
+      program: "Bachelor's thesis · Informatics Engineering, ITB", gambar: "assets/images/hl-mlsearch.png",
+      abstrak: "Lens searches start by finding massive galaxies. This thesis replaces a heuristic detector, which sometimes missed galaxies and could not tell their shapes, with a DEtection TRansformer (DETR) trained on SDSS images.",
+      poin: [ "Best run reaches a mean average precision of 46.9 and AP50 of 67.1" ],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view/76657" } ],
+      mahasiswa: [ { nama: "Jonathan R. Sugandhi", peran: "Bachelor's 2023 · Informatics", foto: "assets/images/richi.png" } ] },
+    { judul: "Galaxy image encoding with variational autoencoders for finding new gravitational lens candidates",
+      judulAsli: "", tanggal: "2023", jenjang: "ug", status: "Alumni", topik: ["lensing", "ml"],
+      program: "Bachelor's thesis · Informatics Engineering, ITB", gambar: "assets/images/hl-mlsearch2.png",
+      abstrak: "To search images by similarity, this thesis trains a variational autoencoder that turns galaxy images into vectors, using 88,422 images of which 40,500 are lenses, so similar-looking lens candidates can be retrieved quickly.",
+      poin: [ "Lens retrieval scores NDCG 0.72 on validation and 0.60 on unseen data", "Ready to plug into a full deep-learning lens search" ],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view/76656" } ],
+      mahasiswa: [ { nama: "Feralezer L. G. Tampubolon", peran: "Bachelor's 2023 · Informatics", foto: "assets/images/feral.png" } ] },
+    { judul: "Searching for new gravitational lens systems with deep learning and Noisy Student Training",
+      judulAsli: "", tanggal: "2023", jenjang: "ug", status: "Alumni", topik: ["lensing", "ml"],
+      program: "Bachelor's thesis · Informatics Engineering, ITB", gambar: "assets/images/hl-mlsearch3.png",
+      abstrak: "Labelled lenses are scarce. This thesis tries Noisy Student Training, a semi-supervised method in which a teacher model labels data for a noisier student over several rounds, so far fewer labelled examples are needed.",
+      poin: [ "The best student beat the original teacher and found new lens systems", "Gains varied between rounds, reflecting the method’s randomness" ],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view/75267" } ],
+      mahasiswa: [ { nama: "Naufal A. Suryasumirat", peran: "Bachelor's 2023 · Informatics", foto: "assets/images/alex.png" } ] },
+    { judul: "Searching for new gravitational lens systems using deep learning",
+      judulAsli: "", tanggal: "2023", jenjang: "ug", status: "Alumni", topik: ["lensing", "ml"],
+      program: "Bachelor's thesis · Informatics Engineering, ITB", gambar: "assets/images/hl-mlsearch.png",
+      abstrak: "Telescope data grows faster than anyone can label it. This thesis uses a semi-supervised Sample Relation Consistency Mean Teacher (SRC-MT) model, with and without added noise, and tests it on two datasets.",
+      poin: [ "Final model: AUROC 89.3%, accuracy 74.5%, sensitivity 80.4%", "Performance differed between datasets, traced to dataset differences and anomalous data" ],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view/78307" } ],
+      mahasiswa: [ { nama: "Naufal Yahya Kurnianto", peran: "Bachelor's 2023 · Informatics", foto: "assets/images/yahya2.png" } ] },
+    { judul: "An observatory suitability index for Indonesian sites from remote sensing and long-term climate data",
+      judulAsli: "", tanggal: "2022", jenjang: "ug", status: "Alumni", topik: ["site"],
+      program: "Bachelor's thesis · Astronomy, ITB", gambar: "assets/images/hl-sites.png",
+      abstrak: "Indonesia has few observatories, and Bosscha’s sky is fading under light pollution. This thesis builds a suitability index from physical factors (population, access, light pollution, elevation) and atmospheric factors (rain, cloud, aerosols, water vapour, wind) and maps it across the archipelago.",
+      poin: [ "Best regions: Aceh, North Kalimantan, East Nusa Tenggara, Central Sulawesi and central Papua", "18 specific locations recommended" ],
+      tautan: [ { teks: "Thesis record", url: "https://digilib.itb.ac.id/gdl/view/65217" } ],
+      mahasiswa: [ { nama: "M. R. Zakiar", peran: "Bachelor's 2022", foto: "" } ] }
+  ],
+  perHalaman: 8,   // banyak tesis yang tampil sebelum tombol "Show more"
+
+  // ---------- KAKI HALAMAN ----------
+  judulAlamat: "Office address",
+  alamat: ["Jl. Ganesha No. 10", "CAS Building, 6th Floor", "Bandung, West Java", "Indonesia 40132"],
+  judulTautan: "Links",
+  tautanKaki: [
+    { teks: "Institut Teknologi Bandung", url: "https://www.itb.ac.id/" },
+    { teks: "Faculty of Mathematics and Natural Sciences", url: "https://fmipa.itb.ac.id/" },
+    { teks: "Astronomy Research Group", url: "https://www.as.itb.ac.id/" },
+    { teks: "AI Center", url: "https://aicenter.itb.ac.id" },
+    { teks: "U-CSSTI", url: "https://dpmk.itb.ac.id/pstia/" }
+  ],
+  hakCipta: "Anton T. Jaelani"
+};
+/* ================= AKHIR BAGIAN YANG PERLU DIUBAH ================= */
+</script>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--main:#000;--on:#fff;--acc:#766dff;--bg:light-dark(#fff,#0c0c11);--ink:light-dark(#222,#f4f4fb);--soft:light-dark(#686868,#b4b4c0);--line:light-dark(#e4e3ee,#34343f);--field:light-dark(#f9f9ff,#17171f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.015em;text-wrap:balance;margin:0}
+a{color:inherit;text-underline-offset:4px}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer}img{max-width:100%}
+.w{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+html[data-tema=putih]{color-scheme:light;--main:#fff;--on:#222}
+html[data-tema=putih] .nav{box-shadow:0 1px 0 var(--line)}html[data-tema=putih] .ft{border-top:1px solid var(--line)}html[data-tema=putih] .ft li a{color:var(--acc)}html[data-tema=putih] .menu.open{box-shadow:0 10px 20px #0002}html[data-tema=putih] .rot img,html[data-tema=putih] .logo>img{border-radius:24px}
+#tema{order:3;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid color-mix(in srgb,var(--on) 30%,transparent);background:none;color:inherit;display:grid;place-items:center;padding:0}#tema:hover{background:color-mix(in srgb,var(--on) 12%,transparent)}#tema svg{width:20px;height:20px}.menu{order:2}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:var(--main);color:var(--on)}
+.nav .w{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{margin-right:auto;display:flex;align-items:center;text-decoration:none;font:700 23px "Familjen Grotesk",sans-serif}.brand img{height:42px;width:auto}
+.menu{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.menu>li{position:relative}.menu a,.menu button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;background:none;text-decoration:none;font-weight:600;font-size:15px;border-radius:8px}
+.menu a:hover,.menu button:hover,.menu button[aria-expanded=true]{background:color-mix(in srgb,var(--on) 14%,transparent)}
+.menu button::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.menu ul{position:absolute;top:calc(100% + 6px);left:0;min-width:200px;list-style:none;margin:0;padding:6px;background:var(--bg);color:var(--ink);border-radius:12px;box-shadow:0 12px 40px #0003}
+.menu>li>button.on,.menu>li>a[aria-current]{box-shadow:inset 0 -3px var(--acc);border-radius:8px 8px 0 0}.menu ul a{font-weight:500;border-radius:8px}.menu ul a:hover{background:var(--field)}
+#burger{display:none;width:44px;height:44px;border:0;background:none;padding:10px}#burger i{display:block;height:2px;background:currentColor;margin:5px 0}
+@media(max-width:900px){#burger{display:block}.menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--main);padding:8px max(5vw,16px) 16px}.menu.open{display:flex}.menu ul{position:static;box-shadow:none;background:none;color:inherit;padding:0 0 0 16px}.menu ul a:hover{background:color-mix(in srgb,var(--on) 14%,transparent)}}
+.ph{background:var(--main);color:var(--on);padding-block:clamp(40px,6vw,80px) clamp(32px,4vw,56px)}.ph h1{font-size:clamp(40px,6vw,68px)}
+.crumb{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none;font-size:16px;opacity:.85}.crumb li+li::before{content:"›";margin-right:8px;opacity:.7}.crumb a{color:inherit}
+.stat{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:28px}.stat b{display:block;font:700 clamp(30px,3.6vw,44px)/1 "Familjen Grotesk",sans-serif}.stat span{font-size:15px;opacity:.75}
+.hh{background:var(--field);padding-block:clamp(32px,5vw,56px) clamp(56px,8vw,96px)}
+.intro{max-width:720px;color:var(--soft);font-size:18px;margin:0 0 26px}
+.bar{position:relative;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px 14px;margin:0 0 34px;border-radius:20px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line),0 16px 34px -26px rgb(0 0 0/.5)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 380px}
+.chips button{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:var(--bg);font-weight:600;font-size:14px}
+.chips button i{width:9px;height:9px;border-radius:50%;background:var(--c,var(--acc))}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl{display:flex;gap:8px;flex:0 1 auto;flex-wrap:wrap}
+.ctl label{position:relative;display:flex;align-items:center}
+.ctl select,.ctl input{min-height:40px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;padding:0 16px}
+.ctl select{padding-right:34px;appearance:none;-webkit-appearance:none;cursor:pointer;font-weight:600}
+.ctl label.sel::after{content:"";position:absolute;right:14px;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);pointer-events:none}
+.ctl input{width:200px}
+.list{display:flex;flex-direction:column;gap:clamp(28px,4vw,48px)}
+.hc{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr);gap:clamp(20px,3.4vw,48px);align-items:center;background:var(--bg);border-radius:28px;padding:clamp(14px,1.6vw,20px);box-shadow:0 1px 0 var(--line),0 30px 60px -44px rgb(0 0 0/.55);position:relative;will-change:transform}
+.hc:nth-child(even){grid-template-columns:minmax(0,10fr) minmax(0,11fr)}.hc:nth-child(even) .pic{order:2}
+.pic{perspective:1100px;display:block;border:0;padding:0;background:none;cursor:zoom-in;text-align:left}
+.pic .c3{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:#0b0b14;transform-style:preserve-3d;transform:rotateX(calc(var(--ty,0)*-8deg)) rotateY(calc(var(--tx,0)*10deg));transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s;box-shadow:0 24px 50px -28px rgb(0 0 0/.75)}
+.pic.akt .c3{transition:transform .1s linear}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08) translate(calc(var(--tx,0)*-2.5%),calc(var(--ty,0)*-2.5%));transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.pic:hover img{transform:scale(1.14) translate(calc(var(--tx,0)*-2.5%),calc(var(--ty,0)*-2.5%))}
+.pic .no{position:absolute;inset:0;display:grid;place-items:center;color:#9a96d8;font-size:14px;padding:16px;text-align:center}
+.pic .gl{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;mix-blend-mode:soft-light;background:radial-gradient(circle at calc(var(--gx,50)*1%) calc(var(--gy,50)*1%),rgb(255 255 255/.85),rgb(255 255 255/0) 55%)}
+.pic.akt .gl{opacity:1}
+.pic .who{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:99px;background:rgb(10 10 20/.62);backdrop-filter:blur(8px);color:#fff;transform:translateZ(60px);max-width:calc(100% - 90px)}
+.pic .who .av{width:56px;height:56px;font-size:19px;box-shadow:0 0 0 2px #fff,0 0 22px 2px color-mix(in srgb,var(--acc) 70%,transparent)}
+.pic .who b{display:block;font:700 15px/1.2 "Familjen Grotesk",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pic .who small{display:block;font-size:12.5px;opacity:.8}
+.lv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}.lv .jj{color:var(--acc)}.lv .sts{padding:2px 10px;border-radius:99px;border:1px solid var(--line);text-transform:none;letter-spacing:0;font-weight:600}.lv .sts.cur{border-color:color-mix(in srgb,#3cc98a 60%,transparent);color:#2fa874}
+.pic .yr{position:absolute;left:16px;top:16px;padding:6px 14px;border-radius:99px;background:rgb(0 0 0/.55);backdrop-filter:blur(6px);color:#fff;font:700 15px "Familjen Grotesk",sans-serif;transform:translateZ(40px)}
+.pic .zm{position:absolute;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;background:#fff;color:#222;display:grid;place-items:center;font-size:20px;transform:translateZ(50px) scale(.8);opacity:0;transition:.35s}
+.pic:hover .zm,.pic:focus-visible .zm{opacity:1;transform:translateZ(50px) scale(1)}
+.bd{display:flex;flex-direction:column;gap:12px;padding:clamp(4px,1vw,12px) clamp(4px,1.4vw,18px)}
+.tg{display:flex;flex-wrap:wrap;gap:6px}.tg span{font-size:12.5px;font-weight:700;letter-spacing:.02em;padding:3px 11px;border-radius:99px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}
+.hc h2{font-size:clamp(24px,2.6vw,32px);line-height:1.15}
+.hc h2 button{all:unset;cursor:pointer;background:linear-gradient(var(--acc),var(--acc)) 0 100%/0 2px no-repeat;transition:background-size .35s}.hc h2 button:hover,.hc h2 button:focus-visible{background-size:100% 2px}
+.vn{margin:0;color:var(--soft);font-size:14.5px}
+.ab{margin:0;font-size:16.5px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.st{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:6px;padding-top:16px;border-top:1px solid var(--line)}
+.sv{display:flex;align-items:center;gap:10px}
+.av{position:relative;width:52px;height:52px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;font:700 17px "Familjen Grotesk",sans-serif;color:#fff;background:linear-gradient(135deg,var(--acc),#53c7ff);box-shadow:0 0 0 3px var(--bg),0 0 0 5px color-mix(in srgb,var(--acc) 55%,transparent);transition:transform .3s}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sv:hover .av{transform:translateY(-3px) scale(1.06)}
+.sv b{display:block;font-size:15px;line-height:1.2}.sv small{display:block;color:var(--soft);font-size:13px}
+.wth{font-size:13px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.more{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:0;border-radius:99px;background:var(--acc);color:#fff;font-weight:700;font-size:14.5px;box-shadow:0 10px 22px -12px var(--acc);transition:transform .25s,filter .25s}.more:hover{transform:translateY(-2px);filter:brightness(1.1)}
+mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;border-radius:3px}
+.empty{color:var(--soft);text-align:center;padding:48px 0}
+.ori{margin:-4px 0 0;color:var(--soft);font-size:14px;font-style:italic;line-height:1.45}
+.ab.soon{color:var(--soft);font-style:italic}
+.mor{display:flex;justify-content:center;margin-top:40px}.mor button{min-height:50px;padding:0 30px;border-radius:99px;border:0;background:var(--ink);color:var(--bg);font-weight:700;box-shadow:0 14px 30px -16px rgb(0 0 0/.6);transition:transform .25s}.mor button:hover{transform:translateY(-2px)}
+.hc.rv{opacity:0}.hc.rv.in{animation:masuk .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes masuk{from{opacity:0;transform:perspective(1200px) translateY(50px) rotateX(-18deg)}to{opacity:1;transform:none}}
+@media(max-width:820px){.hc,.hc:nth-child(even){grid-template-columns:minmax(0,1fr)}.hc:nth-child(even) .pic{order:0}.more{margin-left:0}.bar{position:static}.ctl input{width:100%}.ctl,.ctl label{flex:1 1 160px}}
+/* jendela detail */
+#dt{position:fixed;inset:0;z-index:40;background:rgb(6 6 14/.78);backdrop-filter:blur(6px);display:grid;justify-items:center;align-items:start;padding:20px;overflow:auto;overscroll-behavior:contain}
+#dt .bx{position:relative;margin-block:auto;width:min(100%,980px);background:var(--bg);color:var(--ink);border-radius:28px;overflow:hidden;box-shadow:0 40px 90px -30px #000;animation:buka .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes buka{from{opacity:0;transform:translateY(30px) scale(.96)}}
+#dt .hero{position:relative;aspect-ratio:16/7;background:#0b0b14}#dt .hero img{width:100%;height:100%;object-fit:cover;display:block}
+#dt .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,var(--bg))}
+#dt .in{padding:0 clamp(20px,4vw,44px) clamp(24px,4vw,40px);margin-top:-60px;position:relative}
+#dt h2{font-size:clamp(26px,3.2vw,38px);margin:10px 0 6px}#dt .au{color:var(--soft);margin:0 0 18px;font-size:15px}
+#dt .ab2{font-size:17px;line-height:1.7;margin:0 0 18px}
+#dt ul.pt{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:10px}#dt ul.pt li{position:relative;padding-left:30px}#dt ul.pt li::before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
+#dt .ppl{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 22px}
+#dt .ppl .av{width:84px;height:84px;font-size:26px}
+#dt .ppl .sv b{font-size:17px}
+#dt .lk{display:flex;flex-wrap:wrap;gap:8px}#dt .lk a{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:99px;border:1px solid var(--line);font-weight:700;text-decoration:none}#dt .lk a:hover{border-color:var(--acc);color:var(--acc)}
+#dt .x{position:absolute;top:14px;right:14px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#222;font-size:26px;line-height:1;box-shadow:0 6px 16px #0005}
+#dt .nv{position:absolute;top:calc(50% - 23px);z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:#fff3;color:#fff;font-size:28px}#dt .pv{left:max(10px,calc(50% - 560px))}#dt .nx{right:max(10px,calc(50% - 560px))}
+@media(max-width:1080px){#dt .nv{top:auto;bottom:16px;background:#0008}}
+@media(prefers-reduced-motion:reduce){.hc.rv{opacity:1}.hc.rv.in,#dt .bx{animation:none}.pic .c3{transform:none!important}.pic img{transform:none!important}}
+.ft{background:var(--main);color:var(--on);padding-block:56px 32px;font-size:15px}.ft .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px}.ft h3{font-size:20px;margin-bottom:14px}.ft p{margin:0;opacity:.8;line-height:1.7}.ft ul{list-style:none;margin:0;padding:0}.ft li a{display:inline-block;padding:4px 0;color:color-mix(in srgb,var(--acc) 65%,#fff)}.ft .cp{grid-column:1/-1;border-top:1px solid color-mix(in srgb,var(--on) 18%,transparent);padding-top:20px;opacity:.7}
+.err{background:#fff1ee;color:#7a1405;padding:16px max(5vw,16px)}[hidden]{display:none!important}
+/* ---------- Tampilan fancy: langit berbintang di pembuka, kartu kabar 3D, gambar "pop out" saat diklik ---------- */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before,.hero::after{content:"";position:absolute;inset:-50%;z-index:-1;pointer-events:none;
+ background-image:radial-gradient(1.4px 1.4px at 20px 30px,color-mix(in srgb,var(--on) 80%,transparent) 50%,transparent 52%),radial-gradient(1px 1px at 90px 120px,color-mix(in srgb,var(--on) 60%,transparent) 50%,transparent 52%),radial-gradient(1.6px 1.6px at 160px 60px,color-mix(in srgb,var(--on) 70%,transparent) 50%,transparent 52%),radial-gradient(1px 1px at 230px 180px,color-mix(in srgb,var(--on) 55%,transparent) 50%,transparent 52%);
+ background-size:260px 220px;animation:langit 140s linear infinite;opacity:.55}
+.hero::after{background-size:410px 360px;animation-duration:220s;animation-direction:reverse;opacity:.35}
+@keyframes langit{to{transform:translate(260px,220px)}}
+.hero .w{position:relative}
+.hero .w::before{content:"";position:absolute;right:8%;top:6%;width:min(52vw,640px);aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 38%,transparent),transparent 65%);filter:blur(10px);animation:denyut 7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes denyut{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.05)}}
+#judul{background:linear-gradient(100deg,var(--on) 35%,color-mix(in srgb,var(--acc) 70%,var(--on)) 50%,var(--on) 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kilap 9s ease-in-out infinite}
+@keyframes kilap{0%,15%{background-position:100% 0}60%,100%{background-position:0 0}}
+.btn{box-shadow:0 10px 30px -10px var(--acc);transition:transform .25s,box-shadow .25s,filter .25s}.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px var(--acc)}
+.logo{perspective:1100px}
+.rot{cursor:zoom-in;transform-style:preserve-3d;transform:rotateX(calc(var(--ty,0)*-8deg)) rotateY(calc(var(--tx,0)*10deg));transition:transform .6s cubic-bezier(.2,.8,.2,1);animation:apung 7s ease-in-out infinite alternate}
+.logo.akt .rot{transition:transform .1s linear}
+@keyframes apung{to{translate:0 -8px}}
+.rot .zm,.card .zm{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:#fff;color:#222;display:grid;place-items:center;font-size:19px;box-shadow:0 8px 20px #0005;opacity:0;transform:scale(.7);transition:.3s;pointer-events:none;z-index:2}
+.rot:hover .zm,.rot:focus-visible .zm,.card .pic:hover .zm,.card .pic:focus-visible .zm{opacity:1;transform:none}
+/* kartu kabar */
+.card{position:relative;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;box-shadow:0 1px 0 var(--line)}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgb(0 0 0/.55),0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent)}
+.card .pic{position:relative;display:block;width:100%;border:0;padding:0;overflow:hidden;cursor:zoom-in;background:var(--line)}
+.card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card .pic:hover img{transform:scale(1.07)}
+.card .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgb(0 0 0/.35));opacity:0;transition:opacity .35s}.card .pic:hover::after{opacity:1}
+.card.rv{opacity:0}.card.rv.in{animation:masuk .8s cubic-bezier(.2,.8,.2,1) calc(var(--d,0)*70ms) both}
+@keyframes masuk{from{opacity:0;transform:perspective(1000px) translateY(40px) rotateX(-22deg)}to{opacity:1;transform:none}}
+/* jendela gambar */
+#pop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:clamp(12px,3vw,40px)}
+#pop .bg{position:absolute;inset:0;background:rgb(4 4 12/.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#pop figure{position:relative;margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:min(96vw,1100px)}
+#pop img{display:block;max-width:100%;max-height:78vh;border-radius:18px;box-shadow:0 30px 80px -20px #000;background:#000;transform-origin:0 0}
+#pop figcaption{color:#fff;text-align:center;max-width:70ch;font-size:16px;line-height:1.5}#pop figcaption b{display:block;font:700 20px/1.25 "Familjen Grotesk",sans-serif;margin-bottom:4px}#pop figcaption small{display:block;opacity:.7;margin-top:4px}
+#pop .x{position:absolute;top:16px;right:16px;z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#222;font-size:26px;line-height:1}
+#pop .nv{position:absolute;top:50%;z-index:2;width:50px;height:50px;margin-top:-25px;border-radius:50%;border:0;background:#fff2;color:#fff;font-size:30px;backdrop-filter:blur(4px)}#pop .nv:hover{background:#fff4}#pop .pv{left:16px}#pop .nx{right:16px}#pop .ct{position:absolute;top:24px;left:24px;z-index:2;color:#fff;opacity:.7;font-size:14px;font-variant-numeric:tabular-nums}
+@media(max-width:640px){#pop .nv{top:auto;bottom:16px;margin:0}}
+@media(prefers-reduced-motion:reduce){.hero::before,.hero::after,.hero .w::before,#judul,.rot,.card.rv.in{animation:none}.card.rv{opacity:1}.rot{transform:none!important}}
+</style>
+<header class="nav"><div class="w"><a class="brand" id="brand" href="#"></a><button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button><ul class="menu" id="menu"></ul></div></header>
+<section class="ph"><div class="w"><h1 id="judul"></h1><ol class="crumb" id="jejak"></ol><div class="stat" id="stat"></div></div></section>
+<main class="hh"><div class="w"><p class="intro" id="intro"></p>
+<div class="bar"><div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
+<div class="ctl"><label class="sel"><span class="sr" hidden>Sort</span><select id="urut" aria-label="Sort research"><option value="baru">Newest first</option><option value="lama">Oldest first</option><option value="judul">Title A–Z</option><option value="mhs">Student A–Z</option><option value="topik">By topic</option><option value="jenjang">By level</option></select></label><label class="sel"><select id="jj" aria-label="Filter by level"><option value="">All levels</option></select></label><label><input id="cari" type="search" placeholder="Search thesis or student" aria-label="Search thesis or student"></label></div></div>
+<div class="list" id="list" aria-live="polite"></div><div class="mor" id="more" hidden><button type="button"></button></div></div></main>
+<div id="dt" role="dialog" aria-modal="true" aria-labelledby="dtj" hidden><button class="nv pv" type="button" aria-label="Previous research">‹</button><div class="bx" id="dtb"></div><button class="nv nx" type="button" aria-label="Next research">›</button></div>
+<footer class="ft"><div class="w"><div><h3 id="ja"></h3><p id="alamat"></p></div><div><h3 id="jt"></h3><ul id="tk"></ul></div><div class="cp" id="cp"></div></div></footer>
+
+<!-- Kode tampilan: tidak perlu diubah -->
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),url=u=>/^(https?:|mailto:|#|[\w./-]+$)/i.test(String(u||''))?u:'#';
+if(typeof DATA==='undefined'){document.body.insertAdjacentHTML('afterbegin','<div class="err" role="alert"><b>Ada salah ketik di blok DATA.</b> Periksa tanda koma, kutip, dan kurung di bagian yang terakhir diubah.</div>')}else{
+const hex=(v,f)=>/^#[0-9a-f]{6}$/i.test(v)?v:f,lum=h=>{const [r,g,b]=[1,3,5].map(i=>{const v=parseInt(h.substr(i,2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+const st=document.documentElement.style;st.setProperty('--acc',hex(DATA.warnaAksen,'#766dff'));
+// Tema: "gelap" = bilah atas, pembuka dan kaki halaman memakai warnaUtama; "putih" = bernuansa putih
+const IKON={putih:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',gelap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'};
+function pasangTema(t,simpan){const putih=t==='putih',m=putih?'#ffffff':hex(DATA.warnaUtama,'#000000');
+ document.documentElement.dataset.tema=putih?'putih':'gelap';st.setProperty('--main',m);st.setProperty('--on',lum(m)>.25?'#222':'#fff');
+ const b=document.getElementById('tema');if(b){b.innerHTML=IKON[putih?'putih':'gelap'];const lbl=putih?'Switch to dark theme':'Switch to white theme';b.setAttribute('aria-label',lbl);b.title=lbl}
+ if(simpan)try{localStorage.setItem('cosmolens-tema',putih?'putih':'gelap')}catch(e){}}
+let temaKini=String(DATA.temaAwal||'gelap').toLowerCase()==='putih'?'putih':'gelap';
+try{const t=localStorage.getItem('cosmolens-tema');if(t==='putih'||t==='gelap')temaKini=t}catch(e){}
+if(DATA.tombolTema!==false){const b=document.createElement('button');b.type='button';b.id='tema';document.querySelector('.nav .w').appendChild(b);
+ b.addEventListener('click',()=>{temaKini=temaKini==='putih'?'gelap':'putih';pasangTema(temaKini,true)})}
+pasangTema(temaKini,false);
+const arr=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object'):[];
+document.title=DATA.namaSitus||'Home';
+
+// Bilah atas dan menu tarik-turun
+const br=$('#brand');br.href=url(DATA.tautanHome);br.innerHTML=DATA.logo?`<img src="${esc(DATA.logo)}" alt="${esc(DATA.namaSitus)}">`:esc(DATA.namaSitus);
+$('#menu').innerHTML=arr(DATA.menu).map((x,i)=>arr(x.sub).length?`<li><button type="button" aria-expanded="false" aria-controls="sub${i}">${esc(x.nama)}</button><ul id="sub${i}" hidden>${arr(x.sub).map(s=>`<li><a href="${esc(url(s.tautan))}">${esc(s.nama)}</a></li>`).join('')}</ul></li>`:`<li><a href="${esc(url(x.tautan))}">${esc(x.nama)}</a></li>`).join('');
+{const f=decodeURIComponent(location.pathname.split('/').pop())||'index.html';document.querySelectorAll('.menu a').forEach(x=>{if(x.getAttribute('href')===f){x.setAttribute('aria-current','page');x.closest('ul ul')?.previousElementSibling?.classList.add('on')}})}
+const tutup=k=>document.querySelectorAll('.menu button[aria-expanded=true]').forEach(b=>{if(b!==k){b.setAttribute('aria-expanded','false');b.nextElementSibling.hidden=true}});
+document.addEventListener('click',e=>{const b=e.target.closest('.menu button');tutup(b);if(b){const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.nextElementSibling.hidden=!o}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){tutup();$('#menu').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}});
+$('#burger').onclick=()=>{const o=$('#menu').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+
+// Judul dan jejak halaman
+$('#judul').textContent=DATA.judul||'Student Theses';document.title=(DATA.judul||'Student Theses')+' | '+(DATA.namaSitus||'');
+$('#jejak').innerHTML=arr(DATA.jejak).map((x,i,a)=>`<li>${x.tautan?`<a href="${esc(url(x.tautan))}">${esc(x.teks)}</a>`:i===a.length-1?`<span aria-current="page">${esc(x.teks)}</span>`:esc(x.teks)}</li>`).join('');
+const intro=$('#intro');if(DATA.pengantar)intro.textContent=DATA.pengantar;else intro.hidden=true;
+
+// Sorotan riset: urut, filter topik, cari, jendela detail
+const JJ=arr(DATA.jenjang),jn=id=>JJ.find(j=>j.id===id)?.nama||'',jo=id=>{const i=JJ.findIndex(j=>j.id===id);return i<0?99:i};
+const TP=arr(DATA.topik),HL=arr(DATA.sorotan).map((h,i)=>({...h,_i:i,mhs:arr(h.mahasiswa),topik:Array.isArray(h.topik)?h.topik:[]}));
+const tn=id=>TP.find(t=>t.id===id),tc=id=>hex(tn(id)?.warna,'#766dff');
+const thn=h=>String(h.tanggal||h.tahun||'').slice(0,4);
+const ini=n=>String(n||'').split(/\s+/).filter(w=>/^\p{L}/u.test(w)).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const av=m=>`<span class="av" aria-hidden="true">${esc(ini(m.nama))}${m.foto?`<img src="${esc(m.foto)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span>`;
+const per=Math.max(1,+DATA.perHalaman||8);let n=per,tpk='',jjk='',cari='',urut='baru',L=[],di=0,back=null;
+const semuaMhs=new Set(HL.flatMap(h=>h.mhs.map(m=>m.nama)));
+const yrs=HL.map(thn).filter(Boolean).sort();
+$('#stat').innerHTML=[[HL.length,'Theses'],[semuaMhs.size,'Students'],...JJ.map(j=>[HL.filter(h=>h.jenjang===j.id).length,j.nama]).filter(x=>x[0])].map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+const hl=t=>{t=esc(t);if(!cari)return t;const w=esc(cari).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return t.replace(new RegExp(w,'gi'),m=>`<mark>${m}</mark>`)};
+$('#jj').insertAdjacentHTML('beforeend',JJ.map(j=>`<option value="${esc(j.id)}">${esc(j.nama)}</option>`).join(''));
+const CH=$('#chips');CH.innerHTML=`<button type="button" data-t="" aria-pressed="true">All<span>${HL.length}</span></button>`+TP.map(t=>`<button type="button" data-t="${esc(t.id)}" aria-pressed="false" style="--c:${tc(t.id)}"><i></i>${esc(t.nama)}</button>`).join('');
+function kartu(h){
+ return `<article class="hc rv" data-k="${h._i}">
+ <button type="button" class="pic" data-d="${h._i}" aria-label="Open thesis summary: ${esc(h.judul)}"><div class="c3"><span class="no">${h.gambar?'Image not found:<br>'+esc(h.gambar):'No image'}</span>${h.gambar?`<img src="${esc(h.gambar)}" alt="" loading="lazy" onerror="this.remove()">`:''}<span class="gl"></span>${thn(h)?`<span class="yr">${esc(thn(h))}</span>`:''}${h.mhs[0]?`<span class="who">${av(h.mhs[0])}<span><b>${hl(h.mhs[0].nama)}</b><small>${esc(h.mhs[0].peran||'')}</small></span></span>`:''}<span class="zm" aria-hidden="true">↗</span></div></button>
+ <div class="bd"><div class="lv">${jn(h.jenjang)?`<span class="jj">${esc(jn(h.jenjang))}'s thesis</span>`:''}${h.status?`<span class="sts${/current/i.test(h.status)?' cur':''}">${esc(h.status)}</span>`:''}</div><div class="tg">${h.topik.map(t=>`<span style="--c:${tc(t)}">${esc(tn(t)?.nama||t)}</span>`).join('')}</div>
+ <h2><button type="button" data-d="${h._i}">${hl(h.judul)}</button></h2>${h.program?`<p class="vn">${hl(h.program)}</p>`:''}${h.judulAsli?`<p class="ori">${hl(h.judulAsli)}</p>`:''}
+ ${h.abstrak?`<p class="ab">${hl(h.abstrak)}</p>`:`<p class="ab soon">Summary coming soon. ${arr(h.tautan).length?'See the thesis record for the abstract.':''}</p>`}
+ <div class="st">${h.mhs.length>1?'<span class="wth">With</span>':''}${h.mhs.slice(1).map(m=>`<div class="sv">${av(m)}<div><b>${hl(m.nama)}</b><small>${esc(m.peran)}</small></div></div>`).join('')}<button type="button" class="more" data-d="${h._i}">Read summary <span aria-hidden="true">→</span></button></div></div></article>`}
+const cmp={baru:(a,b)=>String(b.tanggal||b.tahun).localeCompare(String(a.tanggal||a.tahun))||a._i-b._i,lama:(a,b)=>String(a.tanggal||a.tahun).localeCompare(String(b.tanggal||b.tahun))||a._i-b._i,
+ judul:(a,b)=>a.judul.localeCompare(b.judul),mhs:(a,b)=>(a.mhs[0]?.nama||'~').localeCompare(b.mhs[0]?.nama||'~'),topik:(a,b)=>(tn(a.topik[0])?.nama||'~').localeCompare(tn(b.topik[0])?.nama||'~')||cmp.baru(a,b),jenjang:(a,b)=>jo(b.jenjang)-jo(a.jenjang)||cmp.baru(a,b)};
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'}):null;
+const gerak=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+function tampil(){const c=cari.toLowerCase();
+ L=HL.filter(h=>(!tpk||h.topik.includes(tpk))&&(!jjk||h.jenjang===jjk)&&(!c||[h.judul,h.judulAsli,h.abstrak,h.program,...h.mhs.map(m=>m.nama),...h.topik.map(t=>tn(t)?.nama)].join(' ').toLowerCase().includes(c))).sort(cmp[urut]);
+ const box=$('#list'),lama=new Map([...box.children].filter(e=>e.dataset.k).map(e=>[e.dataset.k,e.getBoundingClientRect()]));
+ box.innerHTML=L.slice(0,n).map(kartu).join('')||'<p class="empty">No thesis matches.</p>';const mb=$('#more');mb.hidden=L.length<=n;mb.querySelector('button').textContent=`Show more (${L.length-n} left)`;
+ box.querySelectorAll('.hc').forEach(el=>{const r0=lama.get(el.dataset.k);
+  if(r0&&gerak){el.classList.remove('rv');const r1=el.getBoundingClientRect(),dy=r0.top-r1.top;   // urutan berubah: geser halus dari posisi lama (FLIP)
+   if(Math.abs(dy)>2){el.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'})}}
+  else if(io)io.observe(el);else el.classList.add('in')})}
+CH.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tpk=b.dataset.t;n=per;CH.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));tampil()});
+$('#urut').addEventListener('change',e=>{urut=e.target.value;tampil()});
+$('#jj').addEventListener('change',e=>{jjk=e.target.value;n=per;tampil()});
+$('#cari').addEventListener('input',e=>{cari=e.target.value.trim();n=per;tampil()});
+$('#more button').addEventListener('click',()=>{n+=per;tampil()});
+// jendela detail
+const DT=$('#dt');
+function buka(k){di=(k+L.length)%L.length;const h=L[di];
+ $('#dtb').innerHTML=`<button class="x" type="button" aria-label="Close">×</button><div class="hero">${h.gambar?`<img src="${esc(h.gambar)}" alt="" onerror="this.remove()">`:''}</div><div class="in">
+ <div class="lv">${jn(h.jenjang)?`<span class="jj">${esc(jn(h.jenjang))}'s thesis</span>`:''}${h.status?`<span class="sts${/current/i.test(h.status)?' cur':''}">${esc(h.status)}</span>`:''}</div><div class="tg" style="margin-top:8px">${h.topik.map(t=>`<span style="--c:${tc(t)}">${esc(tn(t)?.nama||t)}</span>`).join('')}</div><h2 id="dtj">${esc(h.judul)}</h2>
+ ${h.judulAsli?`<p class="au" style="margin:0 0 6px;font-style:italic">${esc(h.judulAsli)}</p>`:''}<p class="au">${esc(h.program||'')}${thn(h)?' · '+esc(thn(h)):''}</p>
+ <p class="ab2">${h.abstrak?esc(h.abstrak):'Summary coming soon.'}</p>${arr(h.poin).length||(Array.isArray(h.poin)&&h.poin.length)?`<ul class="pt">${h.poin.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
+ ${h.mhs.length?`<div class="ppl">${h.mhs.map(m=>`<div class="sv">${av(m)}<div><b>${esc(m.nama)}</b><small>${esc(m.peran)}</small></div></div>`).join('')}</div>`:''}
+ ${arr(h.tautan).length?`<div class="lk">${arr(h.tautan).map(l=>`<a href="${esc(url(l.url))}" rel="noopener" target="_blank">${esc(l.teks)} ↗</a>`).join('')}</div>`:''}</div>`;
+ DT.querySelectorAll('.nv').forEach(b=>b.hidden=L.length<2);DT.hidden=false;document.body.style.overflow='hidden';DT.querySelector('.x').focus()}
+const tutupDt=()=>{DT.hidden=true;document.body.style.overflow='';back?.focus()};
+$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;back=b;buka(L.findIndex(h=>h._i===+b.dataset.d))});
+DT.addEventListener('click',e=>{if(e.target===DT||e.target.closest('.x'))tutupDt();else if(e.target.closest('.pv'))buka(di-1);else if(e.target.closest('.nx'))buka(di+1)});
+document.addEventListener('keydown',e=>{if(DT.hidden)return;if(e.key==='Escape')tutupDt();if(e.key==='ArrowLeft')buka(di-1);if(e.key==='ArrowRight')buka(di+1)});
+// gambar miring mengikuti kursor
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&gerak){let raf=0;const lepas=x=>{x.classList.remove('akt');x.style.removeProperty('--tx');x.style.removeProperty('--ty')};
+ document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.pic');document.querySelectorAll('.pic.akt').forEach(x=>{if(x!==c)lepas(x)});if(!c)return;
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   c.classList.add('akt');c.style.setProperty('--tx',(x*2-1).toFixed(3));c.style.setProperty('--ty',(y*2-1).toFixed(3));c.style.setProperty('--gx',(x*100).toFixed(1));c.style.setProperty('--gy',(y*100).toFixed(1))})});
+ document.addEventListener('pointerleave',()=>document.querySelectorAll('.pic.akt').forEach(lepas))}
+tampil();
+addEventListener('claude:export',e=>e.detail.setRows('#list',HL.map(h=>({Title:h.judul,Year:thn(h),Topics:h.topik.map(t=>tn(t)?.nama||t).join(', '),Program:h.program,Level:jn(h.jenjang),Status:h.status||'',Students:h.mhs.map(m=>m.nama).join(', ')}))));
+
+// Kaki halaman
+$('#ja').textContent=DATA.judulAlamat||'';$('#alamat').innerHTML=(DATA.alamat||[]).map(esc).join('<br>');
+$('#jt').textContent=DATA.judulTautan||'';$('#tk').innerHTML=arr(DATA.tautanKaki).map(l=>`<li><a href="${esc(url(l.url))}" rel="noopener">${esc(l.teks)}</a></li>`).join('');
+$('#cp').textContent=`Copyright © ${new Date().getFullYear()} ${DATA.hakCipta||''}`;
+}
+}
+</script>
+</body>
+</html>
