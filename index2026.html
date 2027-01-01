@@ -131,6 +131,83 @@ const DATA = {
 };
 /* ================= AKHIR BAGIAN YANG PERLU DIUBAH ================= */
 </script>
+<script>
+/* ================================================================
+   RECAP PERJALANAN (bola dunia 3D di bawah pembuka)
+   Sembunyikan kapan saja: ubah  tampil: true  menjadi  tampil: false
+   Atau isi tampilSampai dengan tanggal, maka recap hilang sendiri setelah tanggal itu.
+   Koordinat (lat, lon) dari Google Maps: klik kanan lokasi, angka pertama = lat, kedua = lon.
+   ================================================================ */
+const RECAP = {
+  tampil: true,                        // false = recap disembunyikan (peta juga tidak dimuat)
+  tampilSampai: "",                    // contoh "2027-01-31": recap hilang otomatis setelah tanggal ini; kosong = selalu tampil
+
+  judul: "My 2026 in travels",
+  ringkasan: "One year, city to city. Press play to follow the route, or drag the globe to spin it.",
+  catatan: "",  // kosongkan "" bila data sudah diganti
+  penutup: "Thank you to everyone I met along the way.",                 // teks di kartu terakhir
+  bahasaTanggal: "en-GB",              // "en-GB", "en-US", atau "id-ID"
+
+  detailPeta: "50m",                   // "50m" = garis pantai rinci saat diam, "110m" = selalu ringan (ponsel lama)
+  zoomIkuti: 5,                        // seberapa dekat kamera saat singgah (1 = seluruh bola dunia, maks. 12)
+  daftarPerhentian: false,            // true = tampilkan daftar "All stops" di bawah peta
+  tombolZoom: true,                    // tombol + / − di peta; pengunjung juga bisa mencubit (ponsel) atau Ctrl + scroll (laptop)
+  putarOtomatis: true,                 // mulai berjalan saat peta terlihat
+  kecepatan: 1,                        // 0.5 lambat, 1 normal, 2 cepat
+
+  // Urutkan sesuai waktu. moda = cara tiba: "pesawat", "kereta", "mobil", "motor", "kapal". rumah: true = kota asal.
+  perjalanan: [
+    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "", sampai: "2026-04-14",           rumah: true, judul: "Starting point", cerita: "The year starts at home.", foto: "" },
+
+    { kota: "Jakarta",   negara: "Indonesia", lat: -6.21462,  lon: 106.84513, tanggal: "", sampai: "2026-04-14", moda: "mobil", judul: "Airport", cerita: "", foto: "" },
+
+    { kota: "Kupang",   negara: "Indonesia", lat: -10.1702,  lon: 123.6078, tanggal: "2026-04-14", sampai: "2026-04-15", moda: "pesawat", judul: "Community Development", cerita: "Kupang", foto: "" },
+
+    { kota: "Timau National Observatory",   negara: "Indonesia", lat: -9.6746,  lon: 124.0014, tanggal: "2026-04-15", sampai: "2026-04-16", moda: "mobil", judul: "Community Development", cerita: "Central Amfoang, Kupang, NTT", foto: "" },
+
+    { kota: "Kupang",   negara: "Indonesia", lat: -10.1702,  lon: 123.6078, tanggal: "2026-04-16", sampai: "2026-04-17", moda: "mobil", judul: "Community Development", cerita: "Kupang", foto: "" },
+
+    { kota: "Jakarta",   negara: "Indonesia", lat: -6.21462,  lon: 106.84513, tanggal: "", sampai: "2026-04-18", moda: "pesawat", judul: "Workshop", cerita: "", foto: "" },
+
+    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "", sampai: "2026-05-06",  moda: "mobil",         rumah: true, judul: "Home", cerita: "", foto: "" },
+
+    { kota: "Magelang",   negara: "Indonesia", lat: -7.46667,  lon: 110.21667, tanggal: "2026-05-06", sampai: "2026-05-08", moda: "kereta", judul: "SMA Taruna Nusantara", cerita: "Ditsama's Program", foto: "" },
+
+    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "2026-05-08", sampai: "2026-08-17",  moda: "kereta",         rumah: true, judul: "Home", cerita: "", foto: "" },
+
+    { kota: "Subang",    negara: "Indonesia", lat: -6.571589,  lon: 107.758736, tanggal: "2026-05-08", sampai: "2026-08-17",  moda: "motor", judul: "KKN Ditmawa", cerita: "", foto: "" },
+
+    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "2026-08-17", sampai: "2026-09-08",  moda: "motor",         rumah: true, judul: "Home", cerita: "", foto: "" },
+
+    // Subang
+    { kota: "Jakarta",   negara: "Indonesia", lat: -6.21462,  lon: 106.84513, tanggal: "2026-09-08", sampai: "2026-09-10", moda: "kereta", judul: "", cerita: "", foto: "" },
+    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "2026-09-10", sampai: "2026-09-14",  moda: "kereta",         rumah: true, judul: "Home", cerita: "", foto: "" },
+    { kota: "Malang",   negara: "Indonesia", lat: -7.9797,  lon: 112.6304, tanggal: "2026-09-14", sampai: "2026-09-20", moda: "kereta", judul: "OSN", cerita: "Universitas Muhammadiyah Malang", foto: "" },
+    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "2026-09-20", sampai: "2026-09-29",  moda: "kereta",         rumah: true, judul: "Home", cerita: "", foto: "" },
+    { kota: "Bogor",   negara: "Indonesia", lat: -6.5944,  lon: 106.7892, tanggal: "2026-09-29", sampai: "2026-10-01", moda: "mobil", judul: "Pasti Q1", cerita: "Universitas Pakuan", foto: "" },
+    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "2026-10-01", sampai: "2026-10-06",  moda: "mobil",         rumah: true, judul: "Home", cerita: "", foto: "" },
+    { kota: "Jakarta",   negara: "Indonesia", lat: -6.21462,  lon: 106.84513, tanggal: "2026-10-06", sampai: "2026-10-06", moda: "kereta", judul: "Airport", cerita: "", foto: "" },
+    { kota: "Makassar",   negara: "Indonesia", lat: -5.1486,  lon: 119.4319, tanggal: "2026-10-06", sampai: "2026-10-08", moda: "pesawat", judul: "Pasti Q1", cerita: "Universitas Muhammadiyah Makassar", foto: "" },
+    { kota: "Jakarta",   negara: "Indonesia", lat: -6.21462,  lon: 106.84513, tanggal: "2026-10-08", sampai: "2026-10-31", moda: "pesawat", judul: "Airport", cerita: "", foto: "" },
+    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "2026-10-31", sampai: "",           moda: "kereta", rumah: true, judul: "To Soekarno Hatta Airport", cerita: "", foto: "" },
+    { kota: "Jakarta",   negara: "Indonesia", lat: -6.21462,  lon: 106.84513, tanggal: "2026-10-31", sampai: "", moda: "kereta", judul: "To Tokyo", cerita: "", foto: "" },
+    { kota: "Tokyo",   negara: "Japan", lat: 35.6895,  lon: 139.6917, tanggal: "2026-10-31", sampai: "2026-11-01", moda: "pesawat", judul: "Research Collaboration", cerita: "Visit RESCEU at The University of Tokyo", foto: "" },
+    { kota: "Higashi Osaka",   negara: "Japan", lat: 34.679330,  lon: 135.601012, tanggal: "2026-11-02", sampai: "2026-11-02", moda: "kereta", judul: "Research Collaboration", cerita: "Visit Kindai University", foto: "" },
+    { kota: "Tokyo",   negara: "Japan", lat: 35.6895,  lon: 139.6917, tanggal: "2026-11-02", sampai: "2026-11-04", moda: "kereta", judul: "Research Collaboration", cerita: "Visit RESCEU at The University of Tokyo", foto: "" },
+    { kota: "Sendai",   negara: "Japan", lat: 38.2682,  lon: 140.8694, tanggal: "2026-11-05", sampai: "2026-11-05", moda: "kereta", judul: "Research Collaboration", cerita: "Visit Tohoku University", foto: "" },
+    { kota: "Tokyo",   negara: "Japan", lat: 35.6895,  lon: 139.6917, tanggal: "2026-11-05", sampai: "2026-11-13", moda: "kereta", judul: "Research Collaboration", cerita: "Visit Tsukuba University, Institute of Science Tokyo, Chiba University", foto: "" },
+    { kota: "Jakarta",   negara: "Indonesia", lat: -6.21462,  lon: 106.84513, tanggal: "", sampai: "2026-11-14", moda: "pesawat", judul: "From Tokyo", cerita: "", foto: "" },
+    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "", sampai: "2026-11-14",           moda: "mobil", rumah: true, judul: "To Soekarno Hatta Airport", cerita: "", foto: "" },
+    { kota: "Jakarta",   negara: "Indonesia", lat: -6.21462,  lon: 106.84513, tanggal: "2026-11-21", sampai: "", moda: "mobil", judul: "Hakim san's daughter wedding", cerita: "", foto: "" },
+    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "", sampai: "2026-11-21",           moda: "mobil", rumah: true, judul: "Home", cerita: "", foto: "" },
+    { kota: "Depok",   negara: "Indonesia", lat: -6.4050,  lon: 106.817, tanggal: "2026-11-28", sampai: "", moda: "mobil", judul: "In-Saintek", cerita: "Exhibition In-Saintek at Gunadarma University", foto: "" },
+    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "", sampai: "2026-11-28",           moda: "mobil", rumah: true, judul: "Home", cerita: "", foto: "" },
+    { kota: "Solo",    negara: "Indonesia", lat: -7.5667,  lon: 110.8167, tanggal: "2026-12-04", sampai: "",           moda: "mobil", judul: "ALMI", cerita: "SP ALMI 2026 .", foto: "" },
+    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "", sampai: "2026-12-31",           moda: "kereta", rumah: true, judul: "Home", cerita: "", foto: "" }
+  ]
+};
+/* ================= AKHIR RECAP PERJALANAN ================= */
+</script>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -177,6 +254,92 @@ html[data-tema=putih] .nav{box-shadow:0 1px 0 var(--line)}html[data-tema=putih] 
 </style>
 <header class="nav"><div class="w"><a class="brand" id="brand" href="#"></a><button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button><ul class="menu" id="menu"></ul></div></header>
 <section class="hero"><div class="w"><div><h1 id="judul"></h1><p id="tagline"></p><a class="btn" id="tombol" href="#"></a></div><div id="video"></div></div><div class="gap"></div></section>
+
+<style>
+/* ---------- Recap perjalanan: bola dunia 3D (semua aturan diawali .rc agar tidak mengganggu bagian lain) ---------- */
+.rc{position:relative;overflow:hidden;isolation:isolate;padding-block:clamp(56px,8vw,100px) clamp(40px,6vw,72px)}
+.rc::before{content:"";position:absolute;left:-10%;right:-10%;top:-20%;height:70%;z-index:-1;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 22%,transparent),transparent);filter:blur(20px);pointer-events:none}
+.rc-hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px 28px;margin-bottom:22px}
+.rc .kick{display:inline-block;font-weight:700;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.rc h2{font-size:clamp(32px,4.4vw,52px);margin:6px 0 10px}.rc-hd p{color:var(--soft);max-width:60ch;margin:0;font-size:18px}
+.rc .note{display:inline-block;margin-top:12px;background:color-mix(in srgb,#ffb020 16%,transparent);border:1px solid color-mix(in srgb,#ffb020 50%,transparent);border-radius:10px;padding:6px 12px;font-size:14.5px}
+.rc .stats{display:grid;grid-template-columns:repeat(4,minmax(0,110px));gap:10px}
+.rc .stat{background:var(--field);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.rc .stat b{display:block;font:700 clamp(22px,2.6vw,30px)/1.05 "Familjen Grotesk",sans-serif;font-variant-numeric:tabular-nums}.rc .stat span{color:var(--soft);font-size:13px;line-height:1.3;display:block}
+@media(max-width:860px){.rc .stats{grid-template-columns:repeat(4,minmax(0,1fr));width:100%}}
+@media(max-width:480px){.rc .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rc .peta{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px}
+.rc .stage{position:relative;aspect-ratio:16/10;border-radius:24px;overflow:hidden;border:1px solid #23233a;color-scheme:dark;
+ background:radial-gradient(1.2px 1.2px at 30px 40px,#fff9 50%,#0000 52%) 0 0/190px 170px,radial-gradient(1px 1px at 120px 90px,#fff6 50%,#0000 52%) 0 0/260px 230px,radial-gradient(ellipse at 50% 60%,#11112a,#04040a 70%)}
+.rc .stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}.rc .stage canvas.seret{cursor:grabbing}
+.rc .bulan{position:absolute;left:20px;top:14px;font:700 clamp(28px,4.2vw,54px)/1 "Familjen Grotesk",sans-serif;color:rgb(255 255 255/.2);pointer-events:none;letter-spacing:-.02em}
+.rc .vw{position:absolute;right:12px;top:12px;display:flex;gap:4px;padding:4px;border-radius:99px;background:rgb(10 10 24/.7);backdrop-filter:blur(6px);border:1px solid #2a2a44;color:#fff}
+.rc .vw button{border:0;background:none;color:#fff;border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px;min-height:36px}.rc .vw [aria-pressed=true]{background:var(--acc)}
+.rc .leg{position:absolute;left:14px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#c4c4d6;background:rgb(10 10 24/.7);backdrop-filter:blur(6px);border-radius:12px;padding:6px 12px}
+.rc .leg i{display:inline-block;width:22px;height:0;border-top:3px solid var(--acc);vertical-align:middle;margin-right:6px}.rc .leg i.pesawat{border-top-style:dashed}.rc .leg i.motor{border-top:0;height:3px;background:repeating-linear-gradient(90deg,var(--acc) 0 8px,transparent 8px 11px,var(--acc) 11px 13px,transparent 13px 16px)}
+.rc .zbtn{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px}
+.rc .zbtn button{width:40px;height:40px;border-radius:12px;border:1px solid #2a2a44;background:rgb(10 10 24/.75);backdrop-filter:blur(6px);color:#fff;font:600 22px/1 Figtree,sans-serif;display:grid;place-items:center;padding:0}.rc .zbtn button:hover{background:var(--acc)}
+.rc .gagal{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#c4c4d6;pointer-events:none}
+.rc .kartu{background:var(--field);border:1px solid var(--line);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.rc .kartu.ganti{animation:rcKartu .55s cubic-bezier(.2,.8,.2,1)}@keyframes rcKartu{from{opacity:0;transform:translateY(10px)}}
+.rc .kt{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.rc .kt .st{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.08em;font-size:12.5px}
+.rc .kt svg,.rc .moda svg{width:16px;height:16px}
+.rc .foto{margin:6px 0 4px;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 55%,#000),color-mix(in srgb,var(--acc) 20%,var(--field)));display:grid;place-items:center;color:#fff}
+.rc .foto img{width:100%;height:100%;object-fit:cover;display:block}.rc .foto span{font:700 60px/1 "Familjen Grotesk",sans-serif;opacity:.85}
+.rc .kartu .tg{margin:0;font-size:14.5px;color:var(--soft)}.rc .kartu h3{font-size:28px}.rc .kartu .ng{margin:0;color:var(--soft);font-size:15px}
+.rc .kartu b.jd{font-size:17px;margin-top:6px}.rc .kartu p.cr{margin:0;font-size:16px}.rc .moda{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:14px;color:var(--soft)}
+@media(max-width:980px){.rc .peta{grid-template-columns:minmax(0,1fr)}.rc .stage{aspect-ratio:4/3.4}.rc .kartu{display:grid;grid-template-columns:140px minmax(0,1fr);column-gap:16px}.rc .kartu>*{grid-column:2}.rc .kartu .kt{grid-column:1/-1}.rc .kartu .foto{grid-column:1;grid-row:2/span 6;margin:0;aspect-ratio:1;align-self:start}}
+@media(max-width:480px){.rc .kartu{grid-template-columns:96px minmax(0,1fr)}.rc .foto span{font-size:40px}.rc .kartu h3{font-size:24px}.rc .bulan{left:14px}.rc .leg{display:none}}
+.rc .ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:8px}
+.rc .ctrl button.b{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--field);display:grid;place-items:center;padding:0}.rc .ctrl button.b:hover{border-color:var(--ink)}
+.rc .ctrl button.play{width:56px;height:56px;background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 10px 26px -10px var(--acc)}
+.rc .ctrl svg{width:20px;height:20px}
+.rc .tl{flex:1 1 300px;position:relative;padding-bottom:20px}.rc .tl input{width:100%;accent-color:var(--acc);height:28px;margin:0}
+.rc .tl .mo{position:absolute;left:0;right:0;bottom:0;height:18px;font-size:12px;color:var(--soft)}.rc .tl .mo span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.rc .ctrl select{border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:99px;padding:8px 12px;min-height:44px}
+.rc details{margin-top:22px}.rc summary{cursor:pointer;font-weight:700;font-size:17px;padding:10px 0;width:max-content;max-width:100%}.rc summary:hover{color:var(--acc)}
+.rc .rc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin-top:10px}
+.rc .st2{display:flex;gap:14px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--field);border-radius:18px;padding:14px;transition:transform .3s,border-color .3s}
+.rc .st2:hover{transform:translateY(-3px);border-color:var(--acc)}.rc .st2.now{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 40%,transparent)}
+.rc .st2 .n{flex:none;width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);display:grid;place-items:center;font-weight:700}
+.rc .st2 b{display:block;font-size:16.5px;line-height:1.25}.rc .st2 small{display:block;color:var(--soft);font-size:14px}
+@media(max-width:560px){.rc .tl{order:5;flex-basis:100%}.rc .ctrl select{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.rc *{animation:none!important;transition:none!important}}
+</style>
+<!-- ===== RECAP PERJALANAN: diatur lewat blok RECAP di atas (tampil: true / false) ===== -->
+<section class="rc" id="recap" aria-labelledby="rc-judul" hidden><div class="w">
+  <div class="rc-hd">
+    <div><span class="kick">Recap</span><h2 id="rc-judul"></h2><p id="rc-ringkasan"></p><span class="note" id="rc-catatan" hidden></span></div>
+    <div class="stats">
+      <div class="stat"><b data-n="kota">0</b><span>cities</span></div>
+      <div class="stat"><b data-n="negara">0</b><span>countries</span></div>
+      <div class="stat"><b data-n="km">0</b><span>km travelled</span></div>
+      <div class="stat"><b data-n="hari">0</b><span>days away</span></div>
+    </div>
+  </div>
+  <div class="peta">
+    <div>
+      <div class="stage" id="rc-stage">
+        <canvas id="rc-globe" role="img" aria-label="Globe showing the travel route. The full list of stops is below."></canvas>
+        <div class="bulan" id="rc-bulan" aria-hidden="true"></div>
+        <div class="vw" role="group" aria-label="Globe view"><button type="button" data-v="ikuti" aria-pressed="true">Follow</button><button type="button" data-v="semua" aria-pressed="false">All</button></div>
+        <div class="leg" aria-hidden="true"><span><i class="pesawat"></i>Flight</span><span><i></i>Train / car</span><span><i class="motor"></i>Motorbike</span><span><i class="kapal"></i>Boat</span></div>
+        <div class="zbtn" id="rc-zbtn"><button type="button" data-z="1.5" aria-label="Zoom in" title="Zoom in (Ctrl + scroll)">+</button><button type="button" data-z="0.667" aria-label="Zoom out" title="Zoom out">−</button><button type="button" data-z="0" aria-label="Reset zoom" title="Reset zoom" style="font-size:16px">⟲</button></div>
+        <div class="gagal" id="rc-gagal" hidden>The globe could not be loaded. The list of stops is still available below.</div>
+      </div>
+      <div class="ctrl">
+        <button type="button" class="b" id="rc-sebelum" aria-label="Previous stop"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+        <button type="button" class="b play" id="rc-putar" aria-label="Play"></button>
+        <button type="button" class="b" id="rc-lanjut" aria-label="Next stop"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+        <div class="tl"><input type="range" id="rc-geser" min="0" max="1000" value="0" aria-label="Position in the year"><div class="mo" id="rc-mo"></div></div>
+        <select id="rc-laju" aria-label="Speed"><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select>
+      </div>
+    </div>
+    <aside class="kartu" id="rc-kartu" aria-live="polite"></aside>
+  </div>
+  <details><summary id="rc-jum">All stops</summary><div class="rc-list" id="rc-grid"></div></details>
+</div></section>
 
 <style>
 .news{background:var(--field);padding-block:clamp(72px,9vw,120px) clamp(48px,7vw,88px)}
@@ -330,6 +493,231 @@ if(!A.length)$('#years').hidden=true;
 $('#ja').textContent=DATA.judulAlamat||'';$('#alamat').innerHTML=(DATA.alamat||[]).map(esc).join('<br>');
 $('#jt').textContent=DATA.judulTautan||'';$('#tk').innerHTML=arr(DATA.tautanKaki).map(l=>`<li><a href="${esc(url(l.url))}" rel="noopener">${esc(l.teks)}</a></li>`).join('');
 $('#cp').textContent=`Copyright © ${new Date().getFullYear()} ${DATA.hakCipta||''}`;
+}
+}
+</script>
+<!-- Recap perjalanan: tidak perlu diubah. Bola dunia hanya dimuat bila RECAP.tampil = true -->
+<script>
+{const sec=document.getElementById('recap'),R=typeof RECAP==='undefined'?null:RECAP;
+ const habis=R&&/^\d{4}-\d\d-\d\d$/.test(R.tampilSampai||'')&&new Date()>new Date(R.tampilSampai+'T23:59:59');
+ if(!R||R.tampil===false||habis){if(sec)sec.remove()}
+ else if(sec){sec.hidden=false;
+  const muat=src=>new Promise(r=>{const s=document.createElement('script');s.src=src;s.onload=s.onerror=()=>r();document.head.appendChild(s)});
+  (window.d3?Promise.resolve():muat('https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js'))
+   .then(()=>window.topojson?null:muat('https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js')).then(mulaiRecap)}}
+function mulaiRecap(){
+const SEC=document.getElementById('recap'),$=s=>SEC.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),txt=(s,v)=>{const e=$(s);if(e)e.textContent=v??''};
+const hex=(v,f)=>/^#[0-9a-f]{6}$/i.test(v)?v:f;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,LOC=RECAP.bahasaTanggal||'en-GB';
+txt('#rc-judul',RECAP.judul);txt('#rc-ringkasan',RECAP.ringkasan);if(RECAP.catatan){txt('#rc-catatan',RECAP.catatan);$('#rc-catatan').hidden=false}
+
+// ---------- Data dan hitungan ----------
+const tgl=d=>/^\d{4}-\d\d-\d\d$/.test(d||'')?new Date(d+'T00:00'):null;
+const fTgl=(a,b)=>{const A=tgl(a),B=tgl(b);if(!A)return '';const o={day:'numeric',month:'long',year:'numeric'};if(!B||+B===+A)return A.toLocaleDateString(LOC,o);
+  if(A.getMonth()===B.getMonth())return A.getDate()+'–'+B.toLocaleDateString(LOC,o);return A.toLocaleDateString(LOC,{day:'numeric',month:'long'})+' – '+B.toLocaleDateString(LOC,o)};
+const BLN=i=>new Date(2026,i,1).toLocaleDateString(LOC,{month:'long'});
+const S=(Array.isArray(RECAP.perjalanan)?RECAP.perjalanan:[]).filter(x=>x&&isFinite(+x.lat)&&isFinite(+x.lon)).map((x,i)=>({...x,i,lat:+x.lat,lon:+x.lon,moda:String(x.moda||'pesawat').toLowerCase()}));
+const R=6371,jarak=(a,b)=>{const t=Math.PI/180,dl=(b.lat-a.lat)*t,dn=(b.lon-a.lon)*t,h=Math.sin(dl/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(h)))};
+S.forEach((s,i)=>{s.km=i?jarak(S[i-1],s):0});
+const total={kota:new Set(S.filter(s=>!s.rumah).map(s=>s.kota+'|'+s.negara)).size,negara:new Set(S.map(s=>s.negara).filter(Boolean)).size,
+  km:Math.round(S.reduce((a,s)=>a+s.km,0)),hari:S.filter(s=>!s.rumah).reduce((a,s)=>{const A=tgl(s.tanggal),B=tgl(s.sampai)||A;return a+(A?Math.round((B-A)/864e5)+1:0)},0)};
+const fmt=n=>Math.round(n).toLocaleString(LOC);
+
+// Angka statistik berhitung naik saat terlihat
+const hitung=()=>SEC.querySelectorAll('[data-n]').forEach(e=>{const v=total[e.dataset.n]||0;if(reduce){e.textContent=fmt(v);return}const t0=performance.now();
+  const f=t=>{const p=Math.min(1,(t-t0)/1600);e.textContent=fmt(v*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){hitung();o.disconnect()}});o.observe($('.stats'))}else hitung();
+
+// Ikon moda
+const IK={pesawat:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>',
+  kereta:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-4 0-8 .5-8 4v9.5A3.5 3.5 0 0 0 7.5 19L6 20.5v.5h2l2-2h4l2 2h2v-.5L16.5 19a3.5 3.5 0 0 0 3.5-3.5V6c0-3.5-4-4-8-4zM7.5 17a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3.5-7H6V6h5zm2 0V6h5v4zm3.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>',
+  mobil:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 6a1.5 1.5 0 0 0-1.4-1h-11a1.5 1.5 0 0 0-1.4 1L3 12v8a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h12v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-8zM6.5 16a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM5 11l1.5-4.5h11L19 11z"/></svg>',
+  kapal:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 21c-1.4 0-2.8-.5-4-1.3-2.4 1.7-5.6 1.7-8 0-1.2.8-2.6 1.3-4 1.3H2v2h2c1.4 0 2.7-.4 4-1 2.5 1.3 5.5 1.3 8 0 1.3.6 2.6 1 4 1h2v-2zM3.9 19H4c1.6 0 3-.9 4-2 1 1.1 2.4 2 4 2s3-.9 4-2c1 1.1 2.4 2 4 2h.1l1.9-6.7a1 1 0 0 0-.6-1.2L20 10.6V6a2 2 0 0 0-2-2h-3V1H9v3H6a2 2 0 0 0-2 2v4.6l-1.3.5a1 1 0 0 0-.6 1.2zM6 6h12v4L12 8 6 10z"/></svg>',
+  motor:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.44 9.03 15.41 5H11v2h3.59l2 2H5c-2.8 0-5 2.2-5 5s2.2 5 5 5c2.46 0 4.45-1.69 4.9-4h1.65l2.77-2.77c-.21.54-.32 1.14-.32 1.77 0 2.8 2.2 5 5 5s5-2.2 5-5c0-2.65-1.97-4.77-4.56-4.97zM7.82 15C7.4 16.15 6.28 17 5 17c-1.63 0-3-1.37-3-3s1.37-3 3-3c1.28 0 2.4.85 2.82 2H5v2h2.82zM19 17c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"/></svg>'};
+
+const NAMA={pesawat:'Flight',kereta:'Train',mobil:'Car',motor:'Motorbike',kapal:'Boat'};
+
+// ---------- Daftar perhentian di bawah ----------
+$('#rc-grid').innerHTML=S.map(s=>`<button type="button" class="st2" data-i="${s.i}"><span class="n">${s.i+1}</span><span><b>${esc(s.kota)}</b><small>${esc(fTgl(s.tanggal,s.sampai))}</small><small>${esc(s.judul||'')}</small></span></button>`).join('');
+txt('#rc-jum',`All stops (${S.length})`);if(RECAP.daftarPerhentian===false)$('details').hidden=true;
+
+// ---------- Garis waktu: tinggal di stop, lalu bergerak ke stop berikutnya ----------
+const SEG=[];let T=0;const DIAM=1.9,dur=km=>Math.max(1.2,Math.min(3.6,.55*Math.sqrt(km)/6));
+S.forEach((s,i)=>{if(i){const d=dur(s.km);SEG.push({k:'jalan',i,t0:T,t1:T+d});T+=d}SEG.push({k:'diam',i,t0:T,t1:T+DIAM});T+=DIAM});
+if(S.length){SEG.push({k:'akhir',i:S.length-1,t0:T,t1:T+.001});T+=.001}
+const segAt=t=>SEG.find(g=>t<g.t1)||SEG[SEG.length-1];
+const ease=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2;
+
+// Tanda bulan di bawah penggeser
+const mo=new Map();SEG.forEach(g=>{if(g.k!=='diam')return;const d=tgl(S[g.i].tanggal);if(d&&!mo.has(d.getMonth()))mo.set(d.getMonth(),g.t0)});
+$('#rc-mo').innerHTML=[...mo].map(([b,t],j,a)=>{const x=t/T*100,prev=j?a[j-1][1]/T*100:-99;return x-prev<7?'':`<span style="left:${x.toFixed(2)}%">${esc(BLN(b).slice(0,3))}</span>`}).join('');
+
+// ---------- Kartu ----------
+let kunci='';
+function kartu(g){const s=S[g.i],k=g.k+':'+g.i;if(k===kunci)return;kunci=k;const el=$('#rc-kartu');
+  if(g.k==='akhir'){el.innerHTML=`<div class="kt"><span class="st">Done</span><span>${S.length} / ${S.length}</span></div><div class="foto"><span>${esc(String((tgl(S[0].tanggal)||new Date()).getFullYear()))}</span></div><h3>${fmt(total.km)} km</h3><p class="ng">${fmt(total.kota)} cities · ${fmt(total.negara)} countries · ${fmt(total.hari)} days on the road</p><p class="cr">${esc(RECAP.penutup||'')}</p>`}
+  else{const st=g.k==='jalan'?'Heading to':(g.i?'Arrived':'Start'),d=tgl(s.tanggal);
+    el.innerHTML=`<div class="kt"><span class="st">${g.k==='jalan'?IK[s.moda]||'':''}${st}</span><span>${g.i+1} / ${S.length}</span></div>`+
+     `<div class="foto">${s.foto?`<img src="${esc(s.foto)}" alt="${esc(s.kota)}">`:`<span>${d?String(d.getMonth()+1).padStart(2,'0'):'·'}</span>`}</div>`+
+     `<p class="tg">${esc(fTgl(s.tanggal,s.sampai))}</p><h3>${esc(s.kota)}</h3><p class="ng">${esc(s.negara||'')}</p>`+
+     (s.judul?`<b class="jd">${esc(s.judul)}</b>`:'')+(s.cerita?`<p class="cr">${esc(s.cerita)}</p>`:'')+
+     (g.i?`<span class="moda">${IK[s.moda]||''}${esc(NAMA[s.moda]||s.moda)} from ${esc(S[g.i-1].kota)} · ${fmt(s.km)} km</span>`:'')}
+  if(!reduce){el.classList.remove('ganti');void el.offsetWidth;el.classList.add('ganti')}
+  SEC.querySelectorAll('.st2').forEach(b=>b.classList.toggle('now',+b.dataset.i===g.i&&g.k!=='akhir'));
+  const d=tgl(s.tanggal);txt('#rc-bulan',g.k==='akhir'?'':d?BLN(d.getMonth()):'')}
+
+// ---------- Pemutar ----------
+let t=0,main=false,laju=+RECAP.kecepatan||1,tampil='ikuti',akhir=false;const sel=$('#rc-laju');sel.value=String([0.5,1,2].includes(laju)?laju:1);laju=+sel.value;
+const IPLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',IPAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+const setMain=v=>{main=v;$('#rc-putar').innerHTML=v?IPAUSE:IPLAY;$('#rc-putar').setAttribute('aria-label',v?'Pause':'Play')};setMain(false);
+$('#rc-putar').onclick=()=>{if(t>=T-.01)t=0;bebas=false;setMain(!main)};
+sel.onchange=()=>laju=+sel.value;
+const lompat=i=>{const g=SEG.find(x=>x.k==='diam'&&x.i===i);if(g){t=g.t0+.001;bebas=false;setMain(false);segar(false)}};
+$('#rc-sebelum').onclick=()=>{const g=segAt(t);lompat(Math.max(0,g.k==='jalan'||g.k==='akhir'?g.i-(g.k==='jalan'?1:0):(t-g.t0>.3?g.i:g.i-1)))};
+$('#rc-lanjut').onclick=()=>{const g=segAt(t);if(g.k!=='akhir')lompat(Math.min(S.length-1,g.k==='jalan'?g.i:g.i+1))};
+$('#rc-geser').oninput=e=>{t=e.target.value/1000*T;bebas=false;setMain(false);segar(false)};
+$('#rc-grid').onclick=e=>{const b=e.target.closest('.st2');if(!b)return;lompat(+b.dataset.i);$('#rc-stage').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};
+SEC.querySelectorAll('.vw button').forEach(b=>b.onclick=()=>{tampil=b.dataset.v;bebas=false;SEC.querySelectorAll('.vw button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+
+// ---------- Bola dunia 3D ----------
+const cv=$('#rc-globe'),ctx=cv.getContext('2d'),off=document.createElement('canvas'),octx=off.getContext('2d');let W=0,H=0,DPR=1,siap=false,LO=null,HI=null,baseKey='',LEG=[],PIN=[],HIT=[],snap=true,bebas=false,lokasi=null;
+const ACC=hex(RECAP.warnaAksen||DATA.warnaAksen,'#766dff'),rgba=(h,a)=>`rgba(${parseInt(h.substr(1,2),16)},${parseInt(h.substr(3,2),16)},${parseInt(h.substr(5,2),16)},${a})`;
+const proj=typeof d3!=='undefined'?d3.geoOrthographic().clipAngle(90).precision(.6):null,gp=proj?d3.geoPath(proj,ctx):null,ogp=proj?d3.geoPath(proj,octx):null;
+const ZOOM=Math.max(1,Math.min(12,+RECAP.zoomIkuti||5)),TILT=16;let zU=1;const KMIN=.8,KMAX=30,kc=k=>Math.max(KMIN,Math.min(KMAX,k));
+let cam={lon:107,lat:-7,k:1},tgt={...cam};
+const IKP={};for(const k in IK){const m=IK[k].match(/ d="([^"]+)"/);if(m)IKP[k]=new Path2D(m[1])}
+function segar(instan){const g=segAt(t);kartu(g);$('#rc-geser').value=Math.round(t/T*1000);if(instan)snap=true}
+
+// Titik 3D: lon/lat dengan ketinggian h (1 = satu jari-jari bumi) ke layar; z>0 = sisi depan
+function P(ll,h=0){const r=d3.geoRotation(proj.rotate())(ll),l=r[0]*Math.PI/180,p=r[1]*Math.PI/180,R=proj.scale(),s=R*(1+h),[tx,ty]=proj.translate();
+  const x=Math.cos(p)*Math.sin(l)*s,y=-Math.sin(p)*s,z=Math.cos(p)*Math.cos(l);return [tx+x,ty+y,z>0||Math.hypot(x,y)>R*1.001,z]}
+const garis=pts=>{ctx.beginPath();let pen=false;for(const p of pts){if(p[2]){pen?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);pen=true}else pen=false}ctx.stroke()};
+
+// Siapkan daratan, batas dan negara yang dikunjungi dari satu berkas peta
+function siapkan(world){if(!world)return null;const key=Object.keys(world.objects)[0],o=world.objects[key],F=topojson.feature(world,o).features,vis=new Set();
+  S.forEach(s=>{const f=F.find(f=>d3.geoContains(f,[s.lon,s.lat]));if(f)vis.add(f)});
+  return {LAND:topojson.merge(world,o.geometries),BORD:topojson.mesh(world,o,(a,b)=>a!==b),VIS:{type:'FeatureCollection',features:[...vis]}}}
+function bangun(){
+  LEG=S.map((s,i)=>{if(!i)return null;const a=[S[i-1].lon,S[i-1].lat],b=[s.lon,s.lat],d=d3.geoDistance(a,b),N=Math.max(12,Math.ceil(d*70));
+    const hm=s.moda==='pesawat'?Math.min(.24,d*.14+.012):.003;return {ip:d3.geoInterpolate(a,b),d,N,hm,moda:s.moda}});
+  const seen=new Map();PIN=[];S.forEach((s,i)=>{const k=s.lat.toFixed(3)+','+s.lon.toFixed(3);if(seen.has(k))seen.get(k).idx.push(i);else{const q={ll:[s.lon,s.lat],idx:[i],kota:s.kota,pop:0};seen.set(k,q);PIN.push(q)}});
+  ukur();siap=true}
+function ukur(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;DPR=Math.min(2,devicePixelRatio||1);cv.width=off.width=Math.round(W*DPR);cv.height=off.height=Math.round(H*DPR);baseKey=''}
+const pusat=()=>{const v=S.reduce((a,s)=>{const l=s.lon*Math.PI/180,p=s.lat*Math.PI/180;return [a[0]+Math.cos(p)*Math.cos(l),a[1]+Math.cos(p)*Math.sin(l),a[2]+Math.sin(p)]},[0,0,0]);
+  return [Math.atan2(v[1],v[0])*180/Math.PI,Math.atan2(v[2],Math.hypot(v[0],v[1]))*180/Math.PI]};
+
+// Keadaan pada waktu t: posisi penanda, ketinggian, arah, dan target kamera
+function keadaan(g){const s=S[g.i];let ll=[s.lon,s.lat],h=0,L=null,f=0;
+  if(g.k==='jalan'){L=LEG[g.i];f=ease(Math.min(1,(t-g.t0)/(g.t1-g.t0)));ll=L.ip(f);h=Math.sin(Math.PI*f)*L.hm}
+  let c;
+  if(tampil==='semua'||g.k==='akhir'){const p=pusat();c={lon:p[0]+(reduce?0:(performance.now()/1000*7)%360),lat:p[1]*.6,k:1}}  // tampilan semua: bola dunia berputar pelan
+  else if(L){const kf=Math.max(1,Math.min(ZOOM,1.25/(L.d+.06)));c={lon:ll[0],lat:ll[1],k:kf}}  // perjalanan pendek = lebih dekat, jauh = menjauh
+  else c={lon:ll[0],lat:ll[1],k:ZOOM};
+  return {ll,h,L,f,c}}
+
+function dasar(c,g,M,cx,cy,R){let gr;
+  // Atmosfer
+  gr=c.createRadialGradient(cx,cy,R*.92,cx,cy,R*1.22);gr.addColorStop(0,rgba(ACC,.55));gr.addColorStop(.25,rgba(ACC,.18));gr.addColorStop(1,rgba(ACC,0));
+  c.fillStyle=gr;c.beginPath();c.arc(cx,cy,R*1.22,0,7);c.fill();
+  // Laut
+  gr=c.createRadialGradient(cx-R*.4,cy-R*.45,R*.05,cx,cy,R);gr.addColorStop(0,'#1c2152');gr.addColorStop(.6,'#0c0f2a');gr.addColorStop(1,'#05060f');
+  c.fillStyle=gr;c.beginPath();g({type:'Sphere'});c.fill();
+  c.strokeStyle='rgba(255,255,255,.06)';c.lineWidth=.7;c.beginPath();g(d3.geoGraticule10());c.stroke();
+  // Daratan, negara yang dikunjungi, batas negara
+  if(M){c.fillStyle='#2b3052';c.beginPath();g(M.LAND);c.fill();
+    c.fillStyle=rgba(ACC,.55);c.beginPath();g(M.VIS);c.fill();
+    c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=.5;c.beginPath();g(M.BORD);c.stroke()}
+  // Bayangan bola (cahaya dari kiri atas)
+  gr=c.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R*1.02);gr.addColorStop(0,'rgba(255,255,255,.10)');gr.addColorStop(.55,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.55)');
+  c.fillStyle=gr;c.beginPath();c.arc(cx,cy,R,0,7);c.fill();
+}
+function gambar(g,now){
+  const K=keadaan(g);lokasi=K;if(!bebas)tgt={...K.c,k:kc(K.c.k*zU)};
+  if(snap||reduce){cam={...tgt};snap=false}
+  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
+  const R0=Math.min(W,H)*.4,R=R0*cam.k,cx=W/2,cy=H/2+R0*.06;
+  proj.scale(R).translate([cx,cy]).rotate([-cam.lon,-(cam.lat-TILT/cam.k)]);
+  // Bola dunia: peta ringan saat kamera bergerak, peta rinci (disimpan) saat kamera diam
+  const diam=HI&&Math.abs(cam.k-tgt.k)<.002&&d3.geoDistance([cam.lon,cam.lat],[tgt.lon,tgt.lat])<2e-4;
+  if(diam){const key=[cam.lon.toFixed(3),cam.lat.toFixed(3),cam.k.toFixed(3),W,H].join();
+    if(key!==baseKey){baseKey=key;octx.setTransform(DPR,0,0,DPR,0,0);octx.clearRect(0,0,W,H);dasar(octx,ogp,HI,cx,cy,R)}
+    ctx.drawImage(off,0,0,W,H)}
+  else dasar(ctx,gp,LO||HI,cx,cy,R);
+  // Jalur
+  const lw=Math.max(1.6,Math.min(3.2,1.6+cam.k*.6));
+  LEG.forEach((L,i)=>{if(!L)return;let f=0;if(i<g.i||(i===g.i&&g.k!=='jalan'))f=1;else if(i===g.i)f=K.f;
+    const full=d3.range(L.N+1).map(j=>j/L.N),pt=(u,h)=>P(L.ip(u),h?Math.sin(Math.PI*u)*L.hm:0);
+    ctx.setLineDash([2,6]);ctx.lineWidth=1.2;ctx.strokeStyle='rgba(255,255,255,.28)';garis(full.map(u=>pt(u,1)));ctx.setLineDash([]);
+    if(f<=0)return;const part=full.filter(u=>u<f).concat([f]);
+    if(L.moda==='pesawat'){ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=lw+1;garis(part.map(u=>pt(u,0)))}
+    ctx.save();ctx.shadowColor=ACC;ctx.shadowBlur=10;ctx.strokeStyle=ACC;ctx.lineWidth=L.moda==='mobil'||L.moda==='motor'?lw*.8:lw;ctx.lineCap='round';
+    ctx.setLineDash(L.moda==='pesawat'?[8,6]:L.moda==='kapal'?[1,6]:L.moda==='motor'?[9,4,2,4]:[]);garis(part.map(u=>pt(u,1)));ctx.restore()});
+  // Titik stop
+  const sampai=g.k==='jalan'?g.i-1:g.i;HIT=[];const lbl=[];
+  PIN.forEach(q=>{const on=q.idx.some(i=>i<=sampai),nw=q.idx.includes(g.i)&&g.k!=='akhir',[x,y,v,z]=P(q.ll,0);
+    if(on&&!q.on&&!snap)q.pop=now;q.on=on;if(!v||z<.02)return;
+    if(q.pop&&now-q.pop<1100){const p=(now-q.pop)/1100;ctx.strokeStyle=rgba(ACC,1-p);ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,6+30*p,0,7);ctx.stroke()}
+    ctx.beginPath();ctx.arc(x,y,nw?7:5.5,0,7);ctx.fillStyle=on?ACC:'#0c0f2a';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=on?'#fff':'rgba(255,255,255,.55)';ctx.stroke();
+    HIT.push({x,y,i:q.idx.find(i=>i>sampai&&!on)??q.idx.filter(i=>i<=sampai).pop()??q.idx[0]});
+    const pri=nw?1e4:on?Math.max(...q.idx.filter(i=>i<=sampai)):-1;if(pri>=0)lbl.push({x,y,t:q.kota,pri,nw})});
+  // Nama kota tanpa bertumpuk
+  const acc=[];lbl.sort((a,b)=>b.pri-a.pri).forEach(l=>{ctx.font=`${l.nw?700:600} ${l.nw?15:13}px Figtree,system-ui,sans-serif`;const w=ctx.measureText(l.t).width,kanan=l.x<W*.8,bx=kanan?[l.x+10,l.x+14+w]:[l.x-14-w,l.x-10],by=[l.y-10,l.y+8];
+    if(acc.some(a=>bx[0]<a[1]&&bx[1]>a[0]&&by[0]<a[3]&&by[1]>a[2]))return;acc.push([bx[0],bx[1],by[0],by[1]]);
+    ctx.textAlign=kanan?'left':'right';ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle='rgba(5,6,15,.85)';ctx.strokeText(l.t,kanan?l.x+11:l.x-11,l.y+4);ctx.fillStyle='#fff';ctx.fillText(l.t,kanan?l.x+11:l.x-11,l.y+4)});
+  // Penanda yang berjalan (terbang di atas permukaan)
+  const [gx,gy,gv]=P(K.ll,0),[mx,my,mv]=P(K.ll,K.h);
+  if(mv){
+    if(K.h>.008&&gv){ctx.setLineDash([2,3]);ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(mx,my);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(gx,gy,8,3.5,0,0,7);ctx.fill()}
+    const pulse=reduce?0:Math.sin(now/260)*.5+.5;ctx.fillStyle=rgba(ACC,.18+.14*(1-pulse));ctx.beginPath();ctx.arc(mx,my,12+6*pulse,0,7);ctx.fill();
+    if(K.L&&K.L.moda==='pesawat'&&IKP.pesawat){const u=Math.min(1,K.f+.01),[nx,ny]=P(K.L.ip(u),Math.sin(Math.PI*u)*K.L.hm),a=Math.atan2(ny-my,nx-mx)+Math.PI/2;
+      ctx.save();ctx.translate(mx,my);ctx.rotate(isFinite(a)?a:0);ctx.scale(1.15,1.15);ctx.translate(-12,-12);ctx.shadowColor=ACC;ctx.shadowBlur=12;ctx.fillStyle='#fff';ctx.fill(IKP.pesawat);ctx.restore()}
+    else{ctx.beginPath();ctx.arc(mx,my,6,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=ACC;ctx.stroke();
+      if(K.L&&IKP[K.L.moda]){ctx.beginPath();ctx.arc(mx,my-26,12,0,7);ctx.fillStyle=ACC;ctx.fill();ctx.save();ctx.translate(mx-8,my-34);ctx.scale(.667,.667);ctx.fillStyle='#fff';ctx.fill(IKP[K.L.moda]);ctx.restore()}}}
+  // Bintang ikut bergeser sedikit (paralaks)
+  $('#rc-stage').style.backgroundPosition=`${(-cam.lon*1.5).toFixed(1)}px ${(cam.lat*1.5).toFixed(1)}px, ${(-cam.lon*.7).toFixed(1)}px ${(cam.lat*.7).toFixed(1)}px, 0 0`}
+
+// Zoom: tombol + / −, cubit dua jari, Ctrl/⌘ + scroll, klik dua kali = kembali
+const zoom=f=>{if(!f){zU=1;bebas=false;return}zU=Math.max(.4,Math.min(8,zU*f));if(bebas)tgt={...tgt,k:kc(tgt.k*f)}};
+if(RECAP.tombolZoom===false)$('#rc-zbtn').hidden=true;
+$('#rc-zbtn').addEventListener('click',e=>{const b=e.target.closest('button');if(b)zoom(+b.dataset.z)});
+cv.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(Math.exp(-e.deltaY*.01))},{passive:false});
+cv.addEventListener('dblclick',()=>zoom(0));
+
+// Klik titik kota; seret untuk memutar bola dunia; cubit untuk zoom
+{let d=null;const jari=new Map();let cubit=0;
+ cv.addEventListener('pointerdown',e=>{jari.set(e.pointerId,[e.clientX,e.clientY]);
+   if(jari.size===2){const [p,q]=[...jari.values()];cubit=Math.hypot(p[0]-q[0],p[1]-q[1]);d=null;return}
+   d={x:e.clientX,y:e.clientY,lon:cam.lon,lat:cam.lat,gerak:false}});
+ cv.addEventListener('pointermove',e=>{if(jari.has(e.pointerId))jari.set(e.pointerId,[e.clientX,e.clientY]);
+   if(jari.size===2&&cubit){const [p,q]=[...jari.values()],n=Math.hypot(p[0]-q[0],p[1]-q[1]);if(n>0){zoom(n/cubit);cubit=n}e.preventDefault();return}
+   if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.gerak&&Math.hypot(dx,dy)<5)return;
+   if(!d.gerak){d.gerak=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}}bebas=true;setMain(false);cv.classList.add('seret');
+   const f=.28/cam.k;tgt={lon:d.lon-dx*f,lat:Math.max(-75,Math.min(75,d.lat+dy*f)),k:cam.k};cam={...tgt}});
+ const up=e=>{jari.delete(e.pointerId);if(jari.size<2)cubit=0;if(!d)return;const was=d.gerak;d=null;cv.classList.remove('seret');if(was)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+   const h=HIT.map(p=>({...p,dd:Math.hypot(p.x-x,p.y-y)})).sort((a,b)=>a.dd-b.dd)[0];if(h&&h.dd<18)lompat(h.i)};
+ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{jari.delete(e.pointerId);cubit=0;d=null;cv.classList.remove('seret')})}
+
+// Loop animasi
+let prev=performance.now();
+function loop(now){const dt=Math.min(.1,(now-prev)/1000);prev=now;
+  if(main){t=Math.min(T,t+dt*laju);segar(false);if(t>=T)setMain(false)}
+  if(siap){const a=1-Math.exp(-dt*2.6);if(!reduce){if(d3.geoDistance([cam.lon,cam.lat],[tgt.lon,tgt.lat])<.002&&Math.abs(cam.k-tgt.k)<.01)cam={...tgt};else{const c=d3.geoInterpolate([cam.lon,cam.lat],[tgt.lon,tgt.lat])(a);cam={lon:c[0],lat:c[1],k:cam.k+(tgt.k-cam.k)*a}}}gambar(segAt(t),now)}
+  requestAnimationFrame(loop)}
+
+if(!S.length){$('#rc-kartu').innerHTML='<p>No trips yet.</p>';$('.ctrl').hidden=true}
+else{
+  segar(true);
+  if(!proj||typeof topojson==='undefined'){$('#rc-gagal').hidden=false}
+  else{
+    const muat=d=>fetch(`https://cdn.jsdelivr.net/npm/world-atlas@2/countries-${d}.json`).then(r=>r.ok?r.json():Promise.reject()).catch(()=>null);
+    muat('110m').then(world=>{
+      LO=siapkan(world);bangun();snap=true;requestAnimationFrame(loop);
+      if(world&&RECAP.detailPeta!=='110m')muat('50m').then(w=>{const m=siapkan(w);if(m){HI=m;baseKey=''}});
+      if(!world){$('#rc-gagal').hidden=false;txt('#rc-gagal','Coastlines could not be loaded; the routes are still shown.');setTimeout(()=>$('#rc-gagal').hidden=true,3500)}
+      let tm;addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>{ukur();snap=true},150)});
+      if(RECAP.putarOtomatis!==false&&!reduce&&'IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();setTimeout(()=>setMain(true),600)}},{threshold:.5});o.observe($('#rc-stage'))}
+    })}
 }
 }
 </script>
