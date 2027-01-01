@@ -20,7 +20,7 @@ const DATA = {
 
   // ---------- BILAH ATAS ----------
   namaSitus: "CosmoLens",
-  logo: "",                          // alamat gambar logo, misalnya "img/logo.png". Kosong = teks namaSitus
+  logo: "",       // alamat gambar logo, misalnya "img/logo.png". Kosong = teks namaSitus
   tautanHome: "index.html",
   // Menu dengan "sub" tampil sebagai menu tarik-turun. Isi alamat sub menu sesuai situs Anda.
   menu: [
@@ -107,7 +107,7 @@ const DATA = {
       tautan: [ { teks: "MNRAS, 545 (2)", url: "https://doi.org/10.1093/mnras/staf1747" } ] },
     { no: 1, kategori: "Event", tanggal: "2026-01", gambar: "assets/images/logoCL3.png", teks: "New logo of CosmoLens", tautan: [] }
   ],
-  tampilAwal: 9,                     // jumlah kabar yang langsung tampil; sisanya lewat tombol "Show more"
+  tampilAwal: 9,  // jumlah kabar yang langsung tampil; sisanya lewat tombol "Show more"
 
   // ---------- ARSIP PER TAHUN ----------
   tahunIni: 2026,
@@ -139,8 +139,8 @@ const DATA = {
    Koordinat (lat, lon) dari Google Maps: klik kanan lokasi, angka pertama = lat, kedua = lon.
    ================================================================ */
 const RECAP = {
-  tampil: true,                        // false = recap disembunyikan (peta juga tidak dimuat)
-  tampilSampai: "",                    // contoh "2027-01-31": recap hilang otomatis setelah tanggal ini; kosong = selalu tampil
+  tampil: true,     // false = recap disembunyikan (peta juga tidak dimuat)
+  tampilSampai: "", // contoh "2027-01-31": recap hilang otomatis setelah tanggal ini; kosong = selalu tampil
 
   judul: "My 2026 in travels",
   ringkasan: "One year, city to city. Press play to follow the route, or drag the globe to spin it.",
@@ -149,61 +149,76 @@ const RECAP = {
   bahasaTanggal: "en-GB",              // "en-GB", "en-US", atau "id-ID"
 
   detailPeta: "50m",                   // "50m" = garis pantai rinci saat diam, "110m" = selalu ringan (ponsel lama)
-  zoomIkuti: 15,                        // seberapa dekat kamera saat singgah (1 = seluruh bola dunia, maks. 12)
+  zoomIkuti: 5,     // seberapa dekat kamera saat singgah (1 = seluruh bola dunia, maks. 12)
   daftarPerhentian: false,            // true = tampilkan daftar "All stops" di bawah peta
-  tombolZoom: true,                    // tombol + / − di peta; pengunjung juga bisa mencubit (ponsel) atau Ctrl + scroll (laptop)
+  kartuKota: false,                   // true = tampilkan kartu kota ("Heading to" / "Arrived") di samping peta
+  tombolZoom: true, // tombol + / − di peta; pengunjung juga bisa mencubit (ponsel) atau Ctrl + scroll (laptop)
   putarOtomatis: true,                 // mulai berjalan saat peta terlihat
-  kecepatan: 0.5,                        // 0.5 lambat, 1 normal, 2 cepat
+  kecepatan: 1,     // 0.5 lambat, 1 normal, 2 cepat
 
-  // Urutkan sesuai waktu. moda = cara tiba: "pesawat", "kereta", "mobil", "motor", "kapal". rumah: true = kota asal.
+  // ---------- KOTA ASAL ----------
+  // Cukup ditulis sekali. Perjalanan dengan  pulang: true  otomatis kembali ke sini.
+  rumah: { kota: "Bandung", negara: "Indonesia", lat: -6.9175, lon: 107.6191,
+           judul: "Home", judulAwal: "Starting point", ceritaAwal: "The year starts at home." },
+
+  // ---------- DAFTAR PERJALANAN ----------
+  // Urut sesuai waktu. Satu baris = satu kota tujuan (Bandung tidak perlu ditulis lagi).
+  //   moda       : cara tiba di kota ini: "pesawat", "kereta", "mobil", "motor", "kapal"
+  //   pulang     : true  = setelah kota ini kembali ke Bandung
+  //                false = langsung lanjut ke kota berikutnya di daftar
+  //   modaPulang : cara kembali ke Bandung bila berbeda dari "moda" (boleh dihapus)
+  //   tanggal / sampai : TAHUN-BULAN-HARI; "sampai" boleh "" untuk kunjungan sehari
   perjalanan: [
-    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "2026-01-01", sampai: "2026-04-14",           rumah: true, judul: "Starting point", cerita: "The year starts at home.", foto: "" },
+    { kota: "Timau National Observatory",  negara: "Indonesia", lat: -9.6746, lon: 124.0014, tanggal: "2026-04-14", sampai: "2026-04-17", moda: "pesawat", pulang: false,
+      judul: "Community Development", cerita: "Central Amfoang, Kupang, NTT", foto: "" },
 
-    { kota: "Jakarta",   negara: "Indonesia", lat: -6.21462,  lon: 106.84513, tanggal: "", sampai: "2026-04-14", moda: "mobil", judul: "Airport", cerita: "", foto: "" },
+    { kota: "Hotel Borobudur Jakarta", negara: "Indonesia", lat: -6.172231, lon: 106.835539, tanggal: "", sampai: "2026-04-18", moda: "pesawat", pulang: true, modaPulang: "mobil",
+      judul: "Workshop", cerita: "", foto: "" },
 
-    { kota: "Kupang",   negara: "Indonesia", lat: -10.1702,  lon: 123.6078, tanggal: "2026-04-14", sampai: "2026-04-15", moda: "pesawat", judul: "Community Development", cerita: "Kupang", foto: "" },
+    { kota: "SMA Taruna Nusantara Magelang", negara: "Indonesia", lat: -7.5180, lon: 110.1988, tanggal: "2026-05-06", sampai: "2026-05-08", moda: "kereta", pulang: true,
+      judul: "Ditsama's Program", cerita: "", foto: "" },
 
-    { kota: "Timau National Observatory",   negara: "Indonesia", lat: -9.6746,  lon: 124.0014, tanggal: "2026-04-15", sampai: "2026-04-16", moda: "mobil", judul: "Community Development", cerita: "Central Amfoang, Kupang, NTT", foto: "" },
+    { kota: "Desa Talagasari, Subang",   negara: "Indonesia", lat:  -6.615833, lon: 107.612222, tanggal: "2026-08-17", sampai: "2026-08-17", moda: "motor", pulang: true,
+      judul: "KKN Ditmawa", cerita: "", foto: "" },
 
-    { kota: "Kupang",   negara: "Indonesia", lat: -10.1702,  lon: 123.6078, tanggal: "2026-04-16", sampai: "2026-04-17", moda: "mobil", judul: "Community Development", cerita: "Kupang", foto: "" },
+    { kota: "Yellow Bee Resort",  negara: "Indonesia", lat: -6.26160, lon: 106.87130, tanggal: "2026-09-08", sampai: "2026-09-10", moda: "kereta", pulang: true,
+      judul: "", cerita: "", foto: "" },
 
-    { kota: "Jakarta",   negara: "Indonesia", lat: -6.21462,  lon: 106.84513, tanggal: "", sampai: "2026-04-18", moda: "pesawat", judul: "Workshop", cerita: "", foto: "" },
+    { kota: "Universitas Muhammadiyah Malang",   negara: "Indonesia", lat: -7.92089, lon: 112.59717, tanggal: "2026-09-14", sampai: "2026-09-20", moda: "kereta", pulang: true,
+      judul: "OSN", cerita: "", foto: "" },
 
-    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "", sampai: "2026-05-06",  moda: "mobil",         rumah: true, judul: "Home", cerita: "", foto: "" },
+    { kota: "Universitas Pakuan",    negara: "Indonesia", lat: -6.599264, lon: 106.812095, tanggal: "2026-09-29", sampai: "2026-10-01", moda: "mobil", pulang: true,
+      judul: "Pasti Q1", cerita: "", foto: "" },
 
-    { kota: "Magelang",   negara: "Indonesia", lat: -7.46667,  lon: 110.21667, tanggal: "2026-05-06", sampai: "2026-05-08", moda: "kereta", judul: "SMA Taruna Nusantara", cerita: "Ditsama's Program", foto: "" },
+    { kota: "Universitas Muhammadiyah Makassar", negara: "Indonesia", lat: -5.182901, lon: 119.442297, tanggal: "2026-10-06", sampai: "2026-10-08", moda: "pesawat", pulang: true,
+      judul: "Pasti Q1", cerita: "", foto: "" },
 
-    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "2026-05-08", sampai: "2026-08-17",  moda: "kereta",         rumah: true, judul: "Home", cerita: "", foto: "" },
+    { kota: "RESCEU at The University of Tokyo",    negara: "Japan", lat: 35.71, lon: 139.76, tanggal: "2026-10-31", sampai: "2026-11-14", moda: "pesawat", pulang: false,
+      judul: "Research Collaboration", cerita: "", foto: "" },
 
-    { kota: "Subang",    negara: "Indonesia", lat: -6.571589,  lon: 107.758736, tanggal: "2026-08-08", sampai: "2026-08-17",  moda: "motor", judul: "KKN Ditmawa", cerita: "", foto: "" },
+    { kota: "Kindai University",               negara: "Japan", lat: 34.6519, lon: 135.5896, tanggal: "2026-11-02", sampai: "2026-11-02", moda: "kereta", pulang: false,
+      judul: "Research Collaboration", cerita: "", foto: "" },
 
-    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "2026-08-17", sampai: "2026-09-08",  moda: "motor",         rumah: true, judul: "Home", cerita: "", foto: "" },
+    { kota: "Tohoku University", negara: "Japan", lat: 38.2682, lon: 140.8694, tanggal: "2026-11-05", sampai: "2026-11-05", moda: "kereta", pulang: false,
+      judul: "Research Collaboration", cerita: "Visit ", foto: "" },
 
-    // Subang
-    { kota: "Jakarta",   negara: "Indonesia", lat: -6.21462,  lon: 106.84513, tanggal: "2026-09-08", sampai: "2026-09-10", moda: "kereta", judul: "", cerita: "", foto: "" },
-    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "2026-09-10", sampai: "2026-09-14",  moda: "kereta",         rumah: true, judul: "Home", cerita: "", foto: "" },
-    { kota: "Malang",   negara: "Indonesia", lat: -7.9797,  lon: 112.6304, tanggal: "2026-09-14", sampai: "2026-09-20", moda: "kereta", judul: "OSN", cerita: "Universitas Muhammadiyah Malang", foto: "" },
-    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "2026-09-20", sampai: "2026-09-29",  moda: "kereta",         rumah: true, judul: "Home", cerita: "", foto: "" },
-    { kota: "Bogor",   negara: "Indonesia", lat: -6.5944,  lon: 106.7892, tanggal: "2026-09-29", sampai: "2026-10-01", moda: "mobil", judul: "Pasti Q1", cerita: "Universitas Pakuan", foto: "" },
-    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "2026-10-01", sampai: "2026-10-06",  moda: "mobil",         rumah: true, judul: "Home", cerita: "", foto: "" },
-    { kota: "Jakarta",   negara: "Indonesia", lat: -6.21462,  lon: 106.84513, tanggal: "2026-10-06", sampai: "2026-10-06", moda: "kereta", judul: "Airport", cerita: "", foto: "" },
-    { kota: "Makassar",   negara: "Indonesia", lat: -5.1486,  lon: 119.4319, tanggal: "2026-10-06", sampai: "2026-10-08", moda: "pesawat", judul: "Pasti Q1", cerita: "Universitas Muhammadiyah Makassar", foto: "" },
-    { kota: "Jakarta",   negara: "Indonesia", lat: -6.21462,  lon: 106.84513, tanggal: "2026-10-08", sampai: "2026-10-31", moda: "pesawat", judul: "Airport", cerita: "", foto: "" },
-    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "2026-10-31", sampai: "",           moda: "kereta", rumah: true, judul: "To Soekarno Hatta Airport", cerita: "", foto: "" },
-    { kota: "Jakarta",   negara: "Indonesia", lat: -6.21462,  lon: 106.84513, tanggal: "2026-10-31", sampai: "", moda: "kereta", judul: "To Tokyo", cerita: "", foto: "" },
-    { kota: "Tokyo",   negara: "Japan", lat: 35.6895,  lon: 139.6917, tanggal: "2026-10-31", sampai: "2026-11-01", moda: "pesawat", judul: "Research Collaboration", cerita: "Visit RESCEU at The University of Tokyo", foto: "" },
-    { kota: "Higashi Osaka",   negara: "Japan", lat: 34.679330,  lon: 135.601012, tanggal: "2026-11-02", sampai: "2026-11-02", moda: "kereta", judul: "Research Collaboration", cerita: "Visit Kindai University", foto: "" },
-    { kota: "Tokyo",   negara: "Japan", lat: 35.6895,  lon: 139.6917, tanggal: "2026-11-02", sampai: "2026-11-04", moda: "kereta", judul: "Research Collaboration", cerita: "Visit RESCEU at The University of Tokyo", foto: "" },
-    { kota: "Sendai",   negara: "Japan", lat: 38.2682,  lon: 140.8694, tanggal: "2026-11-05", sampai: "2026-11-05", moda: "kereta", judul: "Research Collaboration", cerita: "Visit Tohoku University", foto: "" },
-    { kota: "Tokyo",   negara: "Japan", lat: 35.6895,  lon: 139.6917, tanggal: "2026-11-05", sampai: "2026-11-13", moda: "kereta", judul: "Research Collaboration", cerita: "Visit Tsukuba University, Institute of Science Tokyo, Chiba University", foto: "" },
-    { kota: "Jakarta",   negara: "Indonesia", lat: -6.21462,  lon: 106.84513, tanggal: "", sampai: "2026-11-14", moda: "pesawat", judul: "From Tokyo", cerita: "", foto: "" },
-    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "", sampai: "2026-11-14",           moda: "mobil", rumah: true, judul: "To Soekarno Hatta Airport", cerita: "", foto: "" },
-    { kota: "Jakarta",   negara: "Indonesia", lat: -6.21462,  lon: 106.84513, tanggal: "2026-11-21", sampai: "", moda: "mobil", judul: "Hakim san's daughter wedding", cerita: "", foto: "" },
-    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "", sampai: "2026-11-21",           moda: "mobil", rumah: true, judul: "Home", cerita: "", foto: "" },
-    { kota: "Depok",   negara: "Indonesia", lat: -6.4050,  lon: 106.817, tanggal: "2026-11-28", sampai: "", moda: "mobil", judul: "In-Saintek", cerita: "Exhibition In-Saintek at Gunadarma University", foto: "" },
-    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "", sampai: "2026-11-28",           moda: "mobil", rumah: true, judul: "Home", cerita: "", foto: "" },
-    { kota: "Solo",    negara: "Indonesia", lat: -7.5667,  lon: 110.8167, tanggal: "2026-12-04", sampai: "",           moda: "mobil", judul: "ALMI", cerita: "SP ALMI 2026 .", foto: "" },
-    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "", sampai: "2026-12-31",           moda: "kereta", rumah: true, judul: "Home", cerita: "", foto: "" }
+    { kota: "Tsukuba University", negara: "Japan", lat: 36.1114, lon: 140.1038, tanggal: "2026-11-09", sampai: "2026-11-09", moda: "kereta", pulang: false,
+      judul: "Research Collaboration", cerita: "", foto: "" },
+
+    { kota: "Institute of Science Tokyo", negara: "Japan", lat: 35.6066, lon: 139.6838, tanggal: "2026-11-11", sampai: "2026-11-11", moda: "kereta", pulang: false,
+      judul: "Research Collaboration", cerita: "", foto: "" },
+
+    { kota: "Chiba University", negara: "Japan", lat: 35.625333, lon: 140.091317, tanggal: "2026-11-12", sampai: "2026-11-12", moda: "kereta", pulang: true,
+      judul: "Research Collaboration", cerita: "", foto: "" },
+
+    { kota: "Hotel Mulia",  negara: "Indonesia", lat:  -6.21530, lon: 106.79749, tanggal: "2026-11-21", sampai: "", moda: "mobil", pulang: true,
+      judul: "Hakim san's daughter wedding", cerita: "", foto: "" },
+
+    { kota: "Gunadarma University", negara: "Indonesia", lat: -6.368374, lon: 106.833035, tanggal: "2026-11-28", sampai: "", moda: "mobil", pulang: true,
+      judul: "In-Saintek", cerita: "", foto: "" },
+
+    { kota: "ISI Surakarta",     negara: "Indonesia", lat: -7.5579, lon: 110.8526, tanggal: "2026-12-04", sampai: "", moda: "mobil", pulang: true, modaPulang: "kereta",
+      judul: "ALMI", cerita: "", foto: "" }
   ]
 };
 /* ================= AKHIR RECAP PERJALANAN ================= */
@@ -269,6 +284,8 @@ html[data-tema=putih] .nav{box-shadow:0 1px 0 var(--line)}html[data-tema=putih] 
 @media(max-width:860px){.rc .stats{grid-template-columns:repeat(4,minmax(0,1fr));width:100%}}
 @media(max-width:480px){.rc .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rc .peta{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px}
+.rc .peta.tanpa-kartu{grid-template-columns:minmax(0,1fr)}.rc .peta.tanpa-kartu .kartu{display:none}.rc .peta.tanpa-kartu .stage{aspect-ratio:2/1}
+@media(max-width:700px){.rc .peta.tanpa-kartu .stage{aspect-ratio:4/3.4}}
 .rc .stage{position:relative;aspect-ratio:16/10;border-radius:24px;overflow:hidden;border:1px solid #23233a;color-scheme:dark;
  background:radial-gradient(1.2px 1.2px at 30px 40px,#fff9 50%,#0000 52%) 0 0/190px 170px,radial-gradient(1px 1px at 120px 90px,#fff6 50%,#0000 52%) 0 0/260px 230px,radial-gradient(ellipse at 50% 60%,#11112a,#04040a 70%)}
 .rc .stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}.rc .stage canvas.seret{cursor:grabbing}
@@ -276,7 +293,7 @@ html[data-tema=putih] .nav{box-shadow:0 1px 0 var(--line)}html[data-tema=putih] 
 .rc .vw{position:absolute;right:12px;top:12px;display:flex;gap:4px;padding:4px;border-radius:99px;background:rgb(10 10 24/.7);backdrop-filter:blur(6px);border:1px solid #2a2a44;color:#fff}
 .rc .vw button{border:0;background:none;color:#fff;border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px;min-height:36px}.rc .vw [aria-pressed=true]{background:var(--acc)}
 .rc .leg{position:absolute;left:14px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#c4c4d6;background:rgb(10 10 24/.7);backdrop-filter:blur(6px);border-radius:12px;padding:6px 12px}
-.rc .leg i{display:inline-block;width:22px;height:0;border-top:3px solid var(--acc);vertical-align:middle;margin-right:6px}.rc .leg i.pesawat{border-top-style:dashed}.rc .leg i.motor{border-top:0;height:3px;background:repeating-linear-gradient(90deg,var(--acc) 0 8px,transparent 8px 11px,var(--acc) 11px 13px,transparent 13px 16px)}
+.rc .leg i{display:inline-block;width:22px;height:0;border-top:3px solid var(--acc);vertical-align:middle;margin-right:6px}.rc .leg i.pesawat{border-top-style:dashed}.rc .leg i.kapal{border-top-style:dotted}.rc .leg i.motor{border-top:0;height:3px;background:repeating-linear-gradient(90deg,var(--acc) 0 8px,transparent 8px 11px,var(--acc) 11px 13px,transparent 13px 16px)}
 .rc .zbtn{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px}
 .rc .zbtn button{width:40px;height:40px;border-radius:12px;border:1px solid #2a2a44;background:rgb(10 10 24/.75);backdrop-filter:blur(6px);color:#fff;font:600 22px/1 Figtree,sans-serif;display:grid;place-items:center;padding:0}.rc .zbtn button:hover{background:var(--acc)}
 .rc .gagal{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#c4c4d6;pointer-events:none}
@@ -509,6 +526,7 @@ function mulaiRecap(){
 const SEC=document.getElementById('recap'),$=s=>SEC.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),txt=(s,v)=>{const e=$(s);if(e)e.textContent=v??''};
 const hex=(v,f)=>/^#[0-9a-f]{6}$/i.test(v)?v:f;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,LOC=RECAP.bahasaTanggal||'en-GB';
+if(RECAP.kartuKota===false)$('.peta').classList.add('tanpa-kartu');
 txt('#rc-judul',RECAP.judul);txt('#rc-ringkasan',RECAP.ringkasan);if(RECAP.catatan){txt('#rc-catatan',RECAP.catatan);$('#rc-catatan').hidden=false}
 
 // ---------- Data dan hitungan ----------
@@ -516,7 +534,14 @@ const tgl=d=>/^\d{4}-\d\d-\d\d$/.test(d||'')?new Date(d+'T00:00'):null;
 const fTgl=(a,b)=>{const A=tgl(a),B=tgl(b);if(!A)return '';const o={day:'numeric',month:'long',year:'numeric'};if(!B||+B===+A)return A.toLocaleDateString(LOC,o);
   if(A.getMonth()===B.getMonth())return A.getDate()+'–'+B.toLocaleDateString(LOC,o);return A.toLocaleDateString(LOC,{day:'numeric',month:'long'})+' – '+B.toLocaleDateString(LOC,o)};
 const BLN=i=>new Date(2026,i,1).toLocaleDateString(LOC,{month:'long'});
-const S=(Array.isArray(RECAP.perjalanan)?RECAP.perjalanan:[]).filter(x=>x&&isFinite(+x.lat)&&isFinite(+x.lon)).map((x,i)=>({...x,i,lat:+x.lat,lon:+x.lon,moda:String(x.moda||'pesawat').toLowerCase()}));
+// Susun urutan: mulai dari rumah, lalu setiap kota; pulang: true = sisipkan kembali ke rumah
+const RM=RECAP.rumah&&isFinite(+RECAP.rumah.lat)&&isFinite(+RECAP.rumah.lon)?RECAP.rumah:null;
+const mentah=(Array.isArray(RECAP.perjalanan)?RECAP.perjalanan:[]).filter(x=>x&&isFinite(+x.lat)&&isFinite(+x.lon)),urut=[];
+const keRumah=(tg,moda,awal)=>({kota:RM.kota,negara:RM.negara,lat:RM.lat,lon:RM.lon,rumah:true,moda,tanggal:tg||'',sampai:'',
+  judul:awal?(RM.judulAwal||'Starting point'):(RM.judul||'Home'),cerita:awal?(RM.ceritaAwal||''):(RM.cerita||''),foto:''});
+if(RM&&mentah.length&&!mentah[0].rumah)urut.push(keRumah(mentah[0].tanggal||mentah[0].sampai,'',true));
+mentah.forEach(x=>{urut.push(x);if(RM&&!x.rumah&&x.pulang!==false)urut.push(keRumah(x.sampai||x.tanggal,x.modaPulang||x.moda))});
+const S=urut.map((x,i)=>({...x,i,tanggal:x.tanggal||x.sampai||'',lat:+x.lat,lon:+x.lon,moda:String(x.moda||'pesawat').toLowerCase()}));  // tanggal kosong = pakai "sampai"
 const R=6371,jarak=(a,b)=>{const t=Math.PI/180,dl=(b.lat-a.lat)*t,dn=(b.lon-a.lon)*t,h=Math.sin(dl/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(h)))};
 S.forEach((s,i)=>{s.km=i?jarak(S[i-1],s):0});
 const total={kota:new Set(S.filter(s=>!s.rumah).map(s=>s.kota+'|'+s.negara)).size,negara:new Set(S.map(s=>s.negara).filter(Boolean)).size,
