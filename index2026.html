@@ -149,15 +149,15 @@ const RECAP = {
   bahasaTanggal: "en-GB",              // "en-GB", "en-US", atau "id-ID"
 
   detailPeta: "50m",                   // "50m" = garis pantai rinci saat diam, "110m" = selalu ringan (ponsel lama)
-  zoomIkuti: 5,                        // seberapa dekat kamera saat singgah (1 = seluruh bola dunia, maks. 12)
+  zoomIkuti: 15,                        // seberapa dekat kamera saat singgah (1 = seluruh bola dunia, maks. 12)
   daftarPerhentian: false,            // true = tampilkan daftar "All stops" di bawah peta
   tombolZoom: true,                    // tombol + / − di peta; pengunjung juga bisa mencubit (ponsel) atau Ctrl + scroll (laptop)
   putarOtomatis: true,                 // mulai berjalan saat peta terlihat
-  kecepatan: 1,                        // 0.5 lambat, 1 normal, 2 cepat
+  kecepatan: 0.5,                        // 0.5 lambat, 1 normal, 2 cepat
 
   // Urutkan sesuai waktu. moda = cara tiba: "pesawat", "kereta", "mobil", "motor", "kapal". rumah: true = kota asal.
   perjalanan: [
-    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "", sampai: "2026-04-14",           rumah: true, judul: "Starting point", cerita: "The year starts at home.", foto: "" },
+    { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "2026-01-01", sampai: "2026-04-14",           rumah: true, judul: "Starting point", cerita: "The year starts at home.", foto: "" },
 
     { kota: "Jakarta",   negara: "Indonesia", lat: -6.21462,  lon: 106.84513, tanggal: "", sampai: "2026-04-14", moda: "mobil", judul: "Airport", cerita: "", foto: "" },
 
@@ -175,7 +175,7 @@ const RECAP = {
 
     { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "2026-05-08", sampai: "2026-08-17",  moda: "kereta",         rumah: true, judul: "Home", cerita: "", foto: "" },
 
-    { kota: "Subang",    negara: "Indonesia", lat: -6.571589,  lon: 107.758736, tanggal: "2026-05-08", sampai: "2026-08-17",  moda: "motor", judul: "KKN Ditmawa", cerita: "", foto: "" },
+    { kota: "Subang",    negara: "Indonesia", lat: -6.571589,  lon: 107.758736, tanggal: "2026-08-08", sampai: "2026-08-17",  moda: "motor", judul: "KKN Ditmawa", cerita: "", foto: "" },
 
     { kota: "Bandung",    negara: "Indonesia", lat: -6.9175,  lon: 107.6191, tanggal: "2026-08-17", sampai: "2026-09-08",  moda: "motor",         rumah: true, judul: "Home", cerita: "", foto: "" },
 
